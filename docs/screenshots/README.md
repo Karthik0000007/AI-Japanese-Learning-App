@@ -1,14 +1,16 @@
 # Screenshots
 
-Placeholders referenced from the main README. Record them from the Docker
-stack (`docker compose up --build`, with `--profile ai` for the tutor shot)
-and save them here with exactly these names:
+Shown in the main README. Taken on 2026-12-11 with Playwright from a throwaway
+database seeded by `python -m tools.seed`, at 1200 px wide, English interface.
 
-| File | What to capture |
+| File | What it shows |
 |---|---|
-| `flashcards.gif` | A short review: reveal a card, grade it, next card (5–10 s, under 5 MB) |
-| `dashboard.png` | The Dashboard after a few reviews (streak, due count, level bars) |
-| `tutor.png` | The AI tutor answering in TEACH or QUIZ mode, with furigana |
-| `kanji.png` | The Kanji browser with one kanji's detail window open |
+| `flashcards.png` | An N3 word card after "Reveal": reading, meaning, example sentence with furigana, 🔊 and ＋ |
+| `grammar.png` | An N3 grammar card (〜ようにする): the blanked sentence and, revealed, the pattern and its notes |
+| `dashboard.png` | The dashboard while studying N3 + Business Japanese |
+| `tutor.png` | The tutor's business role-play (phoning a client) after ▶ Start: the scene and its opening line |
+| `lookup.png` | The lookup popup on a selected example sentence, with "Save the sentence to My deck" |
 
-Until these files exist, the images in the README show as broken links.
+The tutor shot shows the scene the app sets up, not a model reply: replies from a small
+CPU model contain Japanese mistakes (see `docs/tutor_eval.md`), and a screenshot should
+not present them as correct.
