@@ -37,6 +37,10 @@ class Kanji(SQLModel, table=True):
     example_word: Optional[str] = None          # e.g. 日本語
     example_sentence: Optional[str] = None      # Full example sentence
 
+    # Search keys, filled by tools/seed.py (see core/text_normalize.py)
+    reading_keys: Optional[str] = None          # "にち じつ ひ び か"
+    meaning_text: Optional[str] = None          # "day sun japan"
+
 
 # ─── Response models ───────────────────────────────────────────────────────────
 

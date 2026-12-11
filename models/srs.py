@@ -5,10 +5,14 @@ from typing import Optional
 
 from sqlmodel import Field, SQLModel
 
+from core import clock
+
 
 class ItemType(str, Enum):
     vocab = "vocab"
     kanji = "kanji"
+    grammar = "grammar"   # migration 0007
+    sentence = "sentence"   # migration 0008: saved sentences, "mine" deck only
 
 
 class SRSCard(SQLModel, table=True):
@@ -28,7 +32,7 @@ class SRSCard(SQLModel, table=True):
     reps: int = Field(default=0)               # 0 = brand-new card
     due_date: date = Field(index=True)
     last_reviewed: Optional[datetime] = None
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: clock.now_utc())
 
 
 class ReviewLog(SQLModel, table=True):
@@ -43,7 +47,7 @@ class ReviewLog(SQLModel, table=True):
     session_id: Optional[int] = Field(default=None, foreign_key="study_sessions.id")
     card_id: int = Field(foreign_key="srs_cards.id", index=True)
     grade: int                                  # 0–5 (SM-2 grade scale)
-    reviewed_at: datetime = Field(default_factory=datetime.utcnow, index=True)
+    reviewed_at: datetime = Field(default_factory=lambda: clock.now_utc(), index=True)
 
 
 class StudySession(SQLModel, table=True):
@@ -52,7 +56,7 @@ class StudySession(SQLModel, table=True):
     __tablename__ = "study_sessions"
 
     id: Optional[int] = Field(default=None, primary_key=True)
-    started_at: datetime = Field(default_factory=datetime.utcnow)
+    started_at: datetime = Field(default_factory=lambda: clock.now_utc())
     ended_at: Optional[datetime] = None
     cards_reviewed: int = Field(default=0)
     correct: int = Field(default=0)     # grade >= 3
