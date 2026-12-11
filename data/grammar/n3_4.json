@@ -1,0 +1,741 @@
+{
+  "source": "Written for this project (MIT). JLPT N3 grammar, batch 4 of 4. Furigana added by tools/grammar_furigana.py.",
+  "points": [
+    {
+      "slug": "n3-tokoro-ni",
+      "level": "N3",
+      "pattern": "〜ところに／ところへ",
+      "meaning_en": "just when; at the moment (that)",
+      "formation": "Vる／Vている／Vた ＋ ところに／ところへ／ところを",
+      "nuance": "Something, often someone arriving, happens at a particular moment. ところを goes with verbs like 見る and 起こす: 寝ているところを起こされた.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "出かけようとしているところに、友だちが来た。",
+          "en": "A friend turned up just as I was about to go out.",
+          "answer": "ところに",
+          "ruby": "<ruby>出<rt>で</rt></ruby>かけようとしているところに、<ruby>友<rt>とも</rt></ruby>だちが<ruby>来<rt>き</rt></ruby>た。"
+        },
+        {
+          "jp": "困っているところへ、先輩が助けに来てくれた。",
+          "en": "Just when I was in trouble, a senior colleague came to help.",
+          "answer": "ところへ",
+          "ruby": "<ruby>困<rt>こま</rt></ruby>っているところへ、<ruby>先輩<rt>せんぱい</rt></ruby>が<ruby>助<rt>たす</rt></ruby>けに<ruby>来<rt>き</rt></ruby>てくれた。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-to-shite-mo",
+      "level": "N3",
+      "pattern": "〜としても",
+      "meaning_en": "even if; even supposing",
+      "formation": "plain form ＋ としても",
+      "nuance": "A hypothetical concession: even if this were true, the outcome stays the same. Often with たとえ or 仮に.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "今から急いだとしても、間に合わないだろう。",
+          "en": "Even if we hurried now, we probably wouldn't make it.",
+          "answer": "としても",
+          "ruby": "<ruby>今<rt>いま</rt></ruby>から<ruby>急<rt>いそ</rt></ruby>いだとしても、<ruby>間<rt>ま</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わないだろう。"
+        },
+        {
+          "jp": "失敗したとしても、やってみる価値はある。",
+          "en": "Even if it fails, it's worth trying.",
+          "answer": "としても",
+          "ruby": "<ruby>失敗<rt>しっぱい</rt></ruby>したとしても、やってみる<ruby>価値<rt>かち</rt></ruby>はある。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-ni-shite-mo",
+      "level": "N3",
+      "pattern": "〜にしても",
+      "meaning_en": "even if; even granting that",
+      "formation": "plain form (なA／N) ＋ にしても",
+      "nuance": "Accepts a point but adds a reservation. AにしてもBにしても = 'whether A or B'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "忙しいにしても、連絡ぐらいはしてほしい。",
+          "en": "Even if you're busy, I'd like you to at least get in touch.",
+          "answer": "にしても",
+          "ruby": "<ruby>忙<rt>いそが</rt></ruby>しいにしても、<ruby>連絡<rt>れんらく</rt></ruby>ぐらいはしてほしい。"
+        },
+        {
+          "jp": "冗談にしても、それは言いすぎだ。",
+          "en": "Even as a joke, that's going too far.",
+          "answer": "にしても",
+          "ruby": "<ruby>冗談<rt>じょうだん</rt></ruby>にしても、それは<ruby>言<rt>い</rt></ruby>いすぎだ。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-ikura-te-mo",
+      "level": "N3",
+      "pattern": "いくら〜ても",
+      "meaning_en": "no matter how (much)",
+      "formation": "いくら ＋ Vて／いAくて／なAで／Nで ＋ も",
+      "nuance": "However much effort or degree, the result doesn't change. どんなに〜ても means the same.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "いくら練習しても、なかなか上手にならない。",
+          "en": "No matter how much I practise, I just don't get better.",
+          "answer": "いくら",
+          "ruby": "いくら<ruby>練習<rt>れんしゅう</rt></ruby>しても、なかなか<ruby>上手<rt>じょうず</rt></ruby>にならない。"
+        },
+        {
+          "jp": "いくら安くても、使わないものは買わない。",
+          "en": "However cheap it is, I don't buy things I won't use.",
+          "answer": "いくら",
+          "ruby": "いくら<ruby>安<rt>やす</rt></ruby>くても、<ruby>使<rt>つか</rt></ruby>わないものは<ruby>買<rt>か</rt></ruby>わない。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-ba-ii-noni",
+      "level": "N3",
+      "pattern": "〜ばいいのに",
+      "meaning_en": "I wish; it would be good if",
+      "formation": "Vば ＋ いいのに　·　Vたら ＋ いいのに",
+      "nuance": "A wish about now, or advice with a hint of frustration when said about someone else. For regret about the past, use 〜ばよかった.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "雨がやめばいいのに。",
+          "en": "I wish the rain would stop.",
+          "answer": "ばいいのに",
+          "ruby": "<ruby>雨<rt>あめ</rt></ruby>がやめばいいのに。"
+        },
+        {
+          "jp": "そんなに疲れているなら、早く寝ればいいのに。",
+          "en": "If you're that tired, you should just go to bed early.",
+          "answer": "ばいいのに",
+          "ruby": "そんなに<ruby>疲<rt>つか</rt></ruby>れているなら、<ruby>早<rt>はや</rt></ruby>く<ruby>寝<rt>ね</rt></ruby>ればいいのに。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-ge",
+      "level": "N3",
+      "pattern": "〜げ",
+      "meaning_en": "seeming; looking (…)",
+      "formation": "いA(〜い) ＋ げ　·　なA ＋ げ　·　Vます-stem ＋ げ",
+      "nuance": "How someone looks from the outside: 悲しげな顔, 楽しげに話す. A little literary; in speech 〜そう is more common.",
+      "style": "written",
+      "examples": [
+        {
+          "jp": "彼女は悲しげな顔をしていた。",
+          "en": "She had a sad look on her face.",
+          "answer": "げ",
+          "ruby": "<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>悲<rt>かな</rt></ruby>しげな<ruby>顔<rt>かお</rt></ruby>をしていた。"
+        },
+        {
+          "jp": "子どもたちが楽しげに歌っている。",
+          "en": "The children are singing happily.",
+          "answer": "げ",
+          "ruby": "<ruby>子<rt>こ</rt></ruby>どもたちが<ruby>楽<rt>たの</rt></ruby>しげに<ruby>歌<rt>うた</rt></ruby>っている。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-you-ni-natte-iru",
+      "level": "N3",
+      "pattern": "〜ようになっている",
+      "meaning_en": "is designed to; is set up so that",
+      "formation": "Vる／Vない ＋ ようになっている",
+      "nuance": "Describes how a machine or system works. Compare 〜ようになる, a change over time.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "このドアは、人が近づくと自動で開くようになっている。",
+          "en": "This door is designed to open automatically when someone comes near.",
+          "answer": "ようになっている",
+          "ruby": "このドアは、<ruby>人<rt>ひと</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>づくと<ruby>自動<rt>じどう</rt></ruby>で<ruby>開<rt>ひら</rt></ruby>くようになっている。"
+        },
+        {
+          "jp": "このパソコンは、しばらく使わないと画面が暗くなるようになっています。",
+          "en": "This computer is set so the screen goes dark if you don't use it for a while.",
+          "answer": "ようになっています",
+          "ruby": "このパソコンは、しばらく<ruby>使<rt>つか</rt></ruby>わないと<ruby>画面<rt>がめん</rt></ruby>が<ruby>暗<rt>くら</rt></ruby>くなるようになっています。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-te-miseru",
+      "level": "N3",
+      "pattern": "〜てみせる",
+      "meaning_en": "I'll show you I can; to show how",
+      "formation": "Vて ＋ みせる",
+      "nuance": "Strong determination to achieve something, as if to prove it to others: 絶対に合格してみせる. Also, literally, showing someone how: やってみせる.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "今年こそ、絶対に合格してみせる。",
+          "en": "This year I'm going to pass, no matter what.",
+          "answer": "てみせる",
+          "ruby": "<ruby>今年<rt>ことし</rt></ruby>こそ、<ruby>絶対<rt>ぜったい</rt></ruby>に<ruby>合格<rt>ごうかく</rt></ruby>してみせる。"
+        },
+        {
+          "jp": "先生が、まず自分でやってみせてくれた。",
+          "en": "The teacher first showed us how to do it.",
+          "answer": "てみせて",
+          "ruby": "<ruby>先生<rt>せんせい</rt></ruby>が、まず<ruby>自分<rt>じぶん</rt></ruby>でやってみせてくれた。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-kara-to-itte",
+      "level": "N3",
+      "pattern": "〜からといって",
+      "meaning_en": "just because … (doesn't mean)",
+      "formation": "plain form ＋ からといって ＋ negative",
+      "nuance": "Rejects a simple conclusion: 'just because A, it doesn't follow that B'. The second half is usually negative (〜わけではない, 〜とは限らない).",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "日本人だからといって、敬語が完璧なわけではない。",
+          "en": "Just because someone is Japanese doesn't mean their keigo is perfect.",
+          "answer": "からといって",
+          "ruby": "<ruby>日本人<rt>にほんじん</rt></ruby>だからといって、<ruby>敬語<rt>けいご</rt></ruby>が<ruby>完璧<rt>かんぺき</rt></ruby>なわけではない。"
+        },
+        {
+          "jp": "高いからといって、品質がいいとは限らない。",
+          "en": "Just because it's expensive doesn't mean the quality is good.",
+          "answer": "からといって",
+          "ruby": "<ruby>高<rt>たか</rt></ruby>いからといって、<ruby>品質<rt>ひんしつ</rt></ruby>がいいとは<ruby>限<rt>かぎ</rt></ruby>らない。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-tsumori-de",
+      "level": "N3",
+      "pattern": "〜つもりで",
+      "meaning_en": "as if; with the idea of",
+      "formation": "Vた／Vる ＋ つもりで　·　Nの ＋ つもりで",
+      "nuance": "Acting as if something were the case: 旅行したつもりで貯金する = save the money as if you'd been on the trip.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "旅行に行ったつもりで、そのお金を貯金した。",
+          "en": "I saved the money as if I'd gone on the trip.",
+          "answer": "つもりで",
+          "ruby": "<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>ったつもりで、そのお<ruby>金<rt>かね</rt></ruby>を<ruby>貯金<rt>ちょきん</rt></ruby>した。"
+        },
+        {
+          "jp": "先生になったつもりで、友だちに説明してみてください。",
+          "en": "Try explaining it to your friend as if you were the teacher.",
+          "answer": "つもりで",
+          "ruby": "<ruby>先生<rt>せんせい</rt></ruby>になったつもりで、<ruby>友<rt>とも</rt></ruby>だちに<ruby>説明<rt>せつめい</rt></ruby>してみてください。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-ta-tsumori",
+      "level": "N3",
+      "pattern": "〜たつもり",
+      "meaning_en": "thought I had; believe I did",
+      "formation": "Vた ＋ つもり(だ)",
+      "nuance": "The speaker believes something is done or true, but it may not be: 鍵をかけたつもりだった = 'I thought I'd locked it'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "鍵をかけたつもりだったのに、開いていた。",
+          "en": "I thought I'd locked it, but it was open.",
+          "answer": "たつもり",
+          "ruby": "<ruby>鍵<rt>かぎ</rt></ruby>をかけたつもりだったのに、<ruby>開<rt>あ</rt></ruby>いていた。"
+        },
+        {
+          "jp": "丁寧に書いたつもりですが、間違いがあったらすみません。",
+          "en": "I believe I wrote it carefully, but I'm sorry if there are any mistakes.",
+          "answer": "たつもり",
+          "ruby": "<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>書<rt>か</rt></ruby>いたつもりですが、<ruby>間違<rt>まちが</rt></ruby>いがあったらすみません。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-sei-ka",
+      "level": "N3",
+      "pattern": "〜せいか",
+      "meaning_en": "perhaps because",
+      "formation": "plain form (なAな／Nの) ＋ せいか",
+      "nuance": "A possible cause the speaker isn't sure about, usually of something bad. For a good result: 〜おかげか.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "寝不足のせいか、頭が痛い。",
+          "en": "Maybe because I haven't slept enough, I have a headache.",
+          "answer": "せいか",
+          "ruby": "<ruby>寝不足<rt>ねぶそく</rt></ruby>のせいか、<ruby>頭<rt>あたま</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>い。"
+        },
+        {
+          "jp": "年のせいか、最近疲れやすい。",
+          "en": "Perhaps it's my age, but I get tired easily these days.",
+          "answer": "せいか",
+          "ruby": "<ruby>年<rt>とし</rt></ruby>のせいか、<ruby>最近<rt>さいきん</rt></ruby><ruby>疲<rt>つか</rt></ruby>れやすい。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-tara-discovery",
+      "level": "N3",
+      "pattern": "〜たら (discovery)",
+      "meaning_en": "when I did …, I found",
+      "formation": "Vたら ＋ past (〜た)",
+      "nuance": "Something discovered or unexpected after an action. The second half is in the past and is not something the speaker controlled. 〜と〜た works the same way.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "家に帰ったら、荷物が届いていた。",
+          "en": "When I got home, a package had arrived.",
+          "answer": "たら",
+          "ruby": "<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>ったら、<ruby>荷物<rt>にもつ</rt></ruby>が<ruby>届<rt>とど</rt></ruby>いていた。"
+        },
+        {
+          "jp": "窓を開けたら、雪が降っていた。",
+          "en": "When I opened the window, it was snowing.",
+          "answer": "たら",
+          "ruby": "<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けたら、<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>っていた。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-dake-as-much",
+      "level": "N3",
+      "pattern": "〜だけ (as much as)",
+      "meaning_en": "as much as; all (that)",
+      "formation": "Vる／Vたい／Vられる ＋ だけ　·　なAな ＋ だけ　·　できるだけ",
+      "nuance": "As much as possible or wanted: 好きなだけ食べて = 'eat as much as you like'. できるだけ = 'as … as possible'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "好きなだけ食べてください。",
+          "en": "Please eat as much as you like.",
+          "answer": "だけ",
+          "ruby": "<ruby>好<rt>す</rt></ruby>きなだけ<ruby>食<rt>た</rt></ruby>べてください。"
+        },
+        {
+          "jp": "できるだけ早く返事をください。",
+          "en": "Please reply as soon as possible.",
+          "answer": "だけ",
+          "ruby": "できるだけ<ruby>早<rt>はや</rt></ruby>く<ruby>返事<rt>へんじ</rt></ruby>をください。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-you-ga-nai",
+      "level": "N3",
+      "pattern": "〜ようがない",
+      "meaning_en": "there's no way to",
+      "formation": "Vます-stem ＋ ようがない　·　Nの ＋ しようがない",
+      "nuance": "Impossible because there's no method or means: 連絡のしようがない = 'there's no way to contact them'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "電話番号がわからないので、連絡のしようがない。",
+          "en": "I don't know the phone number, so there's no way to contact them.",
+          "answer": "ようがない",
+          "ruby": "<ruby>電話番号<rt>でんわばんごう</rt></ruby>がわからないので、<ruby>連絡<rt>れんらく</rt></ruby>のしようがない。"
+        },
+        {
+          "jp": "こんなにひどく壊れていたら、直しようがない。",
+          "en": "If it's broken this badly, there's no way to fix it.",
+          "answer": "ようがない",
+          "ruby": "こんなにひどく<ruby>壊<rt>こわ</rt></ruby>れていたら、<ruby>直<rt>なお</rt></ruby>しようがない。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-o-kikkake-ni",
+      "level": "N3",
+      "pattern": "〜をきっかけに",
+      "meaning_en": "triggered by; since",
+      "formation": "N ＋ をきっかけに(して)",
+      "nuance": "An event that started something new: 留学をきっかけに = 'studying abroad was what started …'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "アニメをきっかけに、日本語の勉強を始めた。",
+          "en": "Anime is what got me started studying Japanese.",
+          "answer": "をきっかけに",
+          "ruby": "アニメをきっかけに、<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めた。"
+        },
+        {
+          "jp": "転職をきっかけに、東京に引っ越した。",
+          "en": "I moved to Tokyo when I changed jobs.",
+          "answer": "をきっかけに",
+          "ruby": "<ruby>転職<rt>てんしょく</rt></ruby>をきっかけに、<ruby>東京<rt>とうきょう</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>した。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-nanka",
+      "level": "N3",
+      "pattern": "〜なんか",
+      "meaning_en": "things like; (someone) like",
+      "formation": "N ＋ なんか",
+      "nuance": "Casual form of 〜など. Gives an example (お茶なんかどう？) or plays something down, including yourself (私なんか…).",
+      "style": "casual",
+      "examples": [
+        {
+          "jp": "私なんか、まだまだです。",
+          "en": "Someone like me still has a long way to go.",
+          "answer": "なんか",
+          "ruby": "<ruby>私<rt>わたし</rt></ruby>なんか、まだまだです。"
+        },
+        {
+          "jp": "飲み物は、お茶なんかどうですか。",
+          "en": "For a drink, how about something like tea?",
+          "answer": "なんか",
+          "ruby": "<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>は、お<ruby>茶<rt>ちゃ</rt></ruby>なんかどうですか。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-mono-da-kara",
+      "level": "N3",
+      "pattern": "〜ものだから",
+      "meaning_en": "because (as an excuse)",
+      "formation": "plain form (なAな／Nな) ＋ ものだから",
+      "nuance": "Gives a reason as a personal explanation or excuse, often while apologising. Casual: 〜もんだから. The second half can't be an order or request.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "道が混んでいたものだから、遅くなってしまいました。",
+          "en": "The roads were busy, so I ended up being late.",
+          "answer": "ものだから",
+          "ruby": "<ruby>道<rt>みち</rt></ruby>が<ruby>混<rt>こ</rt></ruby>んでいたものだから、<ruby>遅<rt>おそ</rt></ruby>くなってしまいました。"
+        },
+        {
+          "jp": "あまりにおいしかったものだから、全部食べてしまった。",
+          "en": "It was so delicious that I ate the whole thing.",
+          "answer": "ものだから",
+          "ruby": "あまりにおいしかったものだから、<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>食<rt>た</rt></ruby>べてしまった。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-tatte",
+      "level": "N3",
+      "pattern": "〜たって／だって",
+      "meaning_en": "even if (casual)",
+      "formation": "Vた ＋ って　·　いAくたって　·　なA／N ＋ だって",
+      "nuance": "Casual form of 〜ても. With question words: いつ行ったって = 'whenever you go'.",
+      "style": "casual",
+      "examples": [
+        {
+          "jp": "今から走ったって、間に合わないよ。",
+          "en": "Even if you run now, you won't make it.",
+          "answer": "たって",
+          "ruby": "<ruby>今<rt>いま</rt></ruby>から<ruby>走<rt>はし</rt></ruby>ったって、<ruby>間<rt>ま</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わないよ。"
+        },
+        {
+          "jp": "いくら高くたって、欲しいものは欲しい。",
+          "en": "However expensive it is, I want what I want.",
+          "answer": "たって",
+          "ruby": "いくら<ruby>高<rt>たか</rt></ruby>くたって、<ruby>欲<rt>ほ</rt></ruby>しいものは<ruby>欲<rt>ほ</rt></ruby>しい。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-demo-suggestion",
+      "level": "N3",
+      "pattern": "〜でも (suggestion)",
+      "meaning_en": "… or something",
+      "formation": "N ＋ でも",
+      "nuance": "Softens a suggestion by offering one example: お茶でも飲みませんか = 'shall we have tea or something?'. Not the でも meaning 'but' or 'even'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "時間があったら、お茶でも飲みませんか。",
+          "en": "If you have time, shall we have some tea or something?",
+          "answer": "でも",
+          "ruby": "<ruby>時間<rt>じかん</rt></ruby>があったら、お<ruby>茶<rt>ちゃ</rt></ruby>でも<ruby>飲<rt>の</rt></ruby>みませんか。"
+        },
+        {
+          "jp": "週末、映画でも見に行こうか。",
+          "en": "Shall we go and see a film or something this weekend?",
+          "answer": "でも",
+          "ruby": "<ruby>週末<rt>しゅうまつ</rt></ruby>、<ruby>映画<rt>えいが</rt></ruby>でも<ruby>見<rt>み</rt></ruby>に<ruby>行<rt>い</rt></ruby>こうか。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-suffering-passive",
+      "level": "N3",
+      "pattern": "〜られる (suffering passive)",
+      "meaning_en": "had (something) happen to me",
+      "formation": "V passive (〜られる／〜れる)",
+      "nuance": "The 'suffering passive': something someone else does affects the speaker badly. Works even with intransitive verbs: 雨に降られた = 'I got caught in the rain'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "帰り道で雨に降られた。",
+          "en": "I got caught in the rain on the way home.",
+          "answer": "られた",
+          "ruby": "<ruby>帰<rt>かえ</rt></ruby>り<ruby>道<rt>みち</rt></ruby>で<ruby>雨<rt>あめ</rt></ruby>に<ruby>降<rt>ふ</rt></ruby>られた。"
+        },
+        {
+          "jp": "友だちに来られて、勉強できなかった。",
+          "en": "A friend came over, so I couldn't study.",
+          "answer": "られて",
+          "ruby": "<ruby>友<rt>とも</rt></ruby>だちに<ruby>来<rt>こ</rt></ruby>られて、<ruby>勉強<rt>べんきょう</rt></ruby>できなかった。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-buri",
+      "level": "N3",
+      "pattern": "〜ぶり",
+      "meaning_en": "for the first time in (a period)",
+      "formation": "period ＋ ぶり(に／の)",
+      "nuance": "Something happens again after a long gap: 三年ぶりに = 'for the first time in three years'. 久しぶり is the everyday form.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "三年ぶりに国に帰った。",
+          "en": "I went back to my home country for the first time in three years.",
+          "answer": "ぶり",
+          "ruby": "<ruby>三<rt>さん</rt></ruby><ruby>年<rt>ねん</rt></ruby>ぶりに<ruby>国<rt>くに</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>った。"
+        },
+        {
+          "jp": "十年ぶりの大雪で、電車が止まった。",
+          "en": "The heaviest snow in ten years stopped the trains.",
+          "answer": "ぶり",
+          "ruby": "<ruby>十<rt>じゅう</rt></ruby><ruby>年<rt>ねん</rt></ruby>ぶりの<ruby>大雪<rt>おおゆき</rt></ruby>で、<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>止<rt>と</rt></ruby>まった。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-ni-kakete",
+      "level": "N3",
+      "pattern": "〜から〜にかけて",
+      "meaning_en": "from … through",
+      "formation": "N ＋ から ＋ N ＋ にかけて",
+      "nuance": "A rough range of time or place, without exact limits: 今夜から明日にかけて. Compare 〜から〜まで, which is exact.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "今夜から明日の朝にかけて、雪が降るでしょう。",
+          "en": "Snow is expected from tonight through tomorrow morning.",
+          "answer": "にかけて",
+          "ruby": "<ruby>今夜<rt>こんや</rt></ruby>から<ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>にかけて、<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>るでしょう。"
+        },
+        {
+          "jp": "関東から東北にかけて、強い風が吹いている。",
+          "en": "Strong winds are blowing from Kanto through Tohoku.",
+          "answer": "にかけて",
+          "ruby": "<ruby>関東<rt>かんとう</rt></ruby>から<ruby>東北<rt>とうほく</rt></ruby>にかけて、<ruby>強<rt>つよ</rt></ruby>い<ruby>風<rt>かぜ</rt></ruby>が<ruby>吹<rt>ふ</rt></ruby>いている。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-koto-rules",
+      "level": "N3",
+      "pattern": "〜こと (rules)",
+      "meaning_en": "must (in written instructions)",
+      "formation": "Vる／Vない ＋ こと",
+      "nuance": "Ends a sentence to state a rule or instruction in notices, exams and handouts: 遅れないこと. Written and direct.",
+      "style": "written",
+      "examples": [
+        {
+          "jp": "レポートは金曜日までに提出すること。",
+          "en": "Reports must be handed in by Friday.",
+          "answer": "こと",
+          "ruby": "レポートは<ruby>金曜日<rt>きんようび</rt></ruby>までに<ruby>提出<rt>ていしゅつ</rt></ruby>すること。"
+        },
+        {
+          "jp": "試験中は、携帯電話の電源を切ること。",
+          "en": "Mobile phones must be switched off during the exam.",
+          "answer": "こと",
+          "ruby": "<ruby>試験<rt>しけん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>は、<ruby>携帯<rt>けいたい</rt></ruby><ruby>電話<rt>でんわ</rt></ruby>の<ruby>電源<rt>でんげん</rt></ruby>を<ruby>切<rt>き</rt></ruby>ること。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-made-even",
+      "level": "N3",
+      "pattern": "〜まで (even)",
+      "meaning_en": "even; on top of that",
+      "formation": "N ＋ まで",
+      "nuance": "Adds a surprising extreme: 親友にまで = 'even my best friend'. Similar to 〜さえ, but まで suggests 'on top of everything else'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "雨だけでなく、風まで強くなってきた。",
+          "en": "Not only is it raining, but the wind has picked up too.",
+          "answer": "まで",
+          "ruby": "<ruby>雨<rt>あめ</rt></ruby>だけでなく、<ruby>風<rt>かぜ</rt></ruby>まで<ruby>強<rt>つよ</rt></ruby>くなってきた。"
+        },
+        {
+          "jp": "親友にまで嘘をつかれた。",
+          "en": "Even my best friend lied to me.",
+          "answer": "まで",
+          "ruby": "<ruby>親友<rt>しんゆう</rt></ruby>にまで<ruby>嘘<rt>うそ</rt></ruby>をつかれた。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-kiri",
+      "level": "N3",
+      "pattern": "〜きり",
+      "meaning_en": "only; (did …) and never since",
+      "formation": "Vた ＋ きり　·　N ＋ きり",
+      "nuance": "Two uses: 'only' (二人きり = just the two of us) and 'since then, nothing more' (出かけたきり帰ってこない). Casual: 〜っきり.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "二人きりで話したいことがある。",
+          "en": "There's something I want to talk about, just the two of us.",
+          "answer": "きり",
+          "ruby": "<ruby>二人<rt>ふたり</rt></ruby>きりで<ruby>話<rt>はな</rt></ruby>したいことがある。"
+        },
+        {
+          "jp": "兄は朝出かけたきり、まだ帰ってこない。",
+          "en": "My brother went out this morning and still hasn't come back.",
+          "answer": "きり",
+          "ruby": "<ruby>兄<rt>あに</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby><ruby>出<rt>で</rt></ruby>かけたきり、まだ<ruby>帰<rt>かえ</rt></ruby>ってこない。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-ka-to-iu-to",
+      "level": "N3",
+      "pattern": "〜かというと",
+      "meaning_en": "if you ask (why, which…)",
+      "formation": "question word ＋ 〜か ＋ というと　·　どちらかというと",
+      "nuance": "Raises a question and then answers it: なぜかというと = 'the reason is'. どちらかというと = 'if anything, rather'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "どちらかというと、私は夏より冬が好きだ。",
+          "en": "If anything, I prefer winter to summer.",
+          "answer": "かというと",
+          "ruby": "どちらかというと、<ruby>私<rt>わたし</rt></ruby>は<ruby>夏<rt>なつ</rt></ruby>より<ruby>冬<rt>ふゆ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きだ。"
+        },
+        {
+          "jp": "なぜ遅れたかというと、電車が止まったからです。",
+          "en": "Why was I late? Because the train stopped.",
+          "answer": "かというと",
+          "ruby": "なぜ<ruby>遅<rt>おく</rt></ruby>れたかというと、<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>止<rt>と</rt></ruby>まったからです。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-tatoe-te-mo",
+      "level": "N3",
+      "pattern": "たとえ〜ても",
+      "meaning_en": "even if",
+      "formation": "たとえ ＋ Vて／いAくて／なAで／Nで ＋ も",
+      "nuance": "Makes 〜ても stronger: even in the extreme case, the result doesn't change. Written: たとえ〜としても.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "たとえ反対されても、私は留学したい。",
+          "en": "Even if they're against it, I want to study abroad.",
+          "answer": "たとえ",
+          "ruby": "たとえ<ruby>反対<rt>はんたい</rt></ruby>されても、<ruby>私<rt>わたし</rt></ruby>は<ruby>留学<rt>りゅうがく</rt></ruby>したい。"
+        },
+        {
+          "jp": "たとえ雨でも、試合は行われます。",
+          "en": "Even if it rains, the match will go ahead.",
+          "answer": "たとえ",
+          "ruby": "たとえ<ruby>雨<rt>あめ</rt></ruby>でも、<ruby>試合<rt>しあい</rt></ruby>は<ruby>行<rt>おこな</rt></ruby>われます。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-nai-uchi-ni",
+      "level": "N3",
+      "pattern": "〜ないうちに",
+      "meaning_en": "before (something happens)",
+      "formation": "Vない ＋ うちに",
+      "nuance": "Do something before an unwanted change: 暗くならないうちに帰ろう. Literally 'while it hasn't yet …'. See 〜うちに.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "暗くならないうちに、家に帰ろう。",
+          "en": "Let's go home before it gets dark.",
+          "answer": "ないうちに",
+          "ruby": "<ruby>暗<rt>くら</rt></ruby>くならないうちに、<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>ろう。"
+        },
+        {
+          "jp": "忘れないうちに、メモしておきます。",
+          "en": "I'll write it down before I forget.",
+          "answer": "ないうちに",
+          "ruby": "<ruby>忘<rt>わす</rt></ruby>れないうちに、メモしておきます。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-koto-wa-ga",
+      "level": "N3",
+      "pattern": "〜ことは〜が",
+      "meaning_en": "it's true that … but",
+      "formation": "V ＋ ことは ＋ (same) V ＋ が／けど",
+      "nuance": "Admits something, but only partly: 読んだことは読んだが = 'I did read it, but …'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "読んだことは読んだが、内容はよく覚えていない。",
+          "en": "I did read it, but I don't remember much of it.",
+          "answer": "ことは",
+          "ruby": "<ruby>読<rt>よ</rt></ruby>んだことは<ruby>読<rt>よ</rt></ruby>んだが、<ruby>内容<rt>ないよう</rt></ruby>はよく<ruby>覚<rt>おぼ</rt></ruby>えていない。"
+        },
+        {
+          "jp": "行くことは行くけど、少し遅れると思う。",
+          "en": "I am going, but I think I'll be a bit late.",
+          "answer": "ことは",
+          "ruby": "<ruby>行<rt>い</rt></ruby>くことは<ruby>行<rt>い</rt></ruby>くけど、<ruby>少<rt>すこ</rt></ruby>し<ruby>遅<rt>おく</rt></ruby>れると<ruby>思<rt>おも</rt></ruby>う。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-te-mo-shikata-ga-nai",
+      "level": "N3",
+      "pattern": "〜てもしかたがない",
+      "meaning_en": "it's no use; there's no point",
+      "formation": "Vて ＋ もしかたがない",
+      "nuance": "Doing this won't change anything: 今さら後悔してもしかたがない. Different from 〜てしかたがない ('can't help feeling'), which has no も.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "今さら後悔してもしかたがない。",
+          "en": "There's no point regretting it now.",
+          "answer": "てもしかたがない",
+          "ruby": "<ruby>今<rt>いま</rt></ruby>さら<ruby>後悔<rt>こうかい</rt></ruby>してもしかたがない。"
+        },
+        {
+          "jp": "ここで待っていてもしかたがないから、先に行こう。",
+          "en": "There's no use waiting here, so let's go on ahead.",
+          "answer": "てもしかたがない",
+          "ruby": "ここで<ruby>待<rt>ま</rt></ruby>っていてもしかたがないから、<ruby>先<rt>さき</rt></ruby>に<ruby>行<rt>い</rt></ruby>こう。"
+        }
+      ]
+    },
+    {
+      "slug": "n3-tara-dou",
+      "level": "N3",
+      "pattern": "〜たらどう",
+      "meaning_en": "why don't you",
+      "formation": "Vたら ＋ どう(ですか)",
+      "nuance": "Suggests something to the listener. To a superior, 〜てはいかがでしょうか is safer.",
+      "style": "casual",
+      "examples": [
+        {
+          "jp": "疲れているなら、少し休憩したらどう？",
+          "en": "If you're tired, why don't you take a break?",
+          "answer": "たらどう",
+          "ruby": "<ruby>疲<rt>つか</rt></ruby>れているなら、<ruby>少<rt>すこ</rt></ruby>し<ruby>休憩<rt>きゅうけい</rt></ruby>したらどう？"
+        },
+        {
+          "jp": "先生に相談してみたらどうですか。",
+          "en": "Why don't you talk to your teacher about it?",
+          "answer": "たらどうですか",
+          "ruby": "<ruby>先生<rt>せんせい</rt></ruby>に<ruby>相談<rt>そうだん</rt></ruby>してみたらどうですか。"
+        }
+      ]
+    }
+  ]
+}

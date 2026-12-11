@@ -1,0 +1,789 @@
+{
+  "source": "Written for this project (MIT). JLPT N2 grammar, batch 1. Furigana and kana readings of kanji answers added by tools/grammar_furigana.py.",
+  "points": [
+    {
+      "slug": "n2-ni-kanshite",
+      "level": "N2",
+      "pattern": "〜に関して／に関する",
+      "pattern_reading": "〜にかんして／にかんする",
+      "meaning_en": "about; regarding",
+      "formation": "N ＋ に関して　·　N ＋ に関する ＋ N",
+      "nuance": "A formal 〜について, common in reports, meetings and email. Before a noun it becomes に関する (環境に関する問題).",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "この件に関して、何かご質問はありますか。",
+          "en": "Do you have any questions regarding this matter?",
+          "answer": "に関して",
+          "ruby": "この<ruby>件<rt>けん</rt></ruby>に<ruby>関<rt>かん</rt></ruby>して、<ruby>何<rt>なに</rt></ruby>かご<ruby>質問<rt>しつもん</rt></ruby>はありますか。",
+          "answer_reading": "にかんして"
+        },
+        {
+          "jp": "環境問題に関する本を読んでいる。",
+          "en": "I'm reading a book about environmental issues.",
+          "answer": "に関する",
+          "ruby": "<ruby>環境<rt>かんきょう</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでいる。",
+          "answer_reading": "にかんする"
+        }
+      ]
+    },
+    {
+      "slug": "n2-ni-taishite",
+      "level": "N2",
+      "pattern": "〜に対して",
+      "pattern_reading": "〜にたいして",
+      "meaning_en": "towards; against; whereas",
+      "formation": "N ＋ に対して　·　plain form ＋ のに対して",
+      "nuance": "Two uses: an attitude or action aimed at someone (客に対して丁寧だ), and a contrast between two things (〜のに対して). Compare 〜について, which is just 'about'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "彼はお客様に対して、いつも丁寧だ。",
+          "en": "He is always polite towards customers.",
+          "answer": "に対して",
+          "ruby": "<ruby>彼<rt>かれ</rt></ruby>はお<ruby>客様<rt>きゃくさま</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して、いつも<ruby>丁寧<rt>ていねい</rt></ruby>だ。",
+          "answer_reading": "にたいして"
+        },
+        {
+          "jp": "兄は背が高いのに対して、弟は低い。",
+          "en": "The older brother is tall, whereas the younger one is short.",
+          "answer": "のに対して",
+          "ruby": "<ruby>兄<rt>あに</rt></ruby>は<ruby>背<rt>せ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>いのに<ruby>対<rt>たい</rt></ruby>して、<ruby>弟<rt>おとうと</rt></ruby>は<ruby>低<rt>ひく</rt></ruby>い。",
+          "answer_reading": "のにたいして"
+        }
+      ]
+    },
+    {
+      "slug": "n2-ni-motozuite",
+      "level": "N2",
+      "pattern": "〜に基づいて",
+      "pattern_reading": "〜にもとづいて",
+      "meaning_en": "based on",
+      "formation": "N ＋ に基づいて　·　N ＋ に基づく ＋ N",
+      "nuance": "Based on facts, data, rules or experience as a foundation. Formal. Compare 〜をもとに, for material that something new is made from.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "アンケートの結果に基づいて、新しい商品を開発した。",
+          "en": "We developed a new product based on the survey results.",
+          "answer": "に基づいて",
+          "ruby": "アンケートの<ruby>結果<rt>けっか</rt></ruby>に<ruby>基<rt>もと</rt></ruby>づいて、<ruby>新<rt>あたら</rt></ruby>しい<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>開発<rt>かいはつ</rt></ruby>した。",
+          "answer_reading": "にもとづいて"
+        },
+        {
+          "jp": "この映画は事実に基づいている。",
+          "en": "This film is based on true events.",
+          "answer": "に基づいて",
+          "ruby": "この<ruby>映画<rt>えいが</rt></ruby>は<ruby>事実<rt>じじつ</rt></ruby>に<ruby>基<rt>もと</rt></ruby>づいている。",
+          "answer_reading": "にもとづいて"
+        }
+      ]
+    },
+    {
+      "slug": "n2-o-chuushin-ni",
+      "level": "N2",
+      "pattern": "〜を中心に",
+      "pattern_reading": "〜をちゅうしんに",
+      "meaning_en": "centred on; mainly",
+      "formation": "N ＋ を中心に(して)　·　N ＋ を中心とした ＋ N",
+      "nuance": "Names the centre or main part of something: 若者を中心に人気がある = 'popular mainly among young people'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "この歌は若者を中心に人気がある。",
+          "en": "This song is popular, mainly among young people.",
+          "answer": "を中心に",
+          "ruby": "この<ruby>歌<rt>うた</rt></ruby>は<ruby>若者<rt>わかもの</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby>に<ruby>人気<rt>にんき</rt></ruby>がある。",
+          "answer_reading": "をちゅうしんに"
+        },
+        {
+          "jp": "地球は太陽を中心に回っている。",
+          "en": "The earth revolves around the sun.",
+          "answer": "を中心に",
+          "ruby": "<ruby>地球<rt>ちきゅう</rt></ruby>は<ruby>太陽<rt>たいよう</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby>に<ruby>回<rt>まわ</rt></ruby>っている。",
+          "answer_reading": "をちゅうしんに"
+        }
+      ]
+    },
+    {
+      "slug": "n2-ni-oujite",
+      "level": "N2",
+      "pattern": "〜に応じて",
+      "pattern_reading": "〜におうじて",
+      "meaning_en": "according to; in response to",
+      "formation": "N ＋ に応じて　·　N ＋ に応じた ＋ N",
+      "nuance": "Something changes to match a situation or request: 予算に応じて = 'depending on the budget'. Common in business.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "お客様のご要望に応じて、内容を変更いたします。",
+          "en": "We will change the content in response to the customer's requests.",
+          "answer": "に応じて",
+          "ruby": "お<ruby>客様<rt>きゃくさま</rt></ruby>のご<ruby>要望<rt>ようぼう</rt></ruby>に<ruby>応<rt>おう</rt></ruby>じて、<ruby>内容<rt>ないよう</rt></ruby>を<ruby>変更<rt>へんこう</rt></ruby>いたします。",
+          "answer_reading": "におうじて"
+        },
+        {
+          "jp": "レベルに応じたクラスを選んでください。",
+          "en": "Please choose a class that matches your level.",
+          "answer": "に応じた",
+          "ruby": "レベルに<ruby>応<rt>おう</rt></ruby>じたクラスを<ruby>選<rt>えら</rt></ruby>んでください。",
+          "answer_reading": "におうじた"
+        }
+      ]
+    },
+    {
+      "slug": "n2-o-tsuujite",
+      "level": "N2",
+      "pattern": "〜を通じて／を通して",
+      "pattern_reading": "〜をつうじて／をとおして",
+      "meaning_en": "through; via; throughout",
+      "formation": "N ＋ を通じて／を通して",
+      "nuance": "By means of something (友人を通じて知り合った), or throughout a period (一年を通して). を通して sounds a little more conversational.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "友人を通じて、今の妻と知り合った。",
+          "en": "I met my wife through a friend.",
+          "answer": "を通じて",
+          "ruby": "<ruby>友人<rt>ゆうじん</rt></ruby>を<ruby>通<rt>つう</rt></ruby>じて、<ruby>今<rt>いま</rt></ruby>の<ruby>妻<rt>つま</rt></ruby>と<ruby>知<rt>し</rt></ruby>り<ruby>合<rt>あ</rt></ruby>った。",
+          "answer_reading": "をつうじて"
+        },
+        {
+          "jp": "この地域は一年を通して暖かい。",
+          "en": "This area is warm all year round.",
+          "answer": "を通して",
+          "ruby": "この<ruby>地域<rt>ちいき</rt></ruby>は<ruby>一<rt>いち</rt></ruby><ruby>年<rt>ねん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>して<ruby>暖<rt>あたた</rt></ruby>かい。",
+          "answer_reading": "をとおして"
+        }
+      ]
+    },
+    {
+      "slug": "n2-ni-sotte",
+      "level": "N2",
+      "pattern": "〜に沿って",
+      "pattern_reading": "〜にそって",
+      "meaning_en": "along; in line with",
+      "formation": "N ＋ に沿って　·　N ＋ に沿った ＋ N",
+      "nuance": "Physically along something (川に沿って), or following a plan, policy or wish (方針に沿って).",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "川に沿って、桜の木が並んでいる。",
+          "en": "Cherry trees are lined up along the river.",
+          "answer": "に沿って",
+          "ruby": "<ruby>川<rt>かわ</rt></ruby>に<ruby>沿<rt>そ</rt></ruby>って、<ruby>桜<rt>さくら</rt></ruby>の<ruby>木<rt>き</rt></ruby>が<ruby>並<rt>なら</rt></ruby>んでいる。",
+          "answer_reading": "にそって"
+        },
+        {
+          "jp": "会社の方針に沿って、計画を見直した。",
+          "en": "We revised the plan in line with company policy.",
+          "answer": "に沿って",
+          "ruby": "<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>方針<rt>ほうしん</rt></ruby>に<ruby>沿<rt>そ</rt></ruby>って、<ruby>計画<rt>けいかく</rt></ruby>を<ruby>見直<rt>みなお</rt></ruby>した。",
+          "answer_reading": "にそって"
+        }
+      ]
+    },
+    {
+      "slug": "n2-ni-kuwaete",
+      "level": "N2",
+      "pattern": "〜に加えて",
+      "pattern_reading": "〜にくわえて",
+      "meaning_en": "in addition to",
+      "formation": "N ＋ に加えて",
+      "nuance": "Adds another thing of the same kind, often making a situation heavier: 雨に加えて風も強い. Formal; in speech, 〜だけでなく.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "雨に加えて、風も強くなってきた。",
+          "en": "On top of the rain, the wind has picked up too.",
+          "answer": "に加えて",
+          "ruby": "<ruby>雨<rt>あめ</rt></ruby>に<ruby>加<rt>くわ</rt></ruby>えて、<ruby>風<rt>かぜ</rt></ruby>も<ruby>強<rt>つよ</rt></ruby>くなってきた。",
+          "answer_reading": "にくわえて"
+        },
+        {
+          "jp": "通常の業務に加えて、新人の教育も担当している。",
+          "en": "In addition to my usual work, I'm in charge of training new staff.",
+          "answer": "に加えて",
+          "ruby": "<ruby>通常<rt>つうじょう</rt></ruby>の<ruby>業務<rt>ぎょうむ</rt></ruby>に<ruby>加<rt>くわ</rt></ruby>えて、<ruby>新人<rt>しんじん</rt></ruby>の<ruby>教育<rt>きょういく</rt></ruby>も<ruby>担当<rt>たんとう</rt></ruby>している。",
+          "answer_reading": "にくわえて"
+        }
+      ]
+    },
+    {
+      "slug": "n2-ni-hanshite",
+      "level": "N2",
+      "pattern": "〜に反して",
+      "pattern_reading": "〜にはんして",
+      "meaning_en": "contrary to; against",
+      "formation": "N ＋ に反して　·　N ＋ に反する ＋ N",
+      "nuance": "The result went against an expectation, a prediction or a rule: 予想に反して = 'contrary to expectations'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "予想に反して、試験はとても簡単だった。",
+          "en": "Contrary to expectations, the exam was very easy.",
+          "answer": "に反して",
+          "ruby": "<ruby>予想<rt>よそう</rt></ruby>に<ruby>反<rt>はん</rt></ruby>して、<ruby>試験<rt>しけん</rt></ruby>はとても<ruby>簡単<rt>かんたん</rt></ruby>だった。",
+          "answer_reading": "にはんして"
+        },
+        {
+          "jp": "それは法律に反する行為だ。",
+          "en": "That is an act against the law.",
+          "answer": "に反する",
+          "ruby": "それは<ruby>法律<rt>ほうりつ</rt></ruby>に<ruby>反<rt>はん</rt></ruby>する<ruby>行為<rt>こうい</rt></ruby>だ。",
+          "answer_reading": "にはんする"
+        }
+      ]
+    },
+    {
+      "slug": "n2-ni-tomonatte",
+      "level": "N2",
+      "pattern": "〜に伴って",
+      "pattern_reading": "〜にともなって",
+      "meaning_en": "along with; as",
+      "formation": "N／Vる ＋ に伴って／に伴い",
+      "nuance": "One change brings another: 人口の増加に伴って. Formal; close to 〜とともに and 〜につれて.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "人口の増加に伴って、住宅が不足している。",
+          "en": "With the growth in population, there is a shortage of housing.",
+          "answer": "に伴って",
+          "ruby": "<ruby>人口<rt>じんこう</rt></ruby>の<ruby>増加<rt>ぞうか</rt></ruby>に<ruby>伴<rt>ともな</rt></ruby>って、<ruby>住宅<rt>じゅうたく</rt></ruby>が<ruby>不足<rt>ふそく</rt></ruby>している。",
+          "answer_reading": "にともなって"
+        },
+        {
+          "jp": "経済の発展に伴い、環境問題が深刻になった。",
+          "en": "As the economy developed, environmental problems became serious.",
+          "answer": "に伴い",
+          "ruby": "<ruby>経済<rt>けいざい</rt></ruby>の<ruby>発展<rt>はってん</rt></ruby>に<ruby>伴<rt>ともな</rt></ruby>い、<ruby>環境<rt>かんきょう</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>が<ruby>深刻<rt>しんこく</rt></ruby>になった。",
+          "answer_reading": "にともない"
+        }
+      ]
+    },
+    {
+      "slug": "n2-ni-saishite",
+      "level": "N2",
+      "pattern": "〜に際して",
+      "pattern_reading": "〜にさいして",
+      "meaning_en": "on the occasion of; when",
+      "formation": "N／Vる ＋ に際して",
+      "nuance": "A formal 'when', for important one-off events: 入学に際して, 契約に際して. Close to 〜にあたって.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "契約に際して、いくつか確認させていただきます。",
+          "en": "Before signing the contract, allow me to confirm a few points.",
+          "answer": "に際して",
+          "ruby": "<ruby>契約<rt>けいやく</rt></ruby>に<ruby>際<rt>さい</rt></ruby>して、いくつか<ruby>確認<rt>かくにん</rt></ruby>させていただきます。",
+          "answer_reading": "にさいして"
+        },
+        {
+          "jp": "出発に際して、注意事項をご説明します。",
+          "en": "Before we depart, I'll explain some points to note.",
+          "answer": "に際して",
+          "ruby": "<ruby>出発<rt>しゅっぱつ</rt></ruby>に<ruby>際<rt>さい</rt></ruby>して、<ruby>注意<rt>ちゅうい</rt></ruby><ruby>事項<rt>じこう</rt></ruby>をご<ruby>説明<rt>せつめい</rt></ruby>します。",
+          "answer_reading": "にさいして"
+        }
+      ]
+    },
+    {
+      "slug": "n2-o-towazu",
+      "level": "N2",
+      "pattern": "〜を問わず",
+      "pattern_reading": "〜をとわず",
+      "meaning_en": "regardless of",
+      "formation": "N ＋ を問わず",
+      "nuance": "Whatever N is, it doesn't matter. Often with pairs or ranges: 年齢を問わず, 昼夜を問わず, 経験の有無を問わず. Common in job ads.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "このイベントは、年齢を問わず誰でも参加できる。",
+          "en": "Anyone can join this event, regardless of age.",
+          "answer": "を問わず",
+          "ruby": "このイベントは、<ruby>年齢<rt>ねんれい</rt></ruby>を<ruby>問<rt>と</rt></ruby>わず<ruby>誰<rt>だれ</rt></ruby>でも<ruby>参加<rt>さんか</rt></ruby>できる。",
+          "answer_reading": "をとわず"
+        },
+        {
+          "jp": "経験の有無を問わず、応募できます。",
+          "en": "You can apply whether or not you have experience.",
+          "answer": "を問わず",
+          "ruby": "<ruby>経験<rt>けいけん</rt></ruby>の<ruby>有無<rt>うむ</rt></ruby>を<ruby>問<rt>と</rt></ruby>わず、<ruby>応募<rt>おうぼ</rt></ruby>できます。",
+          "answer_reading": "をとわず"
+        }
+      ]
+    },
+    {
+      "slug": "n2-ni-kakawarazu",
+      "level": "N2",
+      "pattern": "〜にかかわらず",
+      "meaning_en": "regardless of",
+      "formation": "N ＋ にかかわらず　·　Vる Vない ＋ にかかわらず",
+      "nuance": "Whatever the condition, the outcome is the same; often with opposites (参加するしないにかかわらず). Kanji: 関わらず. Compare 〜にもかかわらず, 'despite'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "天気にかかわらず、試合は行われます。",
+          "en": "The match will go ahead regardless of the weather.",
+          "answer": "にかかわらず",
+          "ruby": "<ruby>天気<rt>てんき</rt></ruby>にかかわらず、<ruby>試合<rt>しあい</rt></ruby>は<ruby>行<rt>おこな</rt></ruby>われます。"
+        },
+        {
+          "jp": "参加するしないにかかわらず、返事をください。",
+          "en": "Please reply whether or not you will attend.",
+          "answer": "にかかわらず",
+          "ruby": "<ruby>参加<rt>さんか</rt></ruby>するしないにかかわらず、<ruby>返事<rt>へんじ</rt></ruby>をください。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-nimo-kakawarazu",
+      "level": "N2",
+      "pattern": "〜にもかかわらず",
+      "meaning_en": "despite; even though",
+      "formation": "plain form (なA／N) ＋ にもかかわらず",
+      "nuance": "Something happened in spite of a fact, often with surprise or criticism. More formal than 〜のに.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "雨にもかかわらず、たくさんの人が集まった。",
+          "en": "Despite the rain, lots of people turned up.",
+          "answer": "にもかかわらず",
+          "ruby": "<ruby>雨<rt>あめ</rt></ruby>にもかかわらず、たくさんの<ruby>人<rt>ひと</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まった。"
+        },
+        {
+          "jp": "彼は熱があるにもかかわらず、会社に来た。",
+          "en": "He came to work even though he had a fever.",
+          "answer": "にもかかわらず",
+          "ruby": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>熱<rt>ねつ</rt></ruby>があるにもかかわらず、<ruby>会社<rt>かいしゃ</rt></ruby>に<ruby>来<rt>き</rt></ruby>た。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-to-tomo-ni",
+      "level": "N2",
+      "pattern": "〜とともに",
+      "meaning_en": "together with; as",
+      "formation": "N ＋ とともに　·　Vる ＋ とともに",
+      "nuance": "A formal 'together with' (家族とともに), 'at the same time as', or change in step (年をとるとともに). Kanji: 共に.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "家族とともに、新しい年を迎えた。",
+          "en": "I welcomed the new year together with my family.",
+          "answer": "とともに",
+          "ruby": "<ruby>家族<rt>かぞく</rt></ruby>とともに、<ruby>新<rt>あたら</rt></ruby>しい<ruby>年<rt>とし</rt></ruby>を<ruby>迎<rt>むか</rt></ruby>えた。"
+        },
+        {
+          "jp": "年をとるとともに、体力が落ちてきた。",
+          "en": "As I've got older, my stamina has dropped.",
+          "answer": "とともに",
+          "ruby": "<ruby>年<rt>とし</rt></ruby>をとるとともに、<ruby>体力<rt>たいりょく</rt></ruby>が<ruby>落<rt>お</rt></ruby>ちてきた。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-ni-oite",
+      "level": "N2",
+      "pattern": "〜において／における",
+      "meaning_en": "in; at (formal)",
+      "formation": "N ＋ において　·　N ＋ における ＋ N",
+      "nuance": "A formal で for a place, time or field: 会議室において, 現代社会における問題. Used in writing, speeches and announcements.",
+      "style": "written",
+      "examples": [
+        {
+          "jp": "卒業式は大ホールにおいて行われます。",
+          "en": "The graduation ceremony will be held in the main hall.",
+          "answer": "において",
+          "ruby": "<ruby>卒業<rt>そつぎょう</rt></ruby><ruby>式<rt>しき</rt></ruby>は<ruby>大<rt>だい</rt></ruby>ホールにおいて<ruby>行<rt>おこな</rt></ruby>われます。"
+        },
+        {
+          "jp": "現代社会における問題について話し合った。",
+          "en": "We discussed problems in modern society.",
+          "answer": "における",
+          "ruby": "<ruby>現代<rt>げんだい</rt></ruby><ruby>社会<rt>しゃかい</rt></ruby>における<ruby>問題<rt>もんだい</rt></ruby>について<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>った。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-ni-atatte",
+      "level": "N2",
+      "pattern": "〜にあたって",
+      "meaning_en": "when; on the occasion of",
+      "formation": "N／Vる ＋ にあたって／にあたり",
+      "nuance": "Before or at the start of an important step: 開店にあたって. Formal and close to 〜に際して; often heard in speeches.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "留学するにあたって、家族と何度も話し合った。",
+          "en": "Before going abroad to study, I talked it over with my family many times.",
+          "answer": "にあたって",
+          "ruby": "<ruby>留学<rt>りゅうがく</rt></ruby>するにあたって、<ruby>家族<rt>かぞく</rt></ruby>と<ruby>何<rt>なん</rt></ruby><ruby>度<rt>ど</rt></ruby>も<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>った。"
+        },
+        {
+          "jp": "新年を迎えるにあたり、一言ご挨拶申し上げます。",
+          "en": "As we welcome the new year, allow me to say a few words.",
+          "answer": "にあたり",
+          "ruby": "<ruby>新年<rt>しんねん</rt></ruby>を<ruby>迎<rt>むか</rt></ruby>えるにあたり、<ruby>一言<rt>ひとこと</rt></ruby>ご<ruby>挨拶<rt>あいさつ</rt></ruby><ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げます。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-o-megutte",
+      "level": "N2",
+      "pattern": "〜をめぐって",
+      "meaning_en": "over; concerning (a dispute)",
+      "formation": "N ＋ をめぐって　·　N ＋ をめぐる ＋ N",
+      "nuance": "Used when people argue, debate or compete over something. For a neutral 'about', use 〜について.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "新しい空港の建設をめぐって、意見が分かれている。",
+          "en": "Opinions are divided over the building of the new airport.",
+          "answer": "をめぐって",
+          "ruby": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>空港<rt>くうこう</rt></ruby>の<ruby>建設<rt>けんせつ</rt></ruby>をめぐって、<ruby>意見<rt>いけん</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かれている。"
+        },
+        {
+          "jp": "環境をめぐる議論が続いている。",
+          "en": "The debate over the environment continues.",
+          "answer": "をめぐる",
+          "ruby": "<ruby>環境<rt>かんきょう</rt></ruby>をめぐる<ruby>議論<rt>ぎろん</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>いている。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-o-moto-ni",
+      "level": "N2",
+      "pattern": "〜をもとに",
+      "meaning_en": "based on; using … as material",
+      "formation": "N ＋ をもとに(して)　·　N ＋ をもとにした ＋ N",
+      "nuance": "Uses something as material or a source for something new: 実話をもとにした映画. Compare 〜に基づいて, which stresses a foundation of facts or rules.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "この映画は実際の事件をもとに作られた。",
+          "en": "This film was made based on a real incident.",
+          "answer": "をもとに",
+          "ruby": "この<ruby>映画<rt>えいが</rt></ruby>は<ruby>実際<rt>じっさい</rt></ruby>の<ruby>事件<rt>じけん</rt></ruby>をもとに<ruby>作<rt>つく</rt></ruby>られた。"
+        },
+        {
+          "jp": "集めたデータをもとにして、報告書を書いた。",
+          "en": "I wrote the report based on the data we collected.",
+          "answer": "をもとにして",
+          "ruby": "<ruby>集<rt>あつ</rt></ruby>めたデータをもとにして、<ruby>報告<rt>ほうこく</rt></ruby><ruby>書<rt>しょ</rt></ruby>を<ruby>書<rt>か</rt></ruby>いた。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-ni-watatte",
+      "level": "N2",
+      "pattern": "〜にわたって",
+      "meaning_en": "over; throughout (a span)",
+      "formation": "period／range ＋ にわたって　·　〜にわたる ＋ N",
+      "nuance": "Covers a whole span of time, space or number: 三日間にわたって, 全国にわたる. Formal. Kanji: 渡って.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "会議は三時間にわたって続いた。",
+          "en": "The meeting went on for three hours.",
+          "answer": "にわたって",
+          "ruby": "<ruby>会議<rt>かいぎ</rt></ruby>は<ruby>三<rt>さん</rt></ruby><ruby>時間<rt>じかん</rt></ruby>にわたって<ruby>続<rt>つづ</rt></ruby>いた。"
+        },
+        {
+          "jp": "台風の影響は広い範囲にわたった。",
+          "en": "The typhoon's effects reached over a wide area.",
+          "answer": "にわたった",
+          "ruby": "<ruby>台風<rt>たいふう</rt></ruby>の<ruby>影響<rt>えいきょう</rt></ruby>は<ruby>広<rt>ひろ</rt></ruby>い<ruby>範囲<rt>はんい</rt></ruby>にわたった。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-bakari-ka",
+      "level": "N2",
+      "pattern": "〜ばかりか",
+      "meaning_en": "not only … but (even)",
+      "formation": "plain form (なAな／N) ＋ ばかりか ＋ 〜も／まで",
+      "nuance": "Like 〜だけでなく, but the second item is more surprising or extreme. A little formal.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "彼は漢字ばかりか、ひらがなも書けない。",
+          "en": "Not only can't he write kanji, he can't even write hiragana.",
+          "answer": "ばかりか",
+          "ruby": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>漢字<rt>かんじ</rt></ruby>ばかりか、ひらがなも<ruby>書<rt>か</rt></ruby>けない。"
+        },
+        {
+          "jp": "薬を飲んだが、熱が下がらないばかりか、さらに上がった。",
+          "en": "I took medicine, but far from going down, my fever went up even more.",
+          "answer": "ばかりか",
+          "ruby": "<ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んだが、<ruby>熱<rt>ねつ</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がらないばかりか、さらに<ruby>上<rt>あ</rt></ruby>がった。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-dokoroka",
+      "level": "N2",
+      "pattern": "〜どころか",
+      "meaning_en": "far from; let alone",
+      "formation": "plain form (なA／N) ＋ どころか",
+      "nuance": "The reality is the opposite of, or far beyond, what was mentioned: 休むどころか = 'far from resting'. With a negative: 'let alone'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "休みの日は休むどころか、いつもより忙しい。",
+          "en": "Far from resting on my days off, I'm busier than usual.",
+          "answer": "どころか",
+          "ruby": "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>は<ruby>休<rt>やす</rt></ruby>むどころか、いつもより<ruby>忙<rt>いそが</rt></ruby>しい。"
+        },
+        {
+          "jp": "漢字どころか、ひらがなもまだ読めない。",
+          "en": "I can't even read hiragana yet, let alone kanji.",
+          "answer": "どころか",
+          "ruby": "<ruby>漢字<rt>かんじ</rt></ruby>どころか、ひらがなもまだ<ruby>読<rt>よ</rt></ruby>めない。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-mono-no",
+      "level": "N2",
+      "pattern": "〜ものの",
+      "meaning_en": "although; but",
+      "formation": "plain form (なAな／Nである) ＋ ものの",
+      "nuance": "Admits a fact, then says the expected result didn't follow: 買ったものの、使っていない. Written; in speech, 〜けど.",
+      "style": "written",
+      "examples": [
+        {
+          "jp": "日本語を勉強したものの、なかなか話せるようにならない。",
+          "en": "I've studied Japanese, but I just can't get to the point of speaking it.",
+          "answer": "ものの",
+          "ruby": "<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>したものの、なかなか<ruby>話<rt>はな</rt></ruby>せるようにならない。"
+        },
+        {
+          "jp": "新しいパソコンを買ったものの、まだ一度も使っていない。",
+          "en": "I bought a new computer, but I haven't used it even once.",
+          "answer": "ものの",
+          "ruby": "<ruby>新<rt>あたら</rt></ruby>しいパソコンを<ruby>買<rt>か</rt></ruby>ったものの、まだ<ruby>一<rt>いち</rt></ruby><ruby>度<rt>ど</rt></ruby>も<ruby>使<rt>つか</rt></ruby>っていない。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-kara-koso",
+      "level": "N2",
+      "pattern": "〜からこそ",
+      "meaning_en": "precisely because",
+      "formation": "plain form ＋ からこそ",
+      "nuance": "Stresses that this reason, and no other, is what matters, often against expectations: 好きだからこそ厳しく言う.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "あなたのことを思うからこそ、厳しく言うのです。",
+          "en": "It's precisely because I care about you that I'm being strict.",
+          "answer": "からこそ",
+          "ruby": "あなたのことを<ruby>思<rt>おも</rt></ruby>うからこそ、<ruby>厳<rt>きび</rt></ruby>しく<ruby>言<rt>い</rt></ruby>うのです。"
+        },
+        {
+          "jp": "失敗したからこそ、学べたこともある。",
+          "en": "There are things I could learn precisely because I failed.",
+          "answer": "からこそ",
+          "ruby": "<ruby>失敗<rt>しっぱい</rt></ruby>したからこそ、<ruby>学<rt>まな</rt></ruby>べたこともある。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-kara-ni-wa",
+      "level": "N2",
+      "pattern": "〜からには",
+      "meaning_en": "now that; since (you've decided)",
+      "formation": "plain form ＋ からには",
+      "nuance": "Since this is the situation, you should go all the way: 引き受けたからには最後までやる. The second half is a duty, resolve or request.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "引き受けたからには、最後まで責任を持ってやります。",
+          "en": "Now that I've taken it on, I'll see it through to the end.",
+          "answer": "からには",
+          "ruby": "<ruby>引<rt>ひ</rt></ruby>き<ruby>受<rt>う</rt></ruby>けたからには、<ruby>最後<rt>さいご</rt></ruby>まで<ruby>責任<rt>せきにん</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってやります。"
+        },
+        {
+          "jp": "日本に来たからには、日本語をしっかり身につけたい。",
+          "en": "Now that I've come to Japan, I want to master Japanese properly.",
+          "answer": "からには",
+          "ruby": "<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>たからには、<ruby>日本語<rt>にほんご</rt></ruby>をしっかり<ruby>身<rt>み</rt></ruby>につけたい。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-zuni-wa-irarenai",
+      "level": "N2",
+      "pattern": "〜ずにはいられない",
+      "meaning_en": "can't help (doing)",
+      "formation": "Vない-stem ＋ ずにはいられない (する → せずには)",
+      "nuance": "A feeling so strong you can't stop yourself: 笑わずにはいられない. For the speaker's own actions.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "あの映画を見ると、泣かずにはいられない。",
+          "en": "Whenever I watch that film, I can't help crying.",
+          "answer": "ずにはいられない",
+          "ruby": "あの<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ると、<ruby>泣<rt>な</rt></ruby>かずにはいられない。"
+        },
+        {
+          "jp": "彼の話があまりに面白くて、笑わずにはいられなかった。",
+          "en": "His story was so funny I couldn't help laughing.",
+          "answer": "ずにはいられなかった",
+          "ruby": "<ruby>彼<rt>かれ</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>があまりに<ruby>面白<rt>おもしろ</rt></ruby>くて、<ruby>笑<rt>わら</rt></ruby>わずにはいられなかった。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-kanenai",
+      "level": "N2",
+      "pattern": "〜かねない",
+      "meaning_en": "could (well); might (something bad)",
+      "formation": "Vます-stem ＋ かねない",
+      "nuance": "Warns that something bad could happen: 事故になりかねない. Only for bad outcomes. Not the same as 〜かねる.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "そんなにスピードを出したら、事故を起こしかねない。",
+          "en": "If you drive that fast, you could cause an accident.",
+          "answer": "かねない",
+          "ruby": "そんなにスピードを<ruby>出<rt>だ</rt></ruby>したら、<ruby>事故<rt>じこ</rt></ruby>を<ruby>起<rt>お</rt></ruby>こしかねない。"
+        },
+        {
+          "jp": "小さなミスが、大きな問題になりかねない。",
+          "en": "A small mistake could turn into a big problem.",
+          "answer": "かねない",
+          "ruby": "<ruby>小<rt>ちい</rt></ruby>さなミスが、<ruby>大<rt>おお</rt></ruby>きな<ruby>問題<rt>もんだい</rt></ruby>になりかねない。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-kaneru",
+      "level": "N2",
+      "pattern": "〜かねる",
+      "meaning_en": "cannot (polite refusal)",
+      "formation": "Vます-stem ＋ かねる／かねます",
+      "nuance": "A polite way to refuse at work: お答えしかねます = 'I'm afraid I can't answer'. Positive in form but negative in meaning; compare 〜かねない.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "申し訳ございませんが、そのご要望にはお応えしかねます。",
+          "en": "I'm very sorry, but we are unable to meet that request.",
+          "answer": "かねます",
+          "ruby": "<ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ございませんが、そのご<ruby>要望<rt>ようぼう</rt></ruby>にはお<ruby>応<rt>こた</rt></ruby>えしかねます。"
+        },
+        {
+          "jp": "個人情報については、お答えしかねます。",
+          "en": "I'm afraid I can't answer questions about personal information.",
+          "answer": "かねます",
+          "ruby": "<ruby>個人<rt>こじん</rt></ruby><ruby>情報<rt>じょうほう</rt></ruby>については、お<ruby>答<rt>こた</rt></ruby>えしかねます。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-ni-kagiru",
+      "level": "N2",
+      "pattern": "〜に限る",
+      "pattern_reading": "〜にかぎる",
+      "meaning_en": "nothing beats; it's best to",
+      "formation": "N／Vる ＋ に限る",
+      "nuance": "The speaker's personal view of the best thing: 夏は冷たいビールに限る. 〜に限り and 〜に限って mean 'only'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "疲れたときは、早く寝るに限る。",
+          "en": "When you're tired, nothing beats going to bed early.",
+          "answer": "に限る",
+          "ruby": "<ruby>疲<rt>つか</rt></ruby>れたときは、<ruby>早<rt>はや</rt></ruby>く<ruby>寝<rt>ね</rt></ruby>るに<ruby>限<rt>かぎ</rt></ruby>る。",
+          "answer_reading": "にかぎる"
+        },
+        {
+          "jp": "暑い日は、冷たいビールに限る。",
+          "en": "On a hot day, there's nothing like a cold beer.",
+          "answer": "に限る",
+          "ruby": "<ruby>暑<rt>あつ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>は、<ruby>冷<rt>つめ</rt></ruby>たいビールに<ruby>限<rt>かぎ</rt></ruby>る。",
+          "answer_reading": "にかぎる"
+        }
+      ]
+    },
+    {
+      "slug": "n2-ni-suginai",
+      "level": "N2",
+      "pattern": "〜に過ぎない",
+      "pattern_reading": "〜にすぎない",
+      "meaning_en": "merely; no more than",
+      "formation": "N／plain form ＋ に過ぎない",
+      "nuance": "Plays something down: これは一例に過ぎない = 'this is just one example'. Formal; in speech, 〜だけだ.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "これは私の個人的な意見に過ぎません。",
+          "en": "This is merely my personal opinion.",
+          "answer": "に過ぎません",
+          "ruby": "これは<ruby>私<rt>わたし</rt></ruby>の<ruby>個人<rt>こじん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>意見<rt>いけん</rt></ruby>に<ruby>過<rt>す</rt></ruby>ぎません。",
+          "answer_reading": "にすぎません"
+        },
+        {
+          "jp": "彼の言ったことは、うわさに過ぎない。",
+          "en": "What he said is nothing more than a rumour.",
+          "answer": "に過ぎない",
+          "ruby": "<ruby>彼<rt>かれ</rt></ruby>の<ruby>言<rt>い</rt></ruby>ったことは、うわさに<ruby>過<rt>す</rt></ruby>ぎない。",
+          "answer_reading": "にすぎない"
+        }
+      ]
+    },
+    {
+      "slug": "n2-shidai",
+      "level": "N2",
+      "pattern": "〜次第",
+      "pattern_reading": "〜しだい",
+      "meaning_en": "as soon as",
+      "formation": "Vます-stem ＋ 次第　·　N ＋ 次第で (depending on)",
+      "nuance": "A polite 'as soon as', common in business: 分かり次第ご連絡します. Not for past events. N次第で = 'depending on N'.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "結果が分かり次第、ご連絡いたします。",
+          "en": "I'll contact you as soon as I know the results.",
+          "answer": "次第",
+          "ruby": "<ruby>結果<rt>けっか</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かり<ruby>次第<rt>しだい</rt></ruby>、ご<ruby>連絡<rt>れんらく</rt></ruby>いたします。",
+          "answer_reading": "しだい"
+        },
+        {
+          "jp": "準備ができ次第、出発しましょう。",
+          "en": "Let's set off as soon as we're ready.",
+          "answer": "次第",
+          "ruby": "<ruby>準備<rt>じゅんび</rt></ruby>ができ<ruby>次第<rt>しだい</rt></ruby>、<ruby>出発<rt>しゅっぱつ</rt></ruby>しましょう。",
+          "answer_reading": "しだい"
+        }
+      ]
+    },
+    {
+      "slug": "n2-ippou-da",
+      "level": "N2",
+      "pattern": "〜一方だ",
+      "pattern_reading": "〜いっぽうだ",
+      "meaning_en": "keeps (getting more …)",
+      "formation": "Vる ＋ 一方だ",
+      "nuance": "A trend that keeps going in one direction, usually a bad one: 増える一方だ. Not the same as 一方で, 'on the other hand'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "最近、物価は上がる一方だ。",
+          "en": "Prices just keep going up these days.",
+          "answer": "一方だ",
+          "ruby": "<ruby>最近<rt>さいきん</rt></ruby>、<ruby>物価<rt>ぶっか</rt></ruby>は<ruby>上<rt>あ</rt></ruby>がる<ruby>一方<rt>いっぽう</rt></ruby>だ。",
+          "answer_reading": "いっぽうだ"
+        },
+        {
+          "jp": "留学生の数は増える一方です。",
+          "en": "The number of international students keeps rising.",
+          "answer": "一方です",
+          "ruby": "<ruby>留学生<rt>りゅうがくせい</rt></ruby>の<ruby>数<rt>かず</rt></ruby>は<ruby>増<rt>ふ</rt></ruby>える<ruby>一方<rt>いっぽう</rt></ruby>です。",
+          "answer_reading": "いっぽうです"
+        }
+      ]
+    }
+  ]
+}

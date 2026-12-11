@@ -1,0 +1,609 @@
+{
+  "source": "Written for this project (MIT). JLPT N2 grammar, batch 5. Furigana and kana readings of kanji answers added by tools/grammar_furigana.py.",
+  "points": [
+    {
+      "slug": "n2-zujimai",
+      "level": "N2",
+      "pattern": "〜ずじまい",
+      "meaning_en": "ended up never (doing)",
+      "formation": "Vない-stem ＋ ずじまい (する → せずじまい)",
+      "nuance": "Something you meant to do never got done, and now the chance has gone. Said with regret: 会えずじまいだった.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "忙しくて、結局彼女には会えずじまいだった。",
+          "en": "I was so busy that in the end I never got to see her.",
+          "answer": "ずじまい",
+          "ruby": "<ruby>忙<rt>いそが</rt></ruby>しくて、<ruby>結局<rt>けっきょく</rt></ruby><ruby>彼女<rt>かのじょ</rt></ruby>には<ruby>会<rt>あ</rt></ruby>えずじまいだった。"
+        },
+        {
+          "jp": "せっかく買った本を、読まずじまいで捨ててしまった。",
+          "en": "I threw away a book I'd bought without ever reading it.",
+          "answer": "ずじまい",
+          "ruby": "せっかく<ruby>買<rt>か</rt></ruby>った<ruby>本<rt>ほん</rt></ruby>を、<ruby>読<rt>よ</rt></ruby>まずじまいで<ruby>捨<rt>す</rt></ruby>ててしまった。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-mamire",
+      "level": "N2",
+      "pattern": "〜まみれ",
+      "meaning_en": "covered in",
+      "formation": "N ＋ まみれ",
+      "nuance": "Covered all over with something dirty or unpleasant: 泥まみれ, 汗まみれ. Compare 〜だらけ, which also covers scattered things (間違いだらけ).",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "子どもたちが泥まみれになって帰ってきた。",
+          "en": "The kids came home covered in mud.",
+          "answer": "まみれ",
+          "ruby": "<ruby>子<rt>こ</rt></ruby>どもたちが<ruby>泥<rt>どろ</rt></ruby>まみれになって<ruby>帰<rt>かえ</rt></ruby>ってきた。"
+        },
+        {
+          "jp": "一日中働いて、汗まみれになった。",
+          "en": "I worked all day and ended up drenched in sweat.",
+          "answer": "まみれ",
+          "ruby": "<ruby>一日中<rt>いちにちじゅう</rt></ruby><ruby>働<rt>はたら</rt></ruby>いて、<ruby>汗<rt>あせ</rt></ruby>まみれになった。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-wake-nai",
+      "level": "N2",
+      "pattern": "〜わけない",
+      "meaning_en": "easy; no trouble",
+      "formation": "〜は／〜くらい ＋ わけない",
+      "nuance": "Something is easy to do: こんな問題はわけない. Kanji: 訳ない. Not the same as 〜わけがない ('there's no way').",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "こんな簡単な計算は、わけない。",
+          "en": "A simple calculation like this is no trouble at all.",
+          "answer": "わけない",
+          "ruby": "こんな<ruby>簡単<rt>かんたん</rt></ruby>な<ruby>計算<rt>けいさん</rt></ruby>は、わけない。"
+        },
+        {
+          "jp": "彼にとって、十キロ走るくらいわけないことだ。",
+          "en": "For him, running ten kilometres is easy.",
+          "answer": "わけない",
+          "ruby": "<ruby>彼<rt>かれ</rt></ruby>にとって、<ruby>十<rt>じゅっ</rt></ruby>キロ<ruby>走<rt>はし</rt></ruby>るくらいわけないことだ。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-to-iu-mono-da",
+      "level": "N2",
+      "pattern": "〜というものだ",
+      "meaning_en": "that's what (…) is; that's simply",
+      "formation": "plain form (なA／N) ＋ というものだ",
+      "nuance": "States a general truth or a firm judgement: それが人生というものだ, それは無理というものだ.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "思いどおりにいかないのが、人生というものだ。",
+          "en": "Things not going to plan: that's life.",
+          "answer": "というものだ",
+          "ruby": "<ruby>思<rt>おも</rt></ruby>いどおりにいかないのが、<ruby>人生<rt>じんせい</rt></ruby>というものだ。"
+        },
+        {
+          "jp": "一日で全部覚えろというのは、無理というものだ。",
+          "en": "Telling me to memorise it all in one day is simply unreasonable.",
+          "answer": "というものだ",
+          "ruby": "<ruby>一日<rt>いちにち</rt></ruby>で<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>覚<rt>おぼ</rt></ruby>えろというのは、<ruby>無理<rt>むり</rt></ruby>というものだ。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-o-to-shite",
+      "level": "N2",
+      "pattern": "〜を〜として／とする",
+      "meaning_en": "with (N) as (N); taking … as",
+      "formation": "N1 ＋ を ＋ N2 ＋ として／とする／とした ＋ N",
+      "nuance": "Gives N1 the role of N2: 日本語を母語とする人 = 'people whose first language is Japanese'; 環境保護を目的として. Formal.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "これは、日本語を母語としない人のための教科書です。",
+          "en": "This textbook is for people whose first language isn't Japanese.",
+          "answer": "としない",
+          "ruby": "これは、<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>母語<rt>ぼご</rt></ruby>としない<ruby>人<rt>ひと</rt></ruby>のための<ruby>教科書<rt>きょうかしょ</rt></ruby>です。"
+        },
+        {
+          "jp": "環境保護を目的として、この団体が作られた。",
+          "en": "This organisation was set up with the aim of protecting the environment.",
+          "answer": "として",
+          "ruby": "<ruby>環境<rt>かんきょう</rt></ruby><ruby>保護<rt>ほご</rt></ruby>を<ruby>目的<rt>もくてき</rt></ruby>として、この<ruby>団体<rt>だんたい</rt></ruby>が<ruby>作<rt>つく</rt></ruby>られた。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-mon",
+      "level": "N2",
+      "pattern": "〜もの／もん",
+      "meaning_en": "because (casual excuse)",
+      "formation": "plain form ＋ もの／もん (often だって〜もん)",
+      "nuance": "A casual, emotional excuse at the end of a sentence: だって、知らなかったんだもん. Sounds childish or very familiar; avoid it at work.",
+      "style": "casual",
+      "examples": [
+        {
+          "jp": "だって、知らなかったんだもん。",
+          "en": "Well, I didn't know!",
+          "answer": "もん",
+          "ruby": "だって、<ruby>知<rt>し</rt></ruby>らなかったんだもん。"
+        },
+        {
+          "jp": "行きたくないよ。寒いもの。",
+          "en": "I don't want to go. It's cold!",
+          "answer": "もの",
+          "ruby": "<ruby>行<rt>い</rt></ruby>きたくないよ。<ruby>寒<rt>さむ</rt></ruby>いもの。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-you-dewa",
+      "level": "N2",
+      "pattern": "〜ようでは",
+      "meaning_en": "if (things are like this), (bad result)",
+      "formation": "plain form (なAな／Nの) ＋ ようでは／ようじゃ",
+      "nuance": "Criticises: if this is how things are, a bad result will follow: こんなミスをするようでは、合格は難しい.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "こんな簡単なミスをするようでは、合格は難しい。",
+          "en": "If you're making simple mistakes like this, passing will be hard.",
+          "answer": "ようでは",
+          "ruby": "こんな<ruby>簡単<rt>かんたん</rt></ruby>なミスをするようでは、<ruby>合格<rt>ごうかく</rt></ruby>は<ruby>難<rt>むずか</rt></ruby>しい。"
+        },
+        {
+          "jp": "毎朝遅刻しているようじゃ、信用されないよ。",
+          "en": "If you're late every morning, nobody will trust you.",
+          "answer": "ようじゃ",
+          "ruby": "<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>遅刻<rt>ちこく</rt></ruby>しているようじゃ、<ruby>信用<rt>しんよう</rt></ruby>されないよ。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-amari",
+      "level": "N2",
+      "pattern": "〜あまり",
+      "meaning_en": "so (much) that; out of too much",
+      "formation": "Vる／Vた／なAな／Nの ＋ あまり(に)",
+      "nuance": "Too much of a feeling or state causes an unusual result: 緊張のあまり, 心配するあまり. Written.",
+      "style": "written",
+      "examples": [
+        {
+          "jp": "緊張のあまり、声が震えてしまった。",
+          "en": "I was so nervous that my voice shook.",
+          "answer": "あまり",
+          "ruby": "<ruby>緊張<rt>きんちょう</rt></ruby>のあまり、<ruby>声<rt>こえ</rt></ruby>が<ruby>震<rt>ふる</rt></ruby>えてしまった。"
+        },
+        {
+          "jp": "子どもを心配するあまり、親が何でもやってしまうのはよくない。",
+          "en": "It's not good for parents to do everything for their children out of too much worry.",
+          "answer": "あまり",
+          "ruby": "<ruby>子<rt>こ</rt></ruby>どもを<ruby>心配<rt>しんぱい</rt></ruby>するあまり、<ruby>親<rt>おや</rt></ruby>が<ruby>何<rt>なん</rt></ruby>でもやってしまうのはよくない。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-dake-no-koto-wa-aru",
+      "level": "N2",
+      "pattern": "〜だけのことはある",
+      "meaning_en": "it's no surprise; lives up to",
+      "formation": "plain form (なAな／N) ＋ だけのことはある",
+      "nuance": "The result shows the reputation, price or effort was justified: 高いだけのことはある. Like 〜だけあって, but at the end of a sentence.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "このかばんは本当に丈夫だ。高いだけのことはある。",
+          "en": "This bag is really sturdy. It's worth the high price.",
+          "answer": "だけのことはある",
+          "ruby": "このかばんは<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>丈夫<rt>じょうぶ</rt></ruby>だ。<ruby>高<rt>たか</rt></ruby>いだけのことはある。"
+        },
+        {
+          "jp": "毎日練習していただけのことはあって、彼はとても上手になった。",
+          "en": "All that daily practice showed: he got really good.",
+          "answer": "だけのことはあって",
+          "ruby": "<ruby>毎日<rt>まいにち</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>していただけのことはあって、<ruby>彼<rt>かれ</rt></ruby>はとても<ruby>上手<rt>じょうず</rt></ruby>になった。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-to-naru-to",
+      "level": "N2",
+      "pattern": "〜となると",
+      "meaning_en": "when it comes to; if it's actually",
+      "formation": "plain form ＋ となると／となれば／となったら",
+      "nuance": "Raises a new situation and its consequences: いざ話すとなると緊張する.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "日本語は読めるが、話すとなると難しい。",
+          "en": "I can read Japanese, but when it comes to speaking, it's hard.",
+          "answer": "となると",
+          "ruby": "<ruby>日本語<rt>にほんご</rt></ruby>は<ruby>読<rt>よ</rt></ruby>めるが、<ruby>話<rt>はな</rt></ruby>すとなると<ruby>難<rt>むずか</rt></ruby>しい。"
+        },
+        {
+          "jp": "留学するとなると、かなりお金がかかる。",
+          "en": "If you're actually going to study abroad, it will cost quite a lot.",
+          "answer": "となると",
+          "ruby": "<ruby>留学<rt>りゅうがく</rt></ruby>するとなると、かなりお<ruby>金<rt>かね</rt></ruby>がかかる。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-yara-yara",
+      "level": "N2",
+      "pattern": "〜やら〜やら",
+      "meaning_en": "what with … and …",
+      "formation": "N／Vる ＋ やら ＋ N／Vる ＋ やら",
+      "nuance": "Lists a few examples and suggests there was a lot going on: 掃除やら洗濯やらで忙しい. Also mixed feelings: うれしいやら恥ずかしいやら.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "週末は掃除やら洗濯やらで、ゆっくり休めなかった。",
+          "en": "What with cleaning and laundry, I couldn't relax at the weekend.",
+          "answer": "やらで",
+          "ruby": "<ruby>週末<rt>しゅうまつ</rt></ruby>は<ruby>掃除<rt>そうじ</rt></ruby>やら<ruby>洗濯<rt>せんたく</rt></ruby>やらで、ゆっくり<ruby>休<rt>やす</rt></ruby>めなかった。"
+        },
+        {
+          "jp": "うれしいやら恥ずかしいやらで、顔が真っ赤になった。",
+          "en": "I was so happy and embarrassed that my face went bright red.",
+          "answer": "やらで",
+          "ruby": "うれしいやら<ruby>恥<rt>は</rt></ruby>ずかしいやらで、<ruby>顔<rt>かお</rt></ruby>が<ruby>真<rt>ま</rt></ruby>っ<ruby>赤<rt>か</rt></ruby>になった。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-mo-ba-mo",
+      "level": "N2",
+      "pattern": "〜も〜ば〜も",
+      "meaning_en": "both … and …",
+      "formation": "N ＋ も ＋ Vば／いAければ ＋ N ＋ も",
+      "nuance": "Lists two similar facts, often to say someone has every good point (or every problem): 頭もよければ性格もいい.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "彼女は頭もよければ、性格もいい。",
+          "en": "She's smart, and a lovely person too.",
+          "answer": "ければ",
+          "ruby": "<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>頭<rt>あたま</rt></ruby>もよければ、<ruby>性格<rt>せいかく</rt></ruby>もいい。"
+        },
+        {
+          "jp": "この町には、海もあれば山もある。",
+          "en": "This town has both the sea and mountains.",
+          "answer": "あれば",
+          "ruby": "この<ruby>町<rt>まち</rt></ruby>には、<ruby>海<rt>うみ</rt></ruby>もあれば<ruby>山<rt>やま</rt></ruby>もある。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-nomi",
+      "level": "N2",
+      "pattern": "〜のみ",
+      "meaning_en": "only (written)",
+      "formation": "N／plain form ＋ のみ",
+      "nuance": "A written だけ, used in notices and formal text: 現金のみ, 関係者のみ.",
+      "style": "written",
+      "examples": [
+        {
+          "jp": "お支払いは、現金のみとなっております。",
+          "en": "We accept payment in cash only.",
+          "answer": "のみ",
+          "ruby": "お<ruby>支払<rt>しはら</rt></ruby>いは、<ruby>現金<rt>げんきん</rt></ruby>のみとなっております。"
+        },
+        {
+          "jp": "このエリアは、関係者のみ入ることができます。",
+          "en": "Only authorised staff may enter this area.",
+          "answer": "のみ",
+          "ruby": "このエリアは、<ruby>関係<rt>かんけい</rt></ruby><ruby>者<rt>しゃ</rt></ruby>のみ<ruby>入<rt>はい</rt></ruby>ることができます。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-ta-mono-dewa-nai",
+      "level": "N2",
+      "pattern": "〜たものではない",
+      "meaning_en": "can't possibly (…)",
+      "formation": "V potential (た) ＋ ものではない／もんじゃない",
+      "nuance": "Strongly says something is too bad to do: 汚くて読めたものではない. Critical.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "彼の字は汚すぎて、読めたものではない。",
+          "en": "His handwriting is so messy it's impossible to read.",
+          "answer": "たものではない",
+          "ruby": "<ruby>彼<rt>かれ</rt></ruby>の<ruby>字<rt>じ</rt></ruby>は<ruby>汚<rt>きたな</rt></ruby>すぎて、<ruby>読<rt>よ</rt></ruby>めたものではない。"
+        },
+        {
+          "jp": "こんなまずい料理、食べられたもんじゃない。",
+          "en": "This food is so bad it's inedible.",
+          "answer": "たもんじゃない",
+          "ruby": "こんなまずい<ruby>料理<rt>りょうり</rt></ruby>、<ruby>食<rt>た</rt></ruby>べられたもんじゃない。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-te-ite-wa",
+      "level": "N2",
+      "pattern": "〜ていては",
+      "meaning_en": "if you keep (doing)",
+      "formation": "Vて ＋ いては",
+      "nuance": "If this goes on, a bad result will follow: 遊んでばかりいては合格できない.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "そんなに休んでばかりいては、仕事が終わらないよ。",
+          "en": "If you keep taking breaks like that, the work will never get done.",
+          "answer": "いては",
+          "ruby": "そんなに<ruby>休<rt>やす</rt></ruby>んでばかりいては、<ruby>仕事<rt>しごと</rt></ruby>が<ruby>終<rt>お</rt></ruby>わらないよ。"
+        },
+        {
+          "jp": "文句を言っていては、何も変わらない。",
+          "en": "Just complaining won't change anything.",
+          "answer": "ていては",
+          "ruby": "<ruby>文句<rt>もんく</rt></ruby>を<ruby>言<rt>い</rt></ruby>っていては、<ruby>何<rt>なに</rt></ruby>も<ruby>変<rt>か</rt></ruby>わらない。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-te-koso",
+      "level": "N2",
+      "pattern": "〜てこそ",
+      "meaning_en": "only by (doing)",
+      "formation": "Vて ＋ こそ",
+      "nuance": "Only when you actually do this does something become possible or real: 実際に使ってこそ身につく.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "言葉は、実際に使ってこそ身につく。",
+          "en": "You only really learn a language by actually using it.",
+          "answer": "てこそ",
+          "ruby": "<ruby>言葉<rt>ことば</rt></ruby>は、<ruby>実際<rt>じっさい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>ってこそ<ruby>身<rt>み</rt></ruby>につく。"
+        },
+        {
+          "jp": "失敗を経験してこそ、人は成長する。",
+          "en": "It's only by experiencing failure that people grow.",
+          "answer": "てこそ",
+          "ruby": "<ruby>失敗<rt>しっぱい</rt></ruby>を<ruby>経験<rt>けいけん</rt></ruby>してこそ、<ruby>人<rt>ひと</rt></ruby>は<ruby>成長<rt>せいちょう</rt></ruby>する。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-te-mo-sashitsukaenai",
+      "level": "N2",
+      "pattern": "〜ても差し支えない",
+      "pattern_reading": "〜てもさしつかえない",
+      "meaning_en": "it's all right to (formal)",
+      "formation": "Vて／いAくて／なAで／Nで ＋ も差し支えない",
+      "nuance": "A formal 〜てもかまわない, common in business: 来週でも差し支えありません. As a question it politely asks permission.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "締め切りは、来週の月曜日でも差し支えありません。",
+          "en": "It's fine if the deadline is next Monday.",
+          "answer": "差し支えありません",
+          "ruby": "<ruby>締<rt>し</rt></ruby>め<ruby>切<rt>き</rt></ruby>りは、<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>月曜日<rt>げつようび</rt></ruby>でも<ruby>差<rt>さ</rt></ruby>し<ruby>支<rt>つか</rt></ruby>えありません。",
+          "answer_reading": "さしつかえありません"
+        },
+        {
+          "jp": "こちらの書類は、鉛筆で書いても差し支えないでしょうか。",
+          "en": "Would it be all right to fill in this form in pencil?",
+          "answer": "差し支えない",
+          "ruby": "こちらの<ruby>書類<rt>しょるい</rt></ruby>は、<ruby>鉛筆<rt>えんぴつ</rt></ruby>で<ruby>書<rt>か</rt></ruby>いても<ruby>差<rt>さ</rt></ruby>し<ruby>支<rt>つか</rt></ruby>えないでしょうか。",
+          "answer_reading": "さしつかえない"
+        }
+      ]
+    },
+    {
+      "slug": "n2-neba-naranai",
+      "level": "N2",
+      "pattern": "〜ねばならない",
+      "meaning_en": "must (written)",
+      "formation": "Vない-stem ＋ ねばならない (する → せねばならない)",
+      "nuance": "A written, old-fashioned 〜なければならない, used in speeches and formal writing.",
+      "style": "written",
+      "examples": [
+        {
+          "jp": "我々はこの問題を真剣に考えねばならない。",
+          "en": "We must think seriously about this problem.",
+          "answer": "ねばならない",
+          "ruby": "<ruby>我々<rt>われわれ</rt></ruby>はこの<ruby>問題<rt>もんだい</rt></ruby>を<ruby>真剣<rt>しんけん</rt></ruby>に<ruby>考<rt>かんが</rt></ruby>えねばならない。"
+        },
+        {
+          "jp": "約束は守らねばならない。",
+          "en": "Promises must be kept.",
+          "answer": "ねばならない",
+          "ruby": "<ruby>約束<rt>やくそく</rt></ruby>は<ruby>守<rt>まも</rt></ruby>らねばならない。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-tai-mono-da",
+      "level": "N2",
+      "pattern": "〜たいものだ",
+      "meaning_en": "I'd really like to",
+      "formation": "Vたい ＋ ものだ　·　Vて ＋ ほしいものだ",
+      "nuance": "A strong, heartfelt wish: 一度行ってみたいものだ. 〜てほしいものだ = 'I do wish (someone) would'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "いつか、富士山に登ってみたいものだ。",
+          "en": "I'd really love to climb Mount Fuji some day.",
+          "answer": "たいものだ",
+          "ruby": "いつか、<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>ってみたいものだ。"
+        },
+        {
+          "jp": "もう少し静かにしてほしいものだ。",
+          "en": "I do wish they'd be a bit quieter.",
+          "answer": "ほしいものだ",
+          "ruby": "もう<ruby>少<rt>すこ</rt></ruby>し<ruby>静<rt>しず</rt></ruby>かにしてほしいものだ。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-to-douji-ni",
+      "level": "N2",
+      "pattern": "〜と同時に",
+      "pattern_reading": "〜とどうじに",
+      "meaning_en": "at the same time as",
+      "formation": "Vる／N ＋ と同時に",
+      "nuance": "Two things happen at once (卒業と同時に就職した), or one thing has two sides (便利であると同時に危険でもある).",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "大学を卒業すると同時に、東京で就職した。",
+          "en": "As soon as I graduated, I got a job in Tokyo.",
+          "answer": "と同時に",
+          "ruby": "<ruby>大学<rt>だいがく</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>すると<ruby>同時<rt>どうじ</rt></ruby>に、<ruby>東京<rt>とうきょう</rt></ruby>で<ruby>就職<rt>しゅうしょく</rt></ruby>した。",
+          "answer_reading": "とどうじに"
+        },
+        {
+          "jp": "スマホは便利であると同時に、危険な面もある。",
+          "en": "Smartphones are convenient, but at the same time they have a dangerous side.",
+          "answer": "と同時に",
+          "ruby": "スマホは<ruby>便利<rt>べんり</rt></ruby>であると<ruby>同時<rt>どうじ</rt></ruby>に、<ruby>危険<rt>きけん</rt></ruby>な<ruby>面<rt>めん</rt></ruby>もある。",
+          "answer_reading": "とどうじに"
+        }
+      ]
+    },
+    {
+      "slug": "n2-nashi-ni",
+      "level": "N2",
+      "pattern": "〜なしに／なしで",
+      "meaning_en": "without",
+      "formation": "N ＋ なしに／なしで／なしでは",
+      "nuance": "Without something normally needed: 許可なしに, 予約なしで. 〜なしでは〜ない = 'can't … without'.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "許可なしに、この部屋に入らないでください。",
+          "en": "Please don't enter this room without permission.",
+          "answer": "なしに",
+          "ruby": "<ruby>許可<rt>きょか</rt></ruby>なしに、この<ruby>部屋<rt>へや</rt></ruby>に<ruby>入<rt>はい</rt></ruby>らないでください。"
+        },
+        {
+          "jp": "彼の協力なしでは、この仕事は完成しなかった。",
+          "en": "This work could not have been finished without his help.",
+          "answer": "なしでは",
+          "ruby": "<ruby>彼<rt>かれ</rt></ruby>の<ruby>協力<rt>きょうりょく</rt></ruby>なしでは、この<ruby>仕事<rt>しごと</rt></ruby>は<ruby>完成<rt>かんせい</rt></ruby>しなかった。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-fuu-ni",
+      "level": "N2",
+      "pattern": "〜ふうに",
+      "meaning_en": "in (this) way; like",
+      "formation": "こんな／そんな／どんな ＋ ふうに　·　Nの／plain form ＋ ふうに",
+      "nuance": "The way something is done: こんなふうに書いてください. Kanji: 風に.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "こんなふうに、丁寧に書いてください。",
+          "en": "Please write it neatly, like this.",
+          "answer": "ふうに",
+          "ruby": "こんなふうに、<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>書<rt>か</rt></ruby>いてください。"
+        },
+        {
+          "jp": "どんなふうに説明すれば、わかってもらえるだろう。",
+          "en": "How should I explain it so they'll understand?",
+          "answer": "ふうに",
+          "ruby": "どんなふうに<ruby>説明<rt>せつめい</rt></ruby>すれば、わかってもらえるだろう。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-sou-ni-nai",
+      "level": "N2",
+      "pattern": "〜そうにない",
+      "meaning_en": "unlikely to; doesn't look like",
+      "formation": "Vます-stem ＋ そうにない／そうもない",
+      "nuance": "The negative of 〜そうだ ('looks like'): 雨はやみそうにない. More natural with verbs than 〜そうではない.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "この雨は、当分やみそうにない。",
+          "en": "This rain doesn't look like stopping any time soon.",
+          "answer": "そうにない",
+          "ruby": "この<ruby>雨<rt>あめ</rt></ruby>は、<ruby>当分<rt>とうぶん</rt></ruby>やみそうにない。"
+        },
+        {
+          "jp": "仕事が多すぎて、今日中には終わりそうもない。",
+          "en": "There's too much work. It doesn't look like I'll finish today.",
+          "answer": "そうもない",
+          "ruby": "<ruby>仕事<rt>しごと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>すぎて、<ruby>今日中<rt>きょうじゅう</rt></ruby>には<ruby>終<rt>お</rt></ruby>わりそうもない。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-mo-shinai",
+      "level": "N2",
+      "pattern": "〜もしない",
+      "meaning_en": "not even (…)",
+      "formation": "Vます-stem ＋ もしない",
+      "nuance": "Stresses that someone didn't even do the minimum: 聞きもしないで, 見もしない. Critical.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "彼は私の話を聞きもしないで、出て行った。",
+          "en": "He walked out without even listening to me.",
+          "answer": "もしない",
+          "ruby": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>を<ruby>聞<rt>き</rt></ruby>きもしないで、<ruby>出<rt>で</rt></ruby>て<ruby>行<rt>い</rt></ruby>った。"
+        },
+        {
+          "jp": "食べもしないで、まずいと言うのはよくない。",
+          "en": "It's not fair to say it tastes bad without even trying it.",
+          "answer": "もしない",
+          "ruby": "<ruby>食<rt>た</rt></ruby>べもしないで、まずいと<ruby>言<rt>い</rt></ruby>うのはよくない。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-wa-to-iu-to",
+      "level": "N2",
+      "pattern": "〜はというと",
+      "meaning_en": "as for; meanwhile",
+      "formation": "N ＋ はというと",
+      "nuance": "Turns to another person or thing in contrast with what was just said: 兄はまじめだ。弟はというと….",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "姉は毎日勉強している。私はというと、ゲームばかりしている。",
+          "en": "My sister studies every day. As for me, all I do is play games.",
+          "answer": "はというと",
+          "ruby": "<ruby>姉<rt>あね</rt></ruby>は<ruby>毎日<rt>まいにち</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>している。<ruby>私<rt>わたし</rt></ruby>はというと、ゲームばかりしている。"
+        },
+        {
+          "jp": "みんな準備ができた。田中さんはというと、まだ寝ている。",
+          "en": "Everyone is ready. Tanaka, meanwhile, is still asleep.",
+          "answer": "はというと",
+          "ruby": "みんな<ruby>準備<rt>じゅんび</rt></ruby>ができた。<ruby>田中<rt>たなか</rt></ruby>さんはというと、まだ<ruby>寝<rt>ね</rt></ruby>ている。"
+        }
+      ]
+    },
+    {
+      "slug": "n2-wake-demo-nai",
+      "level": "N2",
+      "pattern": "〜わけでもない",
+      "meaning_en": "it's not (that) … either",
+      "formation": "plain form (なAな／Nの) ＋ わけでもない",
+      "nuance": "A soft, partial denial: 嫌いなわけでもないが…. Softer than the N3 〜わけではない.",
+      "style": "neutral",
+      "examples": [
+        {
+          "jp": "彼のことが嫌いなわけでもないが、あまり話したくない。",
+          "en": "It's not that I dislike him, but I don't really want to talk to him.",
+          "answer": "わけでもない",
+          "ruby": "<ruby>彼<rt>かれ</rt></ruby>のことが<ruby>嫌<rt>きら</rt></ruby>いなわけでもないが、あまり<ruby>話<rt>はな</rt></ruby>したくない。"
+        },
+        {
+          "jp": "暇なわけでもないけど、手伝ってあげるよ。",
+          "en": "It's not as if I'm free, but I'll help you.",
+          "answer": "わけでもない",
+          "ruby": "<ruby>暇<rt>ひま</rt></ruby>なわけでもないけど、<ruby>手伝<rt>てつだ</rt></ruby>ってあげるよ。"
+        }
+      ]
+    }
+  ]
+}

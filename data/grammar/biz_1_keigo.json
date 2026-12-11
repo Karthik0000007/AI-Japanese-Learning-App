@@ -1,0 +1,933 @@
+{
+  "source": "Written for this project (MIT). Business Japanese, batch 1: keigo. Furigana and kana readings of kanji answers added by tools/grammar_furigana.py.",
+  "points": [
+    {
+      "slug": "keigo-iku",
+      "level": null,
+      "category": "keigo",
+      "pattern": "行く → いらっしゃる／参る・伺う",
+      "pattern_reading": "いく → いらっしゃる／まいる・うかがう",
+      "meaning_en": "go — honorific / humble",
+      "formation": "尊敬語: いらっしゃる・おいでになる ／ 謙譲語: 参る・伺う（相手の所へ）",
+      "nuance": "Use いらっしゃる when a customer or superior goes. For your own going, 参ります is humble in general; 伺います is used when you go to the other person's place (御社に伺います). Never いらっしゃる for yourself.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "部長は明日、大阪へいらっしゃいます。",
+          "en": "The department manager is going to Osaka tomorrow.",
+          "answer": "いらっしゃいます",
+          "hint": "行く・尊敬語",
+          "alternatives": [
+            "おいでになります"
+          ],
+          "ruby": "<ruby>部長<rt>ぶちょう</rt></ruby>は<ruby>明日<rt>あした</rt></ruby>、<ruby>大阪<rt>おおさか</rt></ruby>へいらっしゃいます。"
+        },
+        {
+          "jp": "明日の午後、御社へ伺います。",
+          "en": "I will visit your company tomorrow afternoon.",
+          "answer": "伺います",
+          "hint": "行く・謙譲語",
+          "alternatives": [
+            "まいります"
+          ],
+          "ruby": "<ruby>明日<rt>あした</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>、<ruby>御社<rt>おんしゃ</rt></ruby>へ<ruby>伺<rt>うかが</rt></ruby>います。",
+          "answer_reading": "うかがいます"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-kuru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "来る → いらっしゃる・お見えになる／参る",
+      "pattern_reading": "くる → いらっしゃる・おみえになる／まいる",
+      "meaning_en": "come — honorific / humble",
+      "formation": "尊敬語: いらっしゃる・お越しになる・お見えになる ／ 謙譲語: 参る",
+      "nuance": "お見えになる and お越しになる are the usual words for visitors: お客様がお見えになりました. For yourself coming, 参ります: すぐ参ります ('I'll be right there').",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "お客様が受付にお見えになりました。",
+          "en": "A customer has arrived at reception.",
+          "answer": "お見えになりました",
+          "hint": "来る・尊敬語",
+          "alternatives": [
+            "いらっしゃいました",
+            "おこしになりました"
+          ],
+          "ruby": "お<ruby>客様<rt>きゃくさま</rt></ruby>が<ruby>受付<rt>うけつけ</rt></ruby>にお<ruby>見<rt>み</rt></ruby>えになりました。",
+          "answer_reading": "おみえになりました"
+        },
+        {
+          "jp": "ただいま参りますので、少々お待ちください。",
+          "en": "I'll be right there, so please wait a moment.",
+          "answer": "参ります",
+          "hint": "来る・謙譲語",
+          "ruby": "ただいま<ruby>参<rt>まい</rt></ruby>りますので、<ruby>少々<rt>しょうしょう</rt></ruby>お<ruby>待<rt>ま</rt></ruby>ちください。",
+          "answer_reading": "まいります"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-iru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "いる → いらっしゃる／おる",
+      "meaning_en": "be, be present — honorific / humble",
+      "formation": "尊敬語: いらっしゃる（〜ていらっしゃる） ／ 謙譲語: おる（〜ております）",
+      "nuance": "〜ております is everywhere in business: お世話になっております, お待ちしております. On the phone, someone from your own company is humble even if they are your boss: 田中はおります.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "山田様はいらっしゃいますか。",
+          "en": "Is Mr./Ms. Yamada there?",
+          "answer": "いらっしゃいます",
+          "hint": "いる・尊敬語",
+          "ruby": "<ruby>山田<rt>やまだ</rt></ruby><ruby>様<rt>さま</rt></ruby>はいらっしゃいますか。"
+        },
+        {
+          "jp": "いつもお世話になっております。",
+          "en": "Thank you for your continued support. (lit. I am always in your care.)",
+          "answer": "おります",
+          "hint": "いる・謙譲語",
+          "ruby": "いつもお<ruby>世話<rt>せわ</rt></ruby>になっております。"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-iu",
+      "level": null,
+      "category": "keigo",
+      "pattern": "言う → おっしゃる／申す・申し上げる",
+      "pattern_reading": "いう → おっしゃる／もうす・もうしあげる",
+      "meaning_en": "say — honorific / humble",
+      "formation": "尊敬語: おっしゃる ／ 謙譲語: 申す（自分の名前など）・申し上げる（相手に向けて）",
+      "nuance": "申します is for your own name and plain statements: ABC商事の田中と申します. 申し上げます is for words directed at the other person: お礼申し上げます, お詫び申し上げます.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "先ほど部長がおっしゃったとおり、来週から始めます。",
+          "en": "As the manager said earlier, we'll start next week.",
+          "answer": "おっしゃった",
+          "hint": "言う・尊敬語",
+          "ruby": "<ruby>先<rt>さき</rt></ruby>ほど<ruby>部長<rt>ぶちょう</rt></ruby>がおっしゃったとおり、<ruby>来週<rt>らいしゅう</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>めます。"
+        },
+        {
+          "jp": "ABC商事の田中と申します。",
+          "en": "My name is Tanaka, from ABC Trading.",
+          "answer": "申します",
+          "hint": "言う・謙譲語",
+          "ruby": "ABC<ruby>商事<rt>しょうじ</rt></ruby>の<ruby>田中<rt>たなか</rt></ruby>と<ruby>申<rt>もう</rt></ruby>します。",
+          "answer_reading": "もうします"
+        },
+        {
+          "jp": "心よりお礼申し上げます。",
+          "en": "I thank you from the bottom of my heart.",
+          "answer": "申し上げます",
+          "hint": "言う・謙譲語（相手に）",
+          "ruby": "<ruby>心<rt>こころ</rt></ruby>よりお<ruby>礼<rt>れい</rt></ruby><ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げます。",
+          "answer_reading": "もうしあげます"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-suru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "する → なさる／いたす",
+      "meaning_en": "do — honorific / humble",
+      "formation": "尊敬語: なさる（なさいます） ／ 謙譲語: いたす（いたします）",
+      "nuance": "いたします is constant in business: 承知いたしました, 確認いたします, ご用意いたします. For superiors, 〜される is a lighter honorific than なさる.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "週末は何をなさいますか。",
+          "en": "What will you do at the weekend?",
+          "answer": "なさいます",
+          "hint": "する・尊敬語",
+          "ruby": "<ruby>週末<rt>しゅうまつ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>をなさいますか。"
+        },
+        {
+          "jp": "資料は私がご用意いたします。",
+          "en": "I will prepare the documents.",
+          "answer": "いたします",
+          "hint": "する・謙譲語",
+          "ruby": "<ruby>資料<rt>しりょう</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>がご<ruby>用意<rt>ようい</rt></ruby>いたします。"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-miru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "見る → ご覧になる／拝見する",
+      "pattern_reading": "みる → ごらんになる／はいけんする",
+      "meaning_en": "look, see, read — honorific / humble",
+      "formation": "尊敬語: ご覧になる（ご覧ください） ／ 謙譲語: 拝見する",
+      "nuance": "ご覧ください = 'please look'. 拝見しました is how you say you have read someone's email or documents: メールを拝見しました.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "こちらの資料をご覧ください。",
+          "en": "Please take a look at this document.",
+          "answer": "ご覧ください",
+          "hint": "見て・尊敬語（依頼）",
+          "ruby": "こちらの<ruby>資料<rt>しりょう</rt></ruby>をご<ruby>覧<rt>らん</rt></ruby>ください。",
+          "answer_reading": "ごらんください"
+        },
+        {
+          "jp": "メールを拝見しました。",
+          "en": "I have read your email.",
+          "answer": "拝見しました",
+          "hint": "見る・謙譲語",
+          "ruby": "メールを<ruby>拝見<rt>はいけん</rt></ruby>しました。",
+          "answer_reading": "はいけんしました"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-taberu",
+      "level": null,
+      "category": "keigo",
+      "pattern": "食べる・飲む → 召し上がる／いただく",
+      "pattern_reading": "たべる・のむ → めしあがる／いただく",
+      "meaning_en": "eat, drink — honorific / humble",
+      "formation": "尊敬語: 召し上がる ／ 謙譲語: いただく",
+      "nuance": "Offering food or drink: どうぞ召し上がってください. いただきます before a meal is the same humble verb. お召し上がりください is common in shops, though strictly it is a double honorific.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "冷めないうちに、どうぞ召し上がってください。",
+          "en": "Please eat it before it gets cold.",
+          "answer": "召し上がって",
+          "hint": "食べる・尊敬語",
+          "ruby": "<ruby>冷<rt>さ</rt></ruby>めないうちに、どうぞ<ruby>召<rt>め</rt></ruby>し<ruby>上<rt>あ</rt></ruby>がってください。",
+          "answer_reading": "めしあがって"
+        },
+        {
+          "jp": "では、遠慮なくいただきます。",
+          "en": "Then I'll gladly have some.",
+          "answer": "いただきます",
+          "hint": "食べる・謙譲語",
+          "ruby": "では、<ruby>遠慮<rt>えんりょ</rt></ruby>なくいただきます。"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-shiru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "知っている → ご存じだ／存じている",
+      "pattern_reading": "しっている → ごぞんじだ／ぞんじている",
+      "meaning_en": "know — honorific / humble",
+      "formation": "尊敬語: ご存じです ／ 謙譲語: 存じております（物事）・存じ上げております（人）・存じません",
+      "nuance": "Ask a superior or customer: ご存じですか. Humbly: 存じております for facts, 存じ上げております when the object is a person. 'I don't know' = 存じません (not 知りません).",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "この件について、何かご存じですか。",
+          "en": "Do you know anything about this matter?",
+          "answer": "ご存じです",
+          "hint": "知っている・尊敬語",
+          "ruby": "この<ruby>件<rt>けん</rt></ruby>について、<ruby>何<rt>なに</rt></ruby>かご<ruby>存<rt>ぞん</rt></ruby>じですか。",
+          "answer_reading": "ごぞんじです"
+        },
+        {
+          "jp": "申し訳ございません、その件は存じません。",
+          "en": "I'm sorry, I don't know about that matter.",
+          "answer": "存じません",
+          "hint": "知らない・謙譲語",
+          "ruby": "<ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ございません、その<ruby>件<rt>けん</rt></ruby>は<ruby>存<rt>ぞん</rt></ruby>じません。",
+          "answer_reading": "ぞんじません"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-omou",
+      "level": null,
+      "category": "keigo",
+      "pattern": "思う → 存じる",
+      "pattern_reading": "おもう → ぞんじる",
+      "meaning_en": "think, believe — humble",
+      "formation": "謙譲語: 存じる（存じます） ／ 尊敬語: お思いになる（あまり使わない）",
+      "nuance": "In email, 〜と存じます sounds formal and humble ('I believe', 'I would be glad'). Common: ご多忙のことと存じます, 幸いに存じます, 恐縮に存じます.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "ご多忙のことと存じますが、よろしくお願いいたします。",
+          "en": "I know you are very busy, but thank you for your help with this.",
+          "answer": "存じます",
+          "hint": "思う・謙譲語",
+          "ruby": "ご<ruby>多忙<rt>たぼう</rt></ruby>のことと<ruby>存<rt>ぞん</rt></ruby>じますが、よろしくお<ruby>願<rt>ねが</rt></ruby>いいたします。",
+          "answer_reading": "ぞんじます"
+        },
+        {
+          "jp": "来週中にお返事をいただければ幸いに存じます。",
+          "en": "I would be grateful for a reply sometime next week.",
+          "answer": "幸いに存じます",
+          "hint": "うれしく思う・謙譲語",
+          "ruby": "<ruby>来週<rt>らいしゅう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>にお<ruby>返事<rt>へんじ</rt></ruby>をいただければ<ruby>幸<rt>さいわ</rt></ruby>いに<ruby>存<rt>ぞん</rt></ruby>じます。",
+          "answer_reading": "さいわいにぞんじます"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-kiku",
+      "level": null,
+      "category": "keigo",
+      "pattern": "聞く → お聞きになる／伺う・拝聴する",
+      "pattern_reading": "きく → おききになる／うかがう・はいちょうする",
+      "meaning_en": "hear, ask — honorific / humble",
+      "formation": "尊敬語: お聞きになる ／ 謙譲語: 伺う（聞く・尋ねる）・拝聴する（講演などを聞く）",
+      "nuance": "伺う covers both 'ask' and 'hear' humbly: 一つ伺ってもよろしいでしょうか (May I ask one thing?), お話は伺っております (I've heard about it). 拝聴 is for listening to a talk or speech.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "その話は、もう部長からお聞きになりましたか。",
+          "en": "Have you already heard about that from the manager?",
+          "answer": "お聞きになりました",
+          "hint": "聞く・尊敬語",
+          "ruby": "その<ruby>話<rt>はなし</rt></ruby>は、もう<ruby>部長<rt>ぶちょう</rt></ruby>からお<ruby>聞<rt>き</rt></ruby>きになりましたか。",
+          "answer_reading": "おききになりました"
+        },
+        {
+          "jp": "一つ伺ってもよろしいでしょうか。",
+          "en": "May I ask you one thing?",
+          "answer": "伺って",
+          "hint": "聞く（尋ねる）・謙譲語",
+          "ruby": "<ruby>一<rt>ひと</rt></ruby>つ<ruby>伺<rt>うかが</rt></ruby>ってもよろしいでしょうか。",
+          "answer_reading": "うかがって"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-au",
+      "level": null,
+      "category": "keigo",
+      "pattern": "会う → お会いになる／お目にかかる",
+      "pattern_reading": "あう → おあいになる／おめにかかる",
+      "meaning_en": "meet — honorific / humble",
+      "formation": "尊敬語: お会いになる ／ 謙譲語: お目にかかる・お会いする",
+      "nuance": "お目にかかれて光栄です is a formal 'I'm honoured to meet you'. お会いする is also humble and a little less formal.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "社長はもうお客様にお会いになりましたか。",
+          "en": "Has the president already met the client?",
+          "answer": "お会いになりました",
+          "hint": "会う・尊敬語",
+          "ruby": "<ruby>社長<rt>しゃちょう</rt></ruby>はもうお<ruby>客様<rt>きゃくさま</rt></ruby>にお<ruby>会<rt>あ</rt></ruby>いになりましたか。",
+          "answer_reading": "おあいになりました"
+        },
+        {
+          "jp": "お目にかかれてうれしいです。",
+          "en": "I'm glad to meet you.",
+          "answer": "お目にかかれて",
+          "hint": "会える・謙譲語",
+          "ruby": "お<ruby>目<rt>め</rt></ruby>にかかれてうれしいです。",
+          "answer_reading": "おめにかかれて"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-ageru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "あげる → 差し上げる",
+      "pattern_reading": "あげる → さしあげる",
+      "meaning_en": "give — humble",
+      "formation": "謙譲語: 差し上げる（さしあげる）",
+      "nuance": "Giving to a superior or customer. Saying '(I'll) give you…' to their face can sound pushy, so お〜する is often better (お送りします), but お電話を差し上げます ('I'll call you') is a standard phrase.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "ご来店のお客様に、サンプルを差し上げております。",
+          "en": "We are giving samples to customers who visit the store.",
+          "answer": "差し上げて",
+          "hint": "あげる・謙譲語",
+          "ruby": "ご<ruby>来店<rt>らいてん</rt></ruby>のお<ruby>客様<rt>きゃくさま</rt></ruby>に、サンプルを<ruby>差<rt>さ</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げております。",
+          "answer_reading": "さしあげて"
+        },
+        {
+          "jp": "後ほど、お電話を差し上げます。",
+          "en": "I will call you later.",
+          "answer": "差し上げます",
+          "hint": "（電話を）する・謙譲語",
+          "ruby": "<ruby>後<rt>のち</rt></ruby>ほど、お<ruby>電話<rt>でんわ</rt></ruby>を<ruby>差<rt>さ</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げます。",
+          "answer_reading": "さしあげます"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-morau",
+      "level": null,
+      "category": "keigo",
+      "pattern": "もらう → いただく・頂戴する",
+      "pattern_reading": "もらう → いただく・ちょうだいする",
+      "meaning_en": "receive — humble",
+      "formation": "謙譲語: いただく・頂戴する（より丁重）",
+      "nuance": "いただく is the humble 'receive', and 〜ていただく receives a favour: ご連絡いただきありがとうございます. 頂戴する is more formal: お名刺を頂戴できますか.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "先日は、素敵なお土産をいただきました。",
+          "en": "Thank you for the lovely souvenir the other day.",
+          "answer": "いただきました",
+          "hint": "もらう・謙譲語",
+          "ruby": "<ruby>先日<rt>せんじつ</rt></ruby>は、<ruby>素敵<rt>すてき</rt></ruby>なお<ruby>土産<rt>みやげ</rt></ruby>をいただきました。"
+        },
+        {
+          "jp": "お名刺を頂戴してもよろしいですか。",
+          "en": "May I have your business card?",
+          "answer": "頂戴して",
+          "hint": "もらう・謙譲語（丁重）",
+          "ruby": "お<ruby>名刺<rt>めいし</rt></ruby>を<ruby>頂戴<rt>ちょうだい</rt></ruby>してもよろしいですか。",
+          "answer_reading": "ちょうだいして"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-kureru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "くれる → くださる",
+      "meaning_en": "give (to me / us) — honorific",
+      "formation": "尊敬語: くださる（くださいます・〜てくださる）",
+      "nuance": "When a superior or customer gives or does something for you: 部長が教えてくださいました. The ます form is くださいます, not くださります. お越しくださいまして is a set phrase of thanks.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "お客様が丁寧なお手紙をくださいました。",
+          "en": "The customer sent us a kind letter.",
+          "answer": "くださいました",
+          "hint": "くれる・尊敬語",
+          "ruby": "お<ruby>客様<rt>きゃくさま</rt></ruby>が<ruby>丁寧<rt>ていねい</rt></ruby>なお<ruby>手紙<rt>てがみ</rt></ruby>をくださいました。"
+        },
+        {
+          "jp": "お忙しい中、お越しくださいましてありがとうございます。",
+          "en": "Thank you for coming despite your busy schedule.",
+          "answer": "くださいまして",
+          "hint": "くれる・尊敬語",
+          "ruby": "お<ruby>忙<rt>いそが</rt></ruby>しい<ruby>中<rt>なか</rt></ruby>、お<ruby>越<rt>こ</rt></ruby>しくださいましてありがとうございます。"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-miseru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "見せる → お見せする・お目にかける",
+      "pattern_reading": "みせる → おみせする・おめにかける",
+      "meaning_en": "show — humble",
+      "formation": "謙譲語: お見せする・お目にかける・ご覧に入れる（より丁重）",
+      "nuance": "Showing something to a customer or superior: 新しいカタログをお見せします. お目にかける and ご覧に入れる are more formal and less common.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "では、新しいデザインをお見せします。",
+          "en": "Now, let me show you the new design.",
+          "answer": "お見せします",
+          "hint": "見せる・謙譲語",
+          "ruby": "では、<ruby>新<rt>あたら</rt></ruby>しいデザインをお<ruby>見<rt>み</rt></ruby>せします。",
+          "answer_reading": "おみせします"
+        },
+        {
+          "jp": "後ほど、実物をお目にかけます。",
+          "en": "I'll show you the actual item later.",
+          "answer": "お目にかけます",
+          "hint": "見せる・謙譲語（丁重）",
+          "ruby": "<ruby>後<rt>のち</rt></ruby>ほど、<ruby>実物<rt>じつぶつ</rt></ruby>をお<ruby>目<rt>め</rt></ruby>にかけます。",
+          "answer_reading": "おめにかけます"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-kariru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "借りる → お借りする・拝借する",
+      "pattern_reading": "かりる → おかりする・はいしゃくする",
+      "meaning_en": "borrow — humble",
+      "formation": "謙譲語: お借りする・拝借する（より丁重）",
+      "nuance": "お借りしてもよろしいでしょうか is the everyday polite request. 拝借 is formal, often for small things or 'borrowing' someone's time: 少しお時間を拝借できますか.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "会議室をお借りしてもよろしいでしょうか。",
+          "en": "May I use (borrow) the meeting room?",
+          "answer": "お借りして",
+          "hint": "借りる・謙譲語",
+          "ruby": "<ruby>会議<rt>かいぎ</rt></ruby><ruby>室<rt>しつ</rt></ruby>をお<ruby>借<rt>か</rt></ruby>りしてもよろしいでしょうか。",
+          "answer_reading": "おかりして"
+        },
+        {
+          "jp": "少しお時間を拝借できますか。",
+          "en": "Could I borrow a little of your time?",
+          "answer": "拝借",
+          "hint": "借りる・謙譲語（丁重）",
+          "ruby": "<ruby>少<rt>すこ</rt></ruby>しお<ruby>時間<rt>じかん</rt></ruby>を<ruby>拝借<rt>はいしゃく</rt></ruby>できますか。",
+          "answer_reading": "はいしゃく"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-wakaru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "わかりました → かしこまりました・承知しました",
+      "pattern_reading": "わかりました → かしこまりました・しょうちしました",
+      "meaning_en": "understood, certainly — humble",
+      "formation": "謙譲語: かしこまりました・承知しました・承知いたしました",
+      "nuance": "Never わかりました to a customer or superior. かしこまりました is standard with customers (shops, phone); 承知しました／承知いたしました is standard inside companies and in email. 了解しました is best avoided toward superiors.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "かしこまりました。少々お待ちください。",
+          "en": "Certainly. Please wait a moment.",
+          "answer": "かしこまりました",
+          "hint": "わかりました（客に）",
+          "ruby": "かしこまりました。<ruby>少々<rt>しょうしょう</rt></ruby>お<ruby>待<rt>ま</rt></ruby>ちください。"
+        },
+        {
+          "jp": "承知いたしました。明日までにお送りします。",
+          "en": "Understood. I'll send it by tomorrow.",
+          "answer": "承知いたしました",
+          "hint": "わかりました（上司・メールで）",
+          "ruby": "<ruby>承知<rt>しょうち</rt></ruby>いたしました。<ruby>明日<rt>あした</rt></ruby>までにお<ruby>送<rt>おく</rt></ruby>りします。",
+          "answer_reading": "しょうちいたしました"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-ukeru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "受ける → 承る",
+      "pattern_reading": "うける → うけたまわる",
+      "meaning_en": "receive (an order, message, request) — humble",
+      "formation": "謙譲語: 承る（うけたまわる）",
+      "nuance": "Taking an order, a message or a request: ご注文を承りました, ご伝言を承ります. Common on the phone and in shops; it can also mean 'hear' humbly.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "ご注文を承りました。",
+          "en": "We have received your order.",
+          "answer": "承りました",
+          "hint": "受ける・謙譲語",
+          "ruby": "ご<ruby>注文<rt>ちゅうもん</rt></ruby>を<ruby>承<rt>うけたまわ</rt></ruby>りました。",
+          "answer_reading": "うけたまわりました"
+        },
+        {
+          "jp": "よろしければ、ご伝言を承りますが。",
+          "en": "If you like, I can take a message.",
+          "answer": "承ります",
+          "hint": "受ける・謙譲語",
+          "ruby": "よろしければ、ご<ruby>伝言<rt>でんごん</rt></ruby>を<ruby>承<rt>うけたまわ</rt></ruby>りますが。",
+          "answer_reading": "うけたまわります"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-kiru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "着る → お召しになる",
+      "pattern_reading": "きる → おめしになる",
+      "meaning_en": "wear; catch (a cold) — honorific",
+      "formation": "尊敬語: お召しになる（着る・〔風邪を〕ひく）",
+      "nuance": "Mostly heard in shops and hotels. 風邪などお召しになりませんように is a polite 'please don't catch a cold' at the end of a letter.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "こちらのジャケットをお召しになってみませんか。",
+          "en": "Would you like to try on this jacket?",
+          "answer": "お召しになって",
+          "hint": "着る・尊敬語",
+          "ruby": "こちらのジャケットをお<ruby>召<rt>め</rt></ruby>しになってみませんか。",
+          "answer_reading": "おめしになって"
+        },
+        {
+          "jp": "寒くなりましたので、風邪などお召しになりませんように。",
+          "en": "It has turned cold, so please take care not to catch a cold.",
+          "answer": "お召しになりません",
+          "hint": "（風邪を）ひく・尊敬語",
+          "ruby": "<ruby>寒<rt>さむ</rt></ruby>くなりましたので、<ruby>風邪<rt>かぜ</rt></ruby>などお<ruby>召<rt>め</rt></ruby>しになりませんように。",
+          "answer_reading": "おめしになりません"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-neru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "寝る・休む → お休みになる",
+      "pattern_reading": "ねる・やすむ → おやすみになる",
+      "meaning_en": "sleep, rest — honorific",
+      "formation": "尊敬語: お休みになる",
+      "nuance": "For a superior's or guest's sleeping or resting: ゆっくりお休みになってください. On the phone to outsiders, your own colleague's day off is said humbly: 田中は本日休みをいただいております.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "今夜はゆっくりお休みになってください。",
+          "en": "Please have a good rest tonight.",
+          "answer": "お休みになって",
+          "hint": "寝る・尊敬語",
+          "ruby": "<ruby>今夜<rt>こんや</rt></ruby>はゆっくりお<ruby>休<rt>やす</rt></ruby>みになってください。",
+          "answer_reading": "おやすみになって"
+        },
+        {
+          "jp": "社長はもうお休みになりました。",
+          "en": "The president has already gone to bed.",
+          "answer": "お休みになりました",
+          "hint": "寝る・尊敬語",
+          "ruby": "<ruby>社長<rt>しゃちょう</rt></ruby>はもうお<ruby>休<rt>やす</rt></ruby>みになりました。",
+          "answer_reading": "おやすみになりました"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-aru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "ある → ございます",
+      "meaning_en": "there is, have — very polite",
+      "formation": "丁寧語: ございます（ある）",
+      "nuance": "ございます is the very polite 'there is / we have': ご質問はございますか, 在庫がございます. Customer-facing; a little stiff in casual office talk.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "何かご質問はございますか。",
+          "en": "Do you have any questions?",
+          "answer": "ございます",
+          "hint": "ある・丁寧語",
+          "ruby": "<ruby>何<rt>なに</rt></ruby>かご<ruby>質問<rt>しつもん</rt></ruby>はございますか。"
+        },
+        {
+          "jp": "お手洗いは二階にございます。",
+          "en": "The restroom is on the second floor.",
+          "answer": "ございます",
+          "hint": "ある・丁寧語",
+          "ruby": "お<ruby>手洗<rt>てあら</rt></ruby>いは<ruby>二<rt>に</rt></ruby><ruby>階<rt>かい</rt></ruby>にございます。"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-de-gozaimasu",
+      "level": null,
+      "category": "keigo",
+      "pattern": "です → でございます／でいらっしゃいます",
+      "meaning_en": "be (is) — very polite / honorific",
+      "formation": "丁寧語: でございます（自分の側） ／ 尊敬語: でいらっしゃいます（相手）",
+      "nuance": "でございます is the very polite です, used by staff and on the phone: ABC商事でございます. For the customer themselves use でいらっしゃいます: 田中様でいらっしゃいますか.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "はい、ABC商事でございます。",
+          "en": "Hello, this is ABC Trading.",
+          "answer": "でございます",
+          "hint": "です・丁寧語",
+          "ruby": "はい、ABC<ruby>商事<rt>しょうじ</rt></ruby>でございます。"
+        },
+        {
+          "jp": "失礼ですが、田中様でいらっしゃいますか。",
+          "en": "Excuse me, but are you Mr./Ms. Tanaka?",
+          "answer": "でいらっしゃいます",
+          "hint": "です・尊敬語（相手）",
+          "ruby": "<ruby>失礼<rt>しつれい</rt></ruby>ですが、<ruby>田中<rt>たなか</rt></ruby><ruby>様<rt>さま</rt></ruby>でいらっしゃいますか。"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-o-ni-naru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "お〜になる・ご〜になる",
+      "pattern_reading": "おになる・ごになる",
+      "meaning_en": "regular honorific form",
+      "formation": "お ＋ Vます(stem) ＋ になる ／ ご ＋ 漢語 ＋ になる",
+      "nuance": "The regular honorific for most verbs: お待ちになる, お帰りになる, ご利用になる. Not for verbs with a special form (×お行きになる → いらっしゃる) or a one-syllable stem (×お見になる → ご覧になる).",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "部長はもうお帰りになりました。",
+          "en": "The manager has already gone home.",
+          "answer": "お帰りになりました",
+          "hint": "帰る・尊敬語",
+          "ruby": "<ruby>部長<rt>ぶちょう</rt></ruby>はもうお<ruby>帰<rt>かえ</rt></ruby>りになりました。",
+          "answer_reading": "おかえりになりました"
+        },
+        {
+          "jp": "こちらのサービスは、どなたでもご利用になれます。",
+          "en": "Anyone can use this service.",
+          "answer": "ご利用になれます",
+          "hint": "利用できる・尊敬語",
+          "ruby": "こちらのサービスは、どなたでもご<ruby>利用<rt>りよう</rt></ruby>になれます。",
+          "answer_reading": "ごりようになれます"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-o-suru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "お〜する・お〜いたす",
+      "meaning_en": "regular humble form",
+      "formation": "お ＋ Vます(stem) ＋ する／いたす",
+      "nuance": "The regular humble form for doing something for the other person: お送りします, お持ちします, お待ちしております. いたす is more polite than する. Not for actions that don't involve the other person (×お歩きする).",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "駅までお送りします。",
+          "en": "I'll take you to the station.",
+          "answer": "お送りします",
+          "hint": "送る・謙譲語",
+          "ruby": "<ruby>駅<rt>えき</rt></ruby>までお<ruby>送<rt>おく</rt></ruby>りします。",
+          "answer_reading": "おおくりします"
+        },
+        {
+          "jp": "ご来店を心よりお待ちしております。",
+          "en": "We look forward to your visit.",
+          "answer": "お待ちしております",
+          "hint": "待つ・謙譲語",
+          "ruby": "ご<ruby>来店<rt>らいてん</rt></ruby>を<ruby>心<rt>こころ</rt></ruby>よりお<ruby>待<rt>ま</rt></ruby>ちしております。",
+          "answer_reading": "おまちしております"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-go-suru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "ご〜する・ご〜いたす",
+      "meaning_en": "regular humble form (kanji verbs)",
+      "formation": "ご ＋ 漢語 ＋ する／いたす（ご連絡・ご案内・ご説明・ご報告）",
+      "nuance": "The humble form for Sino-Japanese verbs: ご連絡いたします, ご案内します, ご説明いたします. A few take お instead: お電話します, お約束します.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "詳細は、後日ご連絡いたします。",
+          "en": "We will contact you with the details at a later date.",
+          "answer": "ご連絡いたします",
+          "hint": "連絡する・謙譲語",
+          "ruby": "<ruby>詳細<rt>しょうさい</rt></ruby>は、<ruby>後日<rt>ごじつ</rt></ruby>ご<ruby>連絡<rt>れんらく</rt></ruby>いたします。",
+          "answer_reading": "ごれんらくいたします"
+        },
+        {
+          "jp": "会議室までご案内します。",
+          "en": "I'll show you to the meeting room.",
+          "answer": "ご案内します",
+          "hint": "案内する・謙譲語",
+          "ruby": "<ruby>会議<rt>かいぎ</rt></ruby><ruby>室<rt>しつ</rt></ruby>までご<ruby>案内<rt>あんない</rt></ruby>します。",
+          "answer_reading": "ごあんないします"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-rareru",
+      "level": null,
+      "category": "keigo",
+      "pattern": "〜れる・〜られる（尊敬）",
+      "pattern_reading": "れる・られる",
+      "meaning_en": "light honorific (passive form)",
+      "formation": "五段: 読まれる ／ 一段: 始められる ／ する → される ／ 来る → 来られる",
+      "nuance": "A lighter honorific, the same shape as the passive. Common in offices and the news: 社長が話される. Less polite than お〜になる, and it can be confused with the passive or potential.",
+      "style": "polite",
+      "examples": [
+        {
+          "jp": "部長は何時ごろ戻られますか。",
+          "en": "About what time will the manager be back?",
+          "answer": "戻られます",
+          "hint": "戻る・尊敬語（れる・られる）",
+          "ruby": "<ruby>部長<rt>ぶちょう</rt></ruby>は<ruby>何<rt>なん</rt></ruby><ruby>時<rt>じ</rt></ruby>ごろ<ruby>戻<rt>もど</rt></ruby>られますか。",
+          "answer_reading": "もどられます"
+        },
+        {
+          "jp": "社長は毎朝新聞を読まれます。",
+          "en": "The president reads the newspaper every morning.",
+          "answer": "読まれます",
+          "hint": "読む・尊敬語（れる・られる）",
+          "ruby": "<ruby>社長<rt>しゃちょう</rt></ruby>は<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>新聞<rt>しんぶん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>まれます。",
+          "answer_reading": "よまれます"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-o-kudasai",
+      "level": null,
+      "category": "keigo",
+      "pattern": "お〜ください・ご〜ください",
+      "pattern_reading": "おください・ごください",
+      "meaning_en": "please do (polite request)",
+      "formation": "お ＋ Vます(stem) ＋ ください ／ ご ＋ 漢語 ＋ ください",
+      "nuance": "Polite requests: お待ちください, お入りください, ご確認ください. Softer still: お〜いただけますか／いただけますでしょうか. Note ×お見ください → ご覧ください.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "こちらにお名前をお書きください。",
+          "en": "Please write your name here.",
+          "answer": "お書きください",
+          "hint": "書いて・尊敬語（依頼）",
+          "ruby": "こちらにお<ruby>名前<rt>なまえ</rt></ruby>をお<ruby>書<rt>か</rt></ruby>きください。",
+          "answer_reading": "おかきください"
+        },
+        {
+          "jp": "添付の資料をご確認ください。",
+          "en": "Please check the attached document.",
+          "answer": "ご確認ください",
+          "hint": "確認して・尊敬語（依頼）",
+          "ruby": "<ruby>添付<rt>てんぷ</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>をご<ruby>確認<rt>かくにん</rt></ruby>ください。",
+          "answer_reading": "ごかくにんください"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-te-itadaku",
+      "level": null,
+      "category": "keigo",
+      "pattern": "〜ていただく・お〜いただく",
+      "pattern_reading": "ていただく・おいただく",
+      "meaning_en": "have someone do (humble); could you …?",
+      "formation": "Vて ＋ いただく ／ お・ご ＋ Vます／漢語 ＋ いただく",
+      "nuance": "Thanking from the receiver's side: ご協力いただきありがとうございます. Requests: 〜ていただけますか, 〜ていただけないでしょうか (softer). In email: ご確認いただけますと幸いです.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "お忙しいところ、ご協力いただきありがとうございました。",
+          "en": "Thank you for your cooperation despite being so busy.",
+          "answer": "ご協力いただき",
+          "hint": "協力してもらう・謙譲語",
+          "ruby": "お<ruby>忙<rt>いそが</rt></ruby>しいところ、ご<ruby>協力<rt>きょうりょく</rt></ruby>いただきありがとうございました。",
+          "answer_reading": "ごきょうりょくいただき"
+        },
+        {
+          "jp": "明日までにお返事をいただけないでしょうか。",
+          "en": "Could you possibly reply by tomorrow?",
+          "answer": "いただけないでしょうか",
+          "hint": "もらえない？（丁寧な依頼）",
+          "ruby": "<ruby>明日<rt>あした</rt></ruby>までにお<ruby>返事<rt>へんじ</rt></ruby>をいただけないでしょうか。"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-onsha",
+      "level": null,
+      "category": "keigo",
+      "pattern": "御社・貴社／弊社",
+      "pattern_reading": "おんしゃ・きしゃ／へいしゃ",
+      "meaning_en": "your company / our company",
+      "formation": "相手の会社: 御社（話すとき）・貴社（書くとき） ／ 自分の会社: 弊社・当社・私ども",
+      "nuance": "Say 御社 in speech and 貴社 in writing (letters, CVs, email). Your own company is 弊社 to outsiders. In job interviews, 御社 is the standard way to refer to the company.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "御社の製品にとても興味があります。",
+          "en": "I am very interested in your company's products.",
+          "answer": "御社",
+          "hint": "相手の会社（話すとき）",
+          "ruby": "<ruby>御社<rt>おんしゃ</rt></ruby>の<ruby>製品<rt>せいひん</rt></ruby>にとても<ruby>興味<rt>きょうみ</rt></ruby>があります。",
+          "answer_reading": "おんしゃ"
+        },
+        {
+          "jp": "弊社の新しいサービスをご紹介いたします。",
+          "en": "Let me introduce our company's new service.",
+          "answer": "弊社",
+          "hint": "自分の会社",
+          "ruby": "<ruby>弊社<rt>へいしゃ</rt></ruby>の<ruby>新<rt>あたら</rt></ruby>しいサービスをご<ruby>紹介<rt>しょうかい</rt></ruby>いたします。",
+          "answer_reading": "へいしゃ"
+        },
+        {
+          "jp": "貴社ますますご清栄のこととお慶び申し上げます。",
+          "en": "We trust that your company continues to prosper. (formal letter opening)",
+          "answer": "貴社",
+          "hint": "相手の会社（書くとき）",
+          "ruby": "<ruby>貴社<rt>きしゃ</rt></ruby>ますますご<ruby>清栄<rt>せいえい</rt></ruby>のこととお<ruby>慶<rt>よろこ</rt></ruby>び<ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げます。",
+          "answer_reading": "きしゃ"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-sama",
+      "level": null,
+      "category": "keigo",
+      "pattern": "〜様・ご担当者様・各位",
+      "pattern_reading": "さま・ごたんとうしゃさま・かくい",
+      "meaning_en": "Mr./Ms.; to whom it may concern; to all",
+      "formation": "人: 〜様 ／ 名前がわからない: ご担当者様 ／ 複数の人へ: 関係者各位・お客様各位",
+      "nuance": "In email: 田中様. When you don't know the name: 営業部 ご担当者様. 各位 already means 'everyone (respectfully)', so never ×各位様. Never add 様 to your own name.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "営業部ご担当者様、はじめてご連絡いたします。",
+          "en": "To the person in charge in Sales: I am writing to you for the first time.",
+          "answer": "ご担当者様",
+          "hint": "名前がわからない相手",
+          "ruby": "<ruby>営業<rt>えいぎょう</rt></ruby><ruby>部<rt>ぶ</rt></ruby>ご<ruby>担当<rt>たんとう</rt></ruby><ruby>者<rt>しゃ</rt></ruby><ruby>様<rt>さま</rt></ruby>、はじめてご<ruby>連絡<rt>れんらく</rt></ruby>いたします。",
+          "answer_reading": "ごたんとうしゃさま"
+        },
+        {
+          "jp": "関係者各位、会議の日程が変更になりました。",
+          "en": "To all concerned: the meeting date has changed.",
+          "answer": "各位",
+          "hint": "複数の相手へ",
+          "ruby": "<ruby>関係<rt>かんけい</rt></ruby><ruby>者<rt>しゃ</rt></ruby><ruby>各位<rt>かくい</rt></ruby>、<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>日程<rt>にってい</rt></ruby>が<ruby>変更<rt>へんこう</rt></ruby>になりました。",
+          "answer_reading": "かくい"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-uchi-soto",
+      "level": null,
+      "category": "keigo",
+      "pattern": "ウチとソト（社外の人に自分の会社の人を話す）",
+      "meaning_en": "talking about your own company's people to outsiders",
+      "formation": "社外の人に: 上司も名字だけ ＋ 謙譲語（田中は〜しております） ／ 社内では: 田中部長は〜ていらっしゃいます",
+      "nuance": "To someone outside the company, your own boss is part of 'us': drop さん and titles like 部長 and use humble verbs. ×田中部長はいらっしゃいません → ○田中はただいま席を外しております. 部長の田中 is fine.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "申し訳ございません。田中はただいま席を外しております。",
+          "en": "I'm sorry, Tanaka is away from the desk at the moment.",
+          "answer": "席を外しております",
+          "hint": "（社外の人に）席にいない",
+          "ruby": "<ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ございません。<ruby>田中<rt>たなか</rt></ruby>はただいま<ruby>席<rt>せき</rt></ruby>を<ruby>外<rt>はず</rt></ruby>しております。",
+          "answer_reading": "せきをはずしております"
+        },
+        {
+          "jp": "あいにく田中は本日休みをいただいております。",
+          "en": "Unfortunately, Tanaka is taking the day off today.",
+          "answer": "いただいております",
+          "hint": "（社外の人に）休んでいる",
+          "ruby": "あいにく<ruby>田中<rt>たなか</rt></ruby>は<ruby>本日<rt>ほんじつ</rt></ruby><ruby>休<rt>やす</rt></ruby>みをいただいております。"
+        }
+      ]
+    },
+    {
+      "slug": "keigo-nijuu-keigo",
+      "level": null,
+      "category": "keigo",
+      "pattern": "二重敬語",
+      "pattern_reading": "にじゅうけいご",
+      "meaning_en": "double honorifics (common mistakes)",
+      "formation": "×おっしゃられる → ○おっしゃる ／ ×ご覧になられる → ○ご覧になる ／ ×拝見させていただく → ○拝見する",
+      "nuance": "Stacking two honorifics sounds clumsy, though a few are accepted by custom (お召し上がりになる, お伺いする). When unsure, use one form only.",
+      "style": "formal",
+      "examples": [
+        {
+          "jp": "部長がおっしゃるとおりです。",
+          "en": "It's just as the manager says.",
+          "answer": "おっしゃる",
+          "hint": "言う・尊敬語（×おっしゃられる）",
+          "ruby": "<ruby>部長<rt>ぶちょう</rt></ruby>がおっしゃるとおりです。"
+        },
+        {
+          "jp": "資料はもうご覧になりましたか。",
+          "en": "Have you already looked at the document?",
+          "answer": "ご覧になりました",
+          "hint": "見る・尊敬語（×ご覧になられる）",
+          "ruby": "<ruby>資料<rt>しりょう</rt></ruby>はもうご<ruby>覧<rt>らん</rt></ruby>になりましたか。",
+          "answer_reading": "ごらんになりました"
+        }
+      ]
+    }
+  ]
+}

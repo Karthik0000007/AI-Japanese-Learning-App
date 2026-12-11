@@ -1,0 +1,918 @@
+{
+ "source": "Written for this project (MIT). Business Japanese, batch 3: meetings, requests, refusals, apologies and interviews. Furigana and kana readings of kanji answers added by tools/grammar_furigana.py.",
+ "points": [
+  {
+   "slug": "biz-hajimesasete",
+   "level": null,
+   "category": "business",
+   "pattern": "それでは、始めさせていただきます",
+   "pattern_reading": "それでは、はじめさせていただきます",
+   "meaning_en": "Let's begin (opening a meeting)",
+   "formation": "定刻になりましたので、〜を始めさせていただきます ／ 終わり: 以上で〜を終了いたします",
+   "nuance": "The chair's standard opening; 定刻になりましたので ('as it is time') usually comes first. To close: 以上で会議を終了いたします.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "定刻になりましたので、会議を始めさせていただきます。",
+     "en": "As it's time, I'll start the meeting.",
+     "answer": "始めさせていただきます",
+     "hint": "会議を始める",
+     "ruby": "<ruby>定刻<rt>ていこく</rt></ruby>になりましたので、<ruby>会議<rt>かいぎ</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めさせていただきます。",
+     "answer_reading": "はじめさせていただきます"
+    },
+    {
+     "jp": "以上で、本日の会議を終了いたします。",
+     "en": "That concludes today's meeting.",
+     "answer": "終了いたします",
+     "hint": "会議を終える",
+     "ruby": "<ruby>以上<rt>いじょう</rt></ruby>で、<ruby>本日<rt>ほんじつ</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby>を<ruby>終了<rt>しゅうりょう</rt></ruby>いたします。",
+     "answer_reading": "しゅうりょういたします"
+    }
+   ]
+  },
+  {
+   "slug": "biz-gidai",
+   "level": null,
+   "category": "business",
+   "pattern": "本日の議題は〜です",
+   "pattern_reading": "ほんじつのぎだいは",
+   "meaning_en": "Today's agenda is …",
+   "formation": "本日の議題は〜と〜の二点です ／ まず一点目は〜",
+   "nuance": "List agenda items as 一点目, 二点目. 議題 is a topic on the agenda; the printed agenda is 議事次第 or アジェンダ.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "本日の議題は、新商品の価格と発売日の二点です。",
+     "en": "Today's agenda has two items: the price and launch date of the new product.",
+     "answer": "議題",
+     "hint": "会議で話し合うこと",
+     "ruby": "<ruby>本日<rt>ほんじつ</rt></ruby>の<ruby>議題<rt>ぎだい</rt></ruby>は、<ruby>新<rt>しん</rt></ruby><ruby>商品<rt>しょうひん</rt></ruby>の<ruby>価格<rt>かかく</rt></ruby>と<ruby>発売<rt>はつばい</rt></ruby><ruby>日<rt>び</rt></ruby>の<ruby>二<rt>に</rt></ruby><ruby>点<rt>てん</rt></ruby>です。",
+     "answer_reading": "ぎだい"
+    },
+    {
+     "jp": "まず一点目について、ご説明いたします。",
+     "en": "First, let me explain the first item.",
+     "answer": "一点目",
+     "hint": "一つ目の項目",
+     "ruby": "まず<ruby>一<rt>いっ</rt></ruby><ruby>点<rt>てん</rt></ruby><ruby>目<rt>め</rt></ruby>について、ご<ruby>説明<rt>せつめい</rt></ruby>いたします。",
+     "answer_reading": "いってんめ"
+    }
+   ]
+  },
+  {
+   "slug": "biz-itten",
+   "level": null,
+   "category": "business",
+   "pattern": "一点よろしいでしょうか",
+   "pattern_reading": "いってんよろしいでしょうか",
+   "meaning_en": "May I raise one point?",
+   "formation": "（すみません、）一点よろしいでしょうか ／ 一点、確認させてください",
+   "nuance": "The polite way to come in during a meeting to ask or comment. Then keep the point short.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "すみません、一点よろしいでしょうか。",
+     "en": "Excuse me, may I raise one point?",
+     "answer": "よろしいでしょうか",
+     "hint": "会議で発言を求める",
+     "ruby": "すみません、<ruby>一<rt>いっ</rt></ruby><ruby>点<rt>てん</rt></ruby>よろしいでしょうか。"
+    },
+    {
+     "jp": "一点、確認させてください。",
+     "en": "Let me check one thing.",
+     "answer": "確認させてください",
+     "hint": "確認したいことがある",
+     "ruby": "<ruby>一<rt>いっ</rt></ruby><ruby>点<rt>てん</rt></ruby>、<ruby>確認<rt>かくにん</rt></ruby>させてください。",
+     "answer_reading": "かくにんさせてください"
+    }
+   ]
+  },
+  {
+   "slug": "biz-hosoku",
+   "level": null,
+   "category": "business",
+   "pattern": "補足させていただきますと",
+   "pattern_reading": "ほそくさせていただきますと",
+   "meaning_en": "If I may add …",
+   "formation": "（今のご説明に）補足させていただきますと、〜 ／ 補足ですが、〜",
+   "nuance": "Adds to what a colleague or superior said without correcting them directly.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "今のご説明に少し補足させていただきますと、納期は来月末です。",
+     "en": "To add a little to that explanation, the delivery date is the end of next month.",
+     "answer": "補足させていただきますと",
+     "hint": "説明に付け加える",
+     "ruby": "<ruby>今<rt>いま</rt></ruby>のご<ruby>説明<rt>せつめい</rt></ruby>に<ruby>少<rt>すこ</rt></ruby>し<ruby>補足<rt>ほそく</rt></ruby>させていただきますと、<ruby>納期<rt>のうき</rt></ruby>は<ruby>来月<rt>らいげつ</rt></ruby><ruby>末<rt>まつ</rt></ruby>です。",
+     "answer_reading": "ほそくさせていただきますと"
+    },
+    {
+     "jp": "補足ですが、費用は弊社が負担いたします。",
+     "en": "As an additional point, our company will cover the cost.",
+     "answer": "補足ですが",
+     "hint": "付け加える（短く）",
+     "ruby": "<ruby>補足<rt>ほそく</rt></ruby>ですが、<ruby>費用<rt>ひよう</rt></ruby>は<ruby>弊社<rt>へいしゃ</rt></ruby>が<ruby>負担<rt>ふたん</rt></ruby>いたします。",
+     "answer_reading": "ほそくですが"
+    }
+   ]
+  },
+  {
+   "slug": "biz-osshatteiru",
+   "level": null,
+   "category": "business",
+   "pattern": "おっしゃることはよくわかりますが",
+   "meaning_en": "I understand your point, but …",
+   "formation": "おっしゃることは（よく）わかりますが ／ 確かにそうですが ＋ 別の意見（〜のではないでしょうか）",
+   "nuance": "Disagreeing politely: acknowledge first, then give your view, softened with 〜のではないでしょうか. A direct いいえ、違います sounds confrontational.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "おっしゃることはよくわかりますが、予算的に難しいと思います。",
+     "en": "I understand your point, but I think it's difficult within the budget.",
+     "answer": "おっしゃることはよくわかりますが",
+     "hint": "反対意見の前に",
+     "ruby": "おっしゃることはよくわかりますが、<ruby>予算<rt>よさん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>難<rt>むずか</rt></ruby>しいと<ruby>思<rt>おも</rt></ruby>います。"
+    },
+    {
+     "jp": "確かにそうですが、別の方法もあるのではないでしょうか。",
+     "en": "That's true, but might there not be another way?",
+     "answer": "あるのではないでしょうか",
+     "hint": "意見をやわらかく言う",
+     "ruby": "<ruby>確<rt>たし</rt></ruby>かにそうですが、<ruby>別<rt>べつ</rt></ruby>の<ruby>方法<rt>ほうほう</rt></ruby>もあるのではないでしょうか。"
+    }
+   ]
+  },
+  {
+   "slug": "biz-kentou",
+   "level": null,
+   "category": "business",
+   "pattern": "社内で検討させていただきます",
+   "pattern_reading": "しゃないでけんとうさせていただきます",
+   "meaning_en": "We will consider it internally (and get back to you)",
+   "formation": "一度社内で検討させていただきます ／ 持ち帰って検討いたします",
+   "nuance": "Avoids deciding on the spot. In practice it is sometimes a soft 'no', so follow up with a clear answer and a date.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "一度社内で検討させていただきます。",
+     "en": "We will consider it internally first.",
+     "answer": "検討させていただきます",
+     "hint": "その場で決めない",
+     "ruby": "<ruby>一度<rt>いちど</rt></ruby><ruby>社内<rt>しゃない</rt></ruby>で<ruby>検討<rt>けんとう</rt></ruby>させていただきます。",
+     "answer_reading": "けんとうさせていただきます"
+    },
+    {
+     "jp": "この件は持ち帰って、来週までにお返事いたします。",
+     "en": "I'll take this back to the office and reply by next week.",
+     "answer": "持ち帰って",
+     "hint": "会社に戻って考える",
+     "ruby": "この<ruby>件<rt>けん</rt></ruby>は<ruby>持<rt>も</rt></ruby>ち<ruby>帰<rt>かえ</rt></ruby>って、<ruby>来週<rt>らいしゅう</rt></ruby>までにお<ruby>返事<rt>へんじ</rt></ruby>いたします。",
+     "answer_reading": "もちかえって"
+    }
+   ]
+  },
+  {
+   "slug": "biz-matome",
+   "level": null,
+   "category": "business",
+   "pattern": "まとめますと",
+   "meaning_en": "To sum up",
+   "formation": "（以上を）まとめますと、〜ということです ／ 〜ということでよろしいでしょうか",
+   "nuance": "Chairs and presenters use it to close a topic, then confirm agreement: 〜ということでよろしいでしょうか.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "まとめますと、来月から新しいシステムを使うということです。",
+     "en": "To sum up, we will use the new system from next month.",
+     "answer": "まとめますと",
+     "hint": "話をまとめる",
+     "ruby": "まとめますと、<ruby>来月<rt>らいげつ</rt></ruby>から<ruby>新<rt>あたら</rt></ruby>しいシステムを<ruby>使<rt>つか</rt></ruby>うということです。"
+    },
+    {
+     "jp": "では、金曜日までに資料を作るということでよろしいでしょうか。",
+     "en": "So, we'll prepare the documents by Friday — is that agreed?",
+     "answer": "ということでよろしいでしょうか",
+     "hint": "決まったことを確認する",
+     "ruby": "では、<ruby>金曜日<rt>きんようび</rt></ruby>までに<ruby>資料<rt>しりょう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>るということでよろしいでしょうか。"
+    }
+   ]
+  },
+  {
+   "slug": "biz-ojikan-ni",
+   "level": null,
+   "category": "business",
+   "pattern": "お時間になりましたので",
+   "pattern_reading": "おじかんになりましたので",
+   "meaning_en": "As we've reached the time …",
+   "formation": "お時間になりましたので ＋ 〜いたします ／ 時間が押しておりますので",
+   "nuance": "Closes a meeting or cuts a discussion short. 時間が押しております means 'we're running late'.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "お時間になりましたので、本日はこれで終わりにいたします。",
+     "en": "As it's time, we'll finish here for today.",
+     "answer": "お時間になりましたので",
+     "hint": "時間が来て会議を終える",
+     "ruby": "お<ruby>時間<rt>じかん</rt></ruby>になりましたので、<ruby>本日<rt>ほんじつ</rt></ruby>はこれで<ruby>終<rt>お</rt></ruby>わりにいたします。",
+     "answer_reading": "おじかんになりましたので"
+    },
+    {
+     "jp": "時間が押しておりますので、次の議題に移ります。",
+     "en": "We're running behind schedule, so let's move on to the next item.",
+     "answer": "押しておりますので",
+     "hint": "予定より遅れている",
+     "ruby": "<ruby>時間<rt>じかん</rt></ruby>が<ruby>押<rt>お</rt></ruby>しておりますので、<ruby>次<rt>つぎ</rt></ruby>の<ruby>議題<rt>ぎだい</rt></ruby>に<ruby>移<rt>うつ</rt></ruby>ります。",
+     "answer_reading": "おしておりますので"
+    }
+   ]
+  },
+  {
+   "slug": "biz-onegai",
+   "level": null,
+   "category": "business",
+   "pattern": "お願いがあるのですが",
+   "pattern_reading": "おねがいがあるのですが",
+   "meaning_en": "I have a favour to ask",
+   "formation": "（実は）お願いがあるのですが ／ ご相談したいことがあるのですが ＋ 今よろしいでしょうか",
+   "nuance": "Announce a request before making it, so the listener can prepare; のですが leaves the sentence politely open.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "実は、一つお願いがあるのですが。",
+     "en": "Actually, I have a favour to ask.",
+     "answer": "お願いがあるのですが",
+     "hint": "依頼を切り出す",
+     "ruby": "<ruby>実<rt>じつ</rt></ruby>は、<ruby>一<rt>ひと</rt></ruby>つお<ruby>願<rt>ねが</rt></ruby>いがあるのですが。",
+     "answer_reading": "おねがいがあるのですが"
+    },
+    {
+     "jp": "ご相談したいことがあるのですが、今よろしいでしょうか。",
+     "en": "There's something I'd like to discuss with you; is now a good time?",
+     "answer": "ご相談したいことがあるのですが",
+     "hint": "相談を切り出す",
+     "ruby": "ご<ruby>相談<rt>そうだん</rt></ruby>したいことがあるのですが、<ruby>今<rt>いま</rt></ruby>よろしいでしょうか。",
+     "answer_reading": "ごそうだんしたいことがあるのですが"
+    }
+   ]
+  },
+  {
+   "slug": "biz-yoroshikereba",
+   "level": null,
+   "category": "business",
+   "pattern": "よろしければ",
+   "meaning_en": "If you like / if it's all right with you",
+   "formation": "（もし）よろしければ ＋ 申し出・依頼",
+   "nuance": "Softens offers and requests: よろしければお使いください, よろしければご意見をお聞かせください.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "よろしければ、こちらのパンフレットをお持ちください。",
+     "en": "If you like, please take this brochure.",
+     "answer": "よろしければ",
+     "hint": "申し出をやわらかくする",
+     "ruby": "よろしければ、こちらのパンフレットをお<ruby>持<rt>も</rt></ruby>ちください。"
+    },
+    {
+     "jp": "もしよろしければ、ご意見をお聞かせください。",
+     "en": "If you don't mind, please let us hear your opinion.",
+     "answer": "お聞かせください",
+     "hint": "意見を聞きたい",
+     "ruby": "もしよろしければ、ご<ruby>意見<rt>いけん</rt></ruby>をお<ruby>聞<rt>き</rt></ruby>かせください。",
+     "answer_reading": "おきかせください"
+    }
+   ]
+  },
+  {
+   "slug": "biz-sashitsukae",
+   "level": null,
+   "category": "business",
+   "pattern": "差し支えなければ",
+   "pattern_reading": "さしつかえなければ",
+   "meaning_en": "If you don't mind / if there's no problem",
+   "formation": "差し支えなければ ＋ 依頼・質問 ／ 可能でしたら ＋ 依頼",
+   "nuance": "Used before asking for something personal or extra: 差し支えなければ、ご連絡先を教えていただけますか. 可能でしたら ('if possible') is similar.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "差し支えなければ、ご連絡先を教えていただけますか。",
+     "en": "If you don't mind, could you give me your contact details?",
+     "answer": "差し支えなければ",
+     "hint": "相手が困らなければ",
+     "ruby": "<ruby>差<rt>さ</rt></ruby>し<ruby>支<rt>つか</rt></ruby>えなければ、ご<ruby>連絡<rt>れんらく</rt></ruby><ruby>先<rt>さき</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えていただけますか。",
+     "answer_reading": "さしつかえなければ"
+    },
+    {
+     "jp": "可能でしたら、明日の午前中にお送りいただけますか。",
+     "en": "If possible, could you send it tomorrow morning?",
+     "answer": "可能でしたら",
+     "hint": "できるなら",
+     "ruby": "<ruby>可能<rt>かのう</rt></ruby>でしたら、<ruby>明日<rt>あした</rt></ruby>の<ruby>午前中<rt>ごぜんちゅう</rt></ruby>にお<ruby>送<rt>おく</rt></ruby>りいただけますか。",
+     "answer_reading": "かのうでしたら"
+    }
+   ]
+  },
+  {
+   "slug": "biz-kyuu-na",
+   "level": null,
+   "category": "business",
+   "pattern": "急なお願いで申し訳ございませんが",
+   "pattern_reading": "きゅうなおねがいでもうしわけございませんが",
+   "meaning_en": "I'm sorry for the short notice, but …",
+   "formation": "急なお願いで（大変）申し訳ございませんが ＋ 依頼 ／ 直前のご連絡となり、申し訳ございません",
+   "nuance": "For a request with a tight deadline. Give the reason and the exact deadline.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "急なお願いで申し訳ございませんが、本日中にご確認いただけますか。",
+     "en": "Sorry for the short notice, but could you check it today?",
+     "answer": "急なお願いで",
+     "hint": "時間がない依頼",
+     "ruby": "<ruby>急<rt>きゅう</rt></ruby>なお<ruby>願<rt>ねが</rt></ruby>いで<ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ございませんが、<ruby>本日<rt>ほんじつ</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>にご<ruby>確認<rt>かくにん</rt></ruby>いただけますか。",
+     "answer_reading": "きゅうなおねがいで"
+    },
+    {
+     "jp": "直前のご連絡となり、申し訳ございません。",
+     "en": "I'm sorry for contacting you at the last minute.",
+     "answer": "直前のご連絡となり",
+     "hint": "ぎりぎりに連絡したことをわびる",
+     "ruby": "<ruby>直前<rt>ちょくぜん</rt></ruby>のご<ruby>連絡<rt>れんらく</rt></ruby>となり、<ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ございません。",
+     "answer_reading": "ちょくぜんのごれんらくとなり"
+    }
+   ]
+  },
+  {
+   "slug": "biz-ojikan-yoroshii",
+   "level": null,
+   "category": "business",
+   "pattern": "今、少しお時間よろしいでしょうか",
+   "pattern_reading": "いま、すこしおじかんよろしいでしょうか",
+   "meaning_en": "Do you have a moment now?",
+   "formation": "（お忙しいところすみません、）今、少しお時間よろしいでしょうか ／ 〜分ほどお時間をいただけますか",
+   "nuance": "How to approach a superior at their desk or on the phone. Say how long it will take: 五分ほどお時間をいただけますか.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "お忙しいところすみません。今、少しお時間よろしいでしょうか。",
+     "en": "Sorry to bother you when you're busy. Do you have a moment now?",
+     "answer": "お時間よろしいでしょうか",
+     "hint": "上司に話しかける",
+     "ruby": "お<ruby>忙<rt>いそが</rt></ruby>しいところすみません。<ruby>今<rt>いま</rt></ruby>、<ruby>少<rt>すこ</rt></ruby>しお<ruby>時間<rt>じかん</rt></ruby>よろしいでしょうか。",
+     "answer_reading": "おじかんよろしいでしょうか"
+    },
+    {
+     "jp": "五分ほどお時間をいただけますか。",
+     "en": "Could you spare about five minutes?",
+     "answer": "お時間をいただけますか",
+     "hint": "時間をもらう",
+     "ruby": "<ruby>五<rt>ご</rt></ruby><ruby>分<rt>ふん</rt></ruby>ほどお<ruby>時間<rt>じかん</rt></ruby>をいただけますか。",
+     "answer_reading": "おじかんをいただけますか"
+    }
+   ]
+  },
+  {
+   "slug": "biz-shikyuu",
+   "level": null,
+   "category": "business",
+   "pattern": "至急",
+   "pattern_reading": "しきゅう",
+   "meaning_en": "urgently, as soon as possible",
+   "formation": "至急 ＋ ご確認ください／ご対応をお願いいたします ／ 件名:【至急】〜",
+   "nuance": "A strong word: use it only when something is truly urgent, and say why. Softer: できるだけ早く, お急ぎのところ恐縮ですが.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "至急、ご確認をお願いいたします。",
+     "en": "Please check this urgently.",
+     "answer": "至急",
+     "hint": "急いで",
+     "ruby": "<ruby>至急<rt>しきゅう</rt></ruby>、ご<ruby>確認<rt>かくにん</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いいたします。",
+     "answer_reading": "しきゅう"
+    },
+    {
+     "jp": "できるだけ早くご対応いただけますと幸いです。",
+     "en": "I would be grateful if you could deal with this as soon as possible.",
+     "answer": "できるだけ早く",
+     "hint": "なるべく早く（やわらかく）",
+     "ruby": "できるだけ<ruby>早<rt>はや</rt></ruby>くご<ruby>対応<rt>たいおう</rt></ruby>いただけますと<ruby>幸<rt>さいわ</rt></ruby>いです。",
+     "answer_reading": "できるだけはやく"
+    }
+   ]
+  },
+  {
+   "slug": "biz-ainiku",
+   "level": null,
+   "category": "business",
+   "pattern": "あいにく",
+   "meaning_en": "Unfortunately (it isn't possible)",
+   "formation": "あいにく ＋ 〜しております／〜でございます",
+   "nuance": "Softens bad news that is nobody's fault: あいにく満席でございます, あいにくその日は先約がございます.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "あいにくその日は先約がございます。",
+     "en": "Unfortunately I have a prior engagement that day.",
+     "answer": "あいにく",
+     "hint": "残念だが（都合が悪い）",
+     "ruby": "あいにくその<ruby>日<rt>ひ</rt></ruby>は<ruby>先約<rt>せんやく</rt></ruby>がございます。"
+    },
+    {
+     "jp": "あいにく、在庫を切らしております。",
+     "en": "Unfortunately, we are out of stock.",
+     "answer": "切らしております",
+     "hint": "（在庫が）ない",
+     "ruby": "あいにく、<ruby>在庫<rt>ざいこ</rt></ruby>を<ruby>切<rt>き</rt></ruby>らしております。",
+     "answer_reading": "きらしております"
+    }
+   ]
+  },
+  {
+   "slug": "biz-zannen",
+   "level": null,
+   "category": "business",
+   "pattern": "残念ながら",
+   "pattern_reading": "ざんねんながら",
+   "meaning_en": "Regrettably",
+   "formation": "残念ながら ＋ 〜できません／〜となりました ／ 誠に残念ではございますが",
+   "nuance": "Introduces a clear negative result or decision: 残念ながら今回は採用を見送ることとなりました. More formal than あいにく.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "残念ながら、今回はご希望に添えない結果となりました。",
+     "en": "Regrettably, we were unable to meet your request this time.",
+     "answer": "残念ながら",
+     "hint": "よくない結果を伝える",
+     "ruby": "<ruby>残念<rt>ざんねん</rt></ruby>ながら、<ruby>今回<rt>こんかい</rt></ruby>はご<ruby>希望<rt>きぼう</rt></ruby>に<ruby>添<rt>そ</rt></ruby>えない<ruby>結果<rt>けっか</rt></ruby>となりました。",
+     "answer_reading": "ざんねんながら"
+    },
+    {
+     "jp": "誠に残念ではございますが、イベントは中止となりました。",
+     "en": "We very much regret that the event has been cancelled.",
+     "answer": "残念ではございますが",
+     "hint": "とても丁寧に残念な知らせ",
+     "ruby": "<ruby>誠<rt>まこと</rt></ruby>に<ruby>残念<rt>ざんねん</rt></ruby>ではございますが、イベントは<ruby>中止<rt>ちゅうし</rt></ruby>となりました。",
+     "answer_reading": "ざんねんではございますが"
+    }
+   ]
+  },
+  {
+   "slug": "biz-miokuru",
+   "level": null,
+   "category": "business",
+   "pattern": "見送らせていただきます",
+   "pattern_reading": "みおくらせていただきます",
+   "meaning_en": "We will pass on it (this time)",
+   "formation": "今回は（〜を）見送らせていただきます ／ 〜を見送ることとなりました",
+   "nuance": "A polite but final 'no' to a proposal, or to a job candidate. 今回は ('this time') keeps the door open.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "大変恐縮ですが、今回は見送らせていただきます。",
+     "en": "We're very sorry, but we'll pass on it this time.",
+     "answer": "見送らせていただきます",
+     "hint": "提案を断る",
+     "ruby": "<ruby>大変<rt>たいへん</rt></ruby><ruby>恐縮<rt>きょうしゅく</rt></ruby>ですが、<ruby>今回<rt>こんかい</rt></ruby>は<ruby>見送<rt>みおく</rt></ruby>らせていただきます。",
+     "answer_reading": "みおくらせていただきます"
+    },
+    {
+     "jp": "慎重に検討いたしましたが、採用を見送ることとなりました。",
+     "en": "After careful consideration, we have decided not to offer you the position.",
+     "answer": "見送ることとなりました",
+     "hint": "採用しないと伝える",
+     "ruby": "<ruby>慎重<rt>しんちょう</rt></ruby>に<ruby>検討<rt>けんとう</rt></ruby>いたしましたが、<ruby>採用<rt>さいよう</rt></ruby>を<ruby>見送<rt>みおく</rt></ruby>ることとなりました。",
+     "answer_reading": "みおくることとなりました"
+    }
+   ]
+  },
+  {
+   "slug": "biz-soezu",
+   "level": null,
+   "category": "business",
+   "pattern": "ご希望に添えず申し訳ございません",
+   "pattern_reading": "ごきぼうにそえずもうしわけございません",
+   "meaning_en": "We are sorry we cannot meet your wishes",
+   "formation": "ご希望／ご期待 ＋ に添えず（沿えず）、申し訳ございません",
+   "nuance": "The apology that goes with a refusal. Both 添える and 沿える are used in this phrase.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "ご希望に添えず、申し訳ございません。",
+     "en": "We're sorry we couldn't meet your request.",
+     "answer": "添えず",
+     "hint": "希望どおりにできない",
+     "ruby": "ご<ruby>希望<rt>きぼう</rt></ruby>に<ruby>添<rt>そ</rt></ruby>えず、<ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ございません。",
+     "answer_reading": "そえず"
+    },
+    {
+     "jp": "ご期待に添えず、大変申し訳ございませんでした。",
+     "en": "We are very sorry we did not live up to your expectations.",
+     "answer": "ご期待に添えず",
+     "hint": "期待どおりにできなかった",
+     "ruby": "ご<ruby>期待<rt>きたい</rt></ruby>に<ruby>添<rt>そ</rt></ruby>えず、<ruby>大変<rt>たいへん</rt></ruby><ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ございませんでした。",
+     "answer_reading": "ごきたいにそえず"
+    }
+   ]
+  },
+  {
+   "slug": "biz-muzukashii",
+   "level": null,
+   "category": "business",
+   "pattern": "〜は難しい状況です",
+   "pattern_reading": "はむずかしいじょうきょうです",
+   "meaning_en": "… is difficult (an indirect no)",
+   "formation": "〜は（少々）難しい状況です ／ Vます(stem) ＋ かねます",
+   "nuance": "Business refusals are often indirect: here 難しい means 'no'. 〜かねます ('I'm unable to') is a polite refusal from staff: お答えしかねます.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "申し訳ございませんが、その日程は難しい状況です。",
+     "en": "I'm sorry, but that schedule is difficult for us.",
+     "answer": "難しい状況です",
+     "hint": "遠回しに断る",
+     "ruby": "<ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ございませんが、その<ruby>日程<rt>にってい</rt></ruby>は<ruby>難<rt>むずか</rt></ruby>しい<ruby>状況<rt>じょうきょう</rt></ruby>です。",
+     "answer_reading": "むずかしいじょうきょうです"
+    },
+    {
+     "jp": "その件につきましては、私からはお答えしかねます。",
+     "en": "I'm afraid I'm not able to answer that.",
+     "answer": "お答えしかねます",
+     "hint": "（できないと）丁寧に断る",
+     "ruby": "その<ruby>件<rt>けん</rt></ruby>につきましては、<ruby>私<rt>わたし</rt></ruby>からはお<ruby>答<rt>こた</rt></ruby>えしかねます。",
+     "answer_reading": "おこたえしかねます"
+    }
+   ]
+  },
+  {
+   "slug": "biz-sekkaku",
+   "level": null,
+   "category": "business",
+   "pattern": "せっかくですが",
+   "meaning_en": "It's very kind of you, but …",
+   "formation": "せっかくですが／せっかくのお誘いですが ＋ 断り ／ またの機会にぜひ",
+   "nuance": "Declines an invitation or offer while showing you value it. Add a reason and, if you can, a counter-offer: またの機会にぜひお願いいたします.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "せっかくのお誘いですが、その日は都合がつきません。",
+     "en": "Thank you for the kind invitation, but I'm not available that day.",
+     "answer": "せっかくのお誘いですが",
+     "hint": "誘いを断る",
+     "ruby": "せっかくのお<ruby>誘<rt>さそ</rt></ruby>いですが、その<ruby>日<rt>ひ</rt></ruby>は<ruby>都合<rt>つごう</rt></ruby>がつきません。",
+     "answer_reading": "せっかくのおさそいですが"
+    },
+    {
+     "jp": "残念ですが、またの機会にぜひお願いいたします。",
+     "en": "It's a pity, but I'd love to another time.",
+     "answer": "またの機会に",
+     "hint": "次の機会を約束する",
+     "ruby": "<ruby>残念<rt>ざんねん</rt></ruby>ですが、またの<ruby>機会<rt>きかい</rt></ruby>にぜひお<ruby>願<rt>ねが</rt></ruby>いいたします。",
+     "answer_reading": "またのきかいに"
+    }
+   ]
+  },
+  {
+   "slug": "biz-owabi",
+   "level": null,
+   "category": "business",
+   "pattern": "お詫び申し上げます",
+   "pattern_reading": "おわびもうしあげます",
+   "meaning_en": "We sincerely apologize",
+   "formation": "（心より／深く）お詫び申し上げます ／ 〜ましたことをお詫び申し上げます",
+   "nuance": "The formal written apology, for email and notices. In speech, 申し訳ございません is more usual.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "ご迷惑をおかけしましたことを、心よりお詫び申し上げます。",
+     "en": "We sincerely apologize for the inconvenience caused.",
+     "answer": "お詫び申し上げます",
+     "hint": "正式にわびる（書き言葉）",
+     "ruby": "ご<ruby>迷惑<rt>めいわく</rt></ruby>をおかけしましたことを、<ruby>心<rt>こころ</rt></ruby>よりお<ruby>詫<rt>わ</rt></ruby>び<ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げます。",
+     "answer_reading": "おわびもうしあげます"
+    },
+    {
+     "jp": "配送の遅れにつきまして、深くお詫び申し上げます。",
+     "en": "We deeply apologize for the delay in delivery.",
+     "answer": "深く",
+     "hint": "強くわびる",
+     "ruby": "<ruby>配送<rt>はいそう</rt></ruby>の<ruby>遅<rt>おく</rt></ruby>れにつきまして、<ruby>深<rt>ふか</rt></ruby>くお<ruby>詫<rt>わ</rt></ruby>び<ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げます。",
+     "answer_reading": "ふかく"
+    }
+   ]
+  },
+  {
+   "slug": "biz-fuchuui",
+   "level": null,
+   "category": "business",
+   "pattern": "私の不注意で",
+   "pattern_reading": "わたしのふちゅういで",
+   "meaning_en": "Through my carelessness",
+   "formation": "私の不注意で／確認不足で ＋ 〜てしまい、申し訳ございません",
+   "nuance": "Take responsibility clearly and say what went wrong, without blaming others. 確認不足 ('I failed to check') is very common.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "私の不注意で、資料を間違えてしまいました。",
+     "en": "Through my carelessness, I made a mistake in the document.",
+     "answer": "不注意で",
+     "hint": "自分のミスを認める",
+     "ruby": "<ruby>私<rt>わたし</rt></ruby>の<ruby>不注意<rt>ふちゅうい</rt></ruby>で、<ruby>資料<rt>しりょう</rt></ruby>を<ruby>間違<rt>まちが</rt></ruby>えてしまいました。",
+     "answer_reading": "ふちゅういで"
+    },
+    {
+     "jp": "確認不足で、ご迷惑をおかけしました。",
+     "en": "I failed to check properly and caused you trouble.",
+     "answer": "確認不足で",
+     "hint": "確認しなかったことを認める",
+     "ruby": "<ruby>確認<rt>かくにん</rt></ruby><ruby>不足<rt>ふそく</rt></ruby>で、ご<ruby>迷惑<rt>めいわく</rt></ruby>をおかけしました。",
+     "answer_reading": "かくにんふそくで"
+    }
+   ]
+  },
+  {
+   "slug": "biz-kongo",
+   "level": null,
+   "category": "business",
+   "pattern": "今後はこのようなことがないよう",
+   "pattern_reading": "こんごはこのようなことがないよう",
+   "meaning_en": "So that this does not happen again",
+   "formation": "今後はこのようなことがないよう、十分注意いたします ／ 再発防止に努めてまいります",
+   "nuance": "The second half of a business apology: a promise that it will not happen again.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "今後はこのようなことがないよう、十分注意いたします。",
+     "en": "I will take great care that this does not happen again.",
+     "answer": "このようなことがないよう",
+     "hint": "二度としないと約束する",
+     "ruby": "<ruby>今後<rt>こんご</rt></ruby>はこのようなことがないよう、<ruby>十分<rt>じゅうぶん</rt></ruby><ruby>注意<rt>ちゅうい</rt></ruby>いたします。"
+    },
+    {
+     "jp": "再発防止に努めてまいります。",
+     "en": "We will work to prevent this from happening again.",
+     "answer": "努めてまいります",
+     "hint": "これから努力する",
+     "ruby": "<ruby>再発<rt>さいはつ</rt></ruby><ruby>防止<rt>ぼうし</rt></ruby>に<ruby>努<rt>つと</rt></ruby>めてまいります。",
+     "answer_reading": "つとめてまいります"
+    }
+   ]
+  },
+  {
+   "slug": "biz-taihen-shitsurei",
+   "level": null,
+   "category": "business",
+   "pattern": "大変失礼いたしました",
+   "pattern_reading": "たいへんしつれいいたしました",
+   "meaning_en": "I'm terribly sorry (for that slip)",
+   "formation": "大変失礼いたしました ／ 失礼いたしました。正しくは〜でございます",
+   "nuance": "For a small mistake or lapse in manners, such as a wrong name or number. For bigger problems, use 申し訳ございません.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "お名前を間違えてしまい、大変失礼いたしました。",
+     "en": "I'm terribly sorry for getting your name wrong.",
+     "answer": "大変失礼いたしました",
+     "hint": "小さなミスをわびる",
+     "ruby": "お<ruby>名前<rt>なまえ</rt></ruby>を<ruby>間違<rt>まちが</rt></ruby>えてしまい、<ruby>大変<rt>たいへん</rt></ruby><ruby>失礼<rt>しつれい</rt></ruby>いたしました。",
+     "answer_reading": "たいへんしつれいいたしました"
+    },
+    {
+     "jp": "失礼いたしました。正しくは十五日でございます。",
+     "en": "My apologies. The correct date is the 15th.",
+     "answer": "正しくは",
+     "hint": "間違いを直す",
+     "ruby": "<ruby>失礼<rt>しつれい</rt></ruby>いたしました。<ruby>正<rt>ただ</rt></ruby>しくは<ruby>十<rt>じゅう</rt></ruby><ruby>五<rt>ご</rt></ruby><ruby>日<rt>にち</rt></ruby>でございます。",
+     "answer_reading": "ただしくは"
+    }
+   ]
+  },
+  {
+   "slug": "biz-hansei",
+   "level": null,
+   "category": "business",
+   "pattern": "深く反省しております",
+   "pattern_reading": "ふかくはんせいしております",
+   "meaning_en": "I deeply regret it / I have reflected seriously on it",
+   "formation": "（今回の件につきましては、）深く反省しております ／ 二度と同じミスをしないよう〜",
+   "nuance": "Shows you take a serious mistake seriously, usually to a superior or client.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "今回の件につきましては、深く反省しております。",
+     "en": "I deeply regret what happened this time.",
+     "answer": "反省しております",
+     "hint": "ミスを重く受け止める",
+     "ruby": "<ruby>今回<rt>こんかい</rt></ruby>の<ruby>件<rt>けん</rt></ruby>につきましては、<ruby>深<rt>ふか</rt></ruby>く<ruby>反省<rt>はんせい</rt></ruby>しております。",
+     "answer_reading": "はんせいしております"
+    },
+    {
+     "jp": "二度と同じミスをしないよう、気をつけます。",
+     "en": "I'll be careful never to make the same mistake again.",
+     "answer": "二度と",
+     "hint": "もう決して",
+     "ruby": "<ruby>二度<rt>にど</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じミスをしないよう、<ruby>気<rt>き</rt></ruby>をつけます。",
+     "answer_reading": "にどと"
+    }
+   ]
+  },
+  {
+   "slug": "biz-honjitsu-yoroshiku",
+   "level": null,
+   "category": "business",
+   "pattern": "本日はよろしくお願いいたします",
+   "pattern_reading": "ほんじつはよろしくおねがいいたします",
+   "meaning_en": "Thank you for seeing me today (start of an interview)",
+   "formation": "〔名前〕と申します。本日はよろしくお願いいたします。 ／ どうぞおかけください → 失礼いたします",
+   "nuance": "Give your full name with と申します, then this line, and wait to be invited to sit: どうぞおかけください, answered with 失礼いたします.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "リー・ミンと申します。本日はよろしくお願いいたします。",
+     "en": "My name is Li Min. Thank you for seeing me today.",
+     "answer": "本日はよろしくお願いいたします",
+     "hint": "面接の最初",
+     "ruby": "リー・ミンと<ruby>申<rt>もう</rt></ruby>します。<ruby>本日<rt>ほんじつ</rt></ruby>はよろしくお<ruby>願<rt>ねが</rt></ruby>いいたします。",
+     "answer_reading": "ほんじつはよろしくおねがいいたします"
+    },
+    {
+     "jp": "どうぞ、おかけください。",
+     "en": "Please have a seat.",
+     "answer": "おかけください",
+     "hint": "座るように言う（面接官）"
+    }
+   ]
+  },
+  {
+   "slug": "biz-shiboudouki",
+   "level": null,
+   "category": "business",
+   "pattern": "志望動機",
+   "pattern_reading": "しぼうどうき",
+   "meaning_en": "reason for applying",
+   "formation": "御社を志望した理由は〜からです ／ 〜に魅力を感じ、志望いたしました",
+   "nuance": "A core interview question: 志望動機を教えてください. Say what attracts you to this company in particular, and what you can bring.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "御社を志望した理由は、海外事業に力を入れていらっしゃるからです。",
+     "en": "I applied to your company because you are putting effort into overseas business.",
+     "answer": "志望した理由は",
+     "hint": "応募した理由を言う",
+     "ruby": "<ruby>御社<rt>おんしゃ</rt></ruby>を<ruby>志望<rt>しぼう</rt></ruby>した<ruby>理由<rt>りゆう</rt></ruby>は、<ruby>海外<rt>かいがい</rt></ruby><ruby>事業<rt>じぎょう</rt></ruby>に<ruby>力<rt>ちから</rt></ruby>を<ruby>入<rt>い</rt></ruby>れていらっしゃるからです。",
+     "answer_reading": "しぼうしたりゆうは"
+    },
+    {
+     "jp": "御社の製品に魅力を感じ、志望いたしました。",
+     "en": "I was attracted to your products, so I applied.",
+     "answer": "魅力を感じ",
+     "hint": "ひかれた点を言う",
+     "ruby": "<ruby>御社<rt>おんしゃ</rt></ruby>の<ruby>製品<rt>せいひん</rt></ruby>に<ruby>魅力<rt>みりょく</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じ、<ruby>志望<rt>しぼう</rt></ruby>いたしました。",
+     "answer_reading": "みりょくをかんじ"
+    }
+   ]
+  },
+  {
+   "slug": "biz-tsuyomi",
+   "level": null,
+   "category": "business",
+   "pattern": "私の強みは〜です",
+   "pattern_reading": "わたしのつよみは",
+   "meaning_en": "My strength is …",
+   "formation": "私の強みは〜です。〜の経験で〜しました。 ／ 短所は〜ですが、〜で補っています",
+   "nuance": "Give one strength and a concrete example. When asked for a weak point (短所), add how you deal with it.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "私の強みは、粘り強く取り組むことです。",
+     "en": "My strength is that I keep at things persistently.",
+     "answer": "強み",
+     "hint": "長所・得意なこと",
+     "ruby": "<ruby>私<rt>わたし</rt></ruby>の<ruby>強<rt>つよ</rt></ruby>みは、<ruby>粘<rt>ねば</rt></ruby>り<ruby>強<rt>づよ</rt></ruby>く<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>むことです。",
+     "answer_reading": "つよみ"
+    },
+    {
+     "jp": "短所は心配性なところですが、事前に準備することで補っています。",
+     "en": "My weak point is that I worry too much, but I make up for it by preparing in advance.",
+     "answer": "補っています",
+     "hint": "弱点をカバーしている",
+     "ruby": "<ruby>短所<rt>たんしょ</rt></ruby>は<ruby>心配<rt>しんぱい</rt></ruby><ruby>性<rt>しょう</rt></ruby>なところですが、<ruby>事前<rt>じぜん</rt></ruby>に<ruby>準備<rt>じゅんび</rt></ruby>することで<ruby>補<rt>おぎな</rt></ruby>っています。",
+     "answer_reading": "おぎなっています"
+    }
+   ]
+  },
+  {
+   "slug": "biz-ikashite",
+   "level": null,
+   "category": "business",
+   "pattern": "〜を活かして",
+   "pattern_reading": "をいかして",
+   "meaning_en": "making use of (my skills or experience)",
+   "formation": "〜の経験／〜の知識 ＋ を活かして ＋ 〜たい",
+   "nuance": "Links your experience to the job: 前職の経験を活かして〜. For skills 活かす is the usual kanji (生かす is also correct).",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "前職の経験を活かして、営業の仕事に挑戦したいです。",
+     "en": "I want to take on sales work, making use of my experience in my previous job.",
+     "answer": "活かして",
+     "hint": "経験を使って",
+     "ruby": "<ruby>前<rt>ぜん</rt></ruby><ruby>職<rt>しょく</rt></ruby>の<ruby>経験<rt>けいけん</rt></ruby>を<ruby>活<rt>い</rt></ruby>かして、<ruby>営業<rt>えいぎょう</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>したいです。",
+     "answer_reading": "いかして"
+    },
+    {
+     "jp": "日本語と英語の両方を活かせる仕事を希望しております。",
+     "en": "I am hoping for a job where I can use both Japanese and English.",
+     "answer": "活かせる",
+     "hint": "使える（能力）",
+     "ruby": "<ruby>日本語<rt>にほんご</rt></ruby>と<ruby>英語<rt>えいご</rt></ruby>の<ruby>両方<rt>りょうほう</rt></ruby>を<ruby>活<rt>い</rt></ruby>かせる<ruby>仕事<rt>しごと</rt></ruby>を<ruby>希望<rt>きぼう</rt></ruby>しております。",
+     "answer_reading": "いかせる"
+    }
+   ]
+  },
+  {
+   "slug": "biz-kouken",
+   "level": null,
+   "category": "business",
+   "pattern": "御社に貢献したい",
+   "pattern_reading": "おんしゃにこうけんしたい",
+   "meaning_en": "I want to contribute to your company",
+   "formation": "〜を通じて、御社に貢献したいと考えております ／ 一日も早く戦力になれるよう努力いたします",
+   "nuance": "A standard close to a self-introduction or motivation answer. Say how you will contribute: 〜を通じて, 〜によって.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "エンジニアとしての経験を通じて、御社に貢献したいと考えております。",
+     "en": "I want to contribute to your company through my experience as an engineer.",
+     "answer": "貢献したい",
+     "hint": "会社の役に立ちたい",
+     "ruby": "エンジニアとしての<ruby>経験<rt>けいけん</rt></ruby>を<ruby>通<rt>つう</rt></ruby>じて、<ruby>御社<rt>おんしゃ</rt></ruby>に<ruby>貢献<rt>こうけん</rt></ruby>したいと<ruby>考<rt>かんが</rt></ruby>えております。",
+     "answer_reading": "こうけんしたい"
+    },
+    {
+     "jp": "一日も早く戦力になれるよう努力いたします。",
+     "en": "I will work hard to become a real asset to the team as soon as possible.",
+     "answer": "戦力になれる",
+     "hint": "仕事で役に立てる",
+     "ruby": "<ruby>一日<rt>いちにち</rt></ruby>も<ruby>早<rt>はや</rt></ruby>く<ruby>戦力<rt>せんりょく</rt></ruby>になれるよう<ruby>努力<rt>どりょく</rt></ruby>いたします。",
+     "answer_reading": "せんりょくになれる"
+    }
+   ]
+  },
+  {
+   "slug": "biz-ojikan-itadaki",
+   "level": null,
+   "category": "business",
+   "pattern": "本日はお時間をいただきありがとうございました",
+   "pattern_reading": "ほんじつはおじかんをいただきありがとうございました",
+   "meaning_en": "Thank you for your time today (end of an interview or meeting)",
+   "formation": "本日は（お忙しい中）お時間をいただき、ありがとうございました",
+   "nuance": "Said when leaving an interview or a client meeting, and often repeated in a short thank-you email the same day.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "本日はお忙しい中、お時間をいただきありがとうございました。",
+     "en": "Thank you for taking the time to see me today despite your busy schedule.",
+     "answer": "お時間をいただき",
+     "hint": "時間をもらったお礼",
+     "ruby": "<ruby>本日<rt>ほんじつ</rt></ruby>はお<ruby>忙<rt>いそが</rt></ruby>しい<ruby>中<rt>なか</rt></ruby>、お<ruby>時間<rt>じかん</rt></ruby>をいただきありがとうございました。",
+     "answer_reading": "おじかんをいただき"
+    },
+    {
+     "jp": "貴重なお話を伺うことができ、大変勉強になりました。",
+     "en": "It was very valuable to hear what you had to say; I learned a great deal.",
+     "answer": "勉強になりました",
+     "hint": "学びがあったとお礼を言う",
+     "ruby": "<ruby>貴重<rt>きちょう</rt></ruby>なお<ruby>話<rt>はなし</rt></ruby>を<ruby>伺<rt>うかが</rt></ruby>うことができ、<ruby>大変<rt>たいへん</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>になりました。",
+     "answer_reading": "べんきょうになりました"
+    }
+   ]
+  },
+  {
+   "slug": "biz-kangaete-orimasu",
+   "level": null,
+   "category": "business",
+   "pattern": "〜と考えております",
+   "pattern_reading": "とかんがえております",
+   "meaning_en": "I believe / I think (formal)",
+   "formation": "〜と考えております ／ 〜と思っております",
+   "nuance": "In interviews and meetings, 〜と考えております sounds more considered and formal than 〜と思います.",
+   "style": "formal",
+   "examples": [
+    {
+     "jp": "チームで協力することが最も大切だと考えております。",
+     "en": "I believe that working together as a team is what matters most.",
+     "answer": "考えております",
+     "hint": "意見を言う（丁寧）",
+     "ruby": "チームで<ruby>協力<rt>きょうりょく</rt></ruby>することが<ruby>最<rt>もっと</rt></ruby>も<ruby>大切<rt>たいせつ</rt></ruby>だと<ruby>考<rt>かんが</rt></ruby>えております。",
+     "answer_reading": "かんがえております"
+    },
+    {
+     "jp": "将来は、日本と海外をつなぐ仕事がしたいと思っております。",
+     "en": "In the future I'd like to do work that connects Japan with other countries.",
+     "answer": "思っております",
+     "hint": "希望を言う（丁寧）",
+     "ruby": "<ruby>将来<rt>しょうらい</rt></ruby>は、<ruby>日本<rt>にほん</rt></ruby>と<ruby>海外<rt>かいがい</rt></ruby>をつなぐ<ruby>仕事<rt>しごと</rt></ruby>がしたいと<ruby>思<rt>おも</rt></ruby>っております。",
+     "answer_reading": "おもっております"
+    }
+   ]
+  }
+ ]
+}
