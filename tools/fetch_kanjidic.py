@@ -19,13 +19,10 @@ DATA_DIR = Path(__file__).parent.parent / "data"
 CACHE_GZ = DATA_DIR / "kanjidic2.xml.gz"
 OUTPUT_JSON = DATA_DIR / "kanjidic_parsed.json"
 
-# JLPT grade mapping in KANJIDIC2: grade 8 = Jōyō pre-JLPT
-_JLPT_FROM_KANJIDIC_TAG: dict[str, str] = {
-    "jlpt1": "N1",
-    "jlpt2": "N2",
-    "jlpt3": "N3",
-    "jlpt4": "N4",  # N4+N5 used to be merged as "level 4" in old JLPT
-}
+# KANJIDIC2 only has the *old* 4-level JLPT (before 2010), which cannot be mapped
+# onto N5–N1: old level 2 covers both N3 and N2. So this full import leaves
+# jlpt_level empty (dictionary/lookup only); real N-levels come from
+# data/jlpt_core.json.gz, built by tools/build_jlpt.py.
 
 
 def download_kanjidic(force: bool = False) -> Path:
@@ -74,16 +71,7 @@ def parse_kanjidic(gz_path: Path) -> list[dict[str, Any]]:
         stroke_elem = char_elem.find("misc/stroke_count")
         stroke_count = int(stroke_elem.text) if stroke_elem is not None and stroke_elem.text else 0
 
-        # JLPT level tag
-        jlpt_level: str | None = None
-        for tag_elem in char_elem.findall("misc/jlpt"):
-            raw = (tag_elem.text or "").strip().lower()
-            if raw:
-                # New-style "N1"–"N4" or old-style "1"–"4"
-                if raw.startswith("n"):
-                    jlpt_level = raw.upper()
-                elif raw in ("1", "2", "3", "4"):
-                    jlpt_level = f"N{raw}"
+        jlpt_level: str | None = None   # see the note at the top of this file
 
         # Frequency rank
         freq_elem = char_elem.find("misc/freq")

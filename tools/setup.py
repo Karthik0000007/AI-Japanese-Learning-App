@@ -1,8 +1,7 @@
 """
 tools/setup.py — First-run orchestrator.
 
-Checks all dependencies, runs Alembic migrations, downloads Piper voice model,
-fetches and seeds JLPT data.
+Checks all dependencies, runs Alembic migrations and seeds the JLPT data.
 
 Run: python tools/setup.py
 """
@@ -12,18 +11,10 @@ import asyncio
 import shutil
 import subprocess
 import sys
-import urllib.request
 from pathlib import Path
 
 # Allow importing from the repo root
 sys.path.insert(0, str(Path(__file__).parent.parent))
-
-PIPER_MODEL_DIR = Path("static/piper")
-PIPER_MODEL_URL_BASE = (
-    "https://huggingface.co/rhasspy/piper-voices/resolve/main/ja/ja_JP/kokoro/medium"
-)
-ONNX_FILENAME = "ja_JP-kokoro-medium.onnx"
-JSON_FILENAME = "ja_JP-kokoro-medium.onnx.json"
 
 SECTION = "=" * 60
 
@@ -35,7 +26,7 @@ def banner(title: str) -> None:
 # ─── Step 1: PostgreSQL ────────────────────────────────────────────────────────
 
 async def check_postgres() -> None:
-    banner("Step 1/5 — Check PostgreSQL")
+    banner("Step 1/4 — Check PostgreSQL")
     from sqlalchemy import text
 
     from config import settings
@@ -63,7 +54,7 @@ async def check_postgres() -> None:
 # ─── Step 2: Alembic ──────────────────────────────────────────────────────────
 
 def run_migrations() -> None:
-    banner("Step 2/5 — Run Alembic migrations")
+    banner("Step 2/4 — Run Alembic migrations")
     result = subprocess.run(
         [sys.executable, "-m", "alembic", "upgrade", "head"],
         capture_output=False,
@@ -77,7 +68,7 @@ def run_migrations() -> None:
 # ─── Step 3: Ollama ───────────────────────────────────────────────────────────
 
 async def check_ollama() -> None:
-    banner("Step 3/5 — Check Ollama")
+    banner("Step 3/4 — Check Ollama")
     from config import settings
     from core.tutor import check_ollama_health
 
@@ -92,72 +83,13 @@ async def check_ollama() -> None:
         print("  (continuing setup — this is non-fatal)")
 
 
-# ─── Step 4: Piper voice model ────────────────────────────────────────────────
-
-def download_piper_model() -> None:
-    banner("Step 4/5 — Download Piper voice model")
-    PIPER_MODEL_DIR.mkdir(parents=True, exist_ok=True)
-
-    onnx_path = PIPER_MODEL_DIR / ONNX_FILENAME
-    json_path = PIPER_MODEL_DIR / JSON_FILENAME
-
-    if onnx_path.exists() and json_path.exists():
-        print(f"  [OK] Model already present: {onnx_path}")
-        return
-
-    for filename, path in [(ONNX_FILENAME, onnx_path), (JSON_FILENAME, json_path)]:
-        if path.exists():
-            print(f"  [OK] {filename} already present")
-            continue
-        url = f"{PIPER_MODEL_URL_BASE}/{filename}"
-        print(f"  v Downloading {filename} ...")
-        try:
-            urllib.request.urlretrieve(url, path)
-            size_mb = path.stat().st_size / 1e6
-            print(f"  [OK] {filename} ({size_mb:.1f} MB)")
-        except Exception as exc:
-            print(f"  [FAIL] Failed to download {filename}: {exc}")
-            print(f"  Manual download: {url}")
-            print(f"  Save to: {path.absolute()}")
-
-    # Check piper binary is available
-    piper_bin = shutil.which("piper")
-    if piper_bin:
-        print(f"  [OK] Piper binary found: {piper_bin}")
-    else:
-        print("  [WARN] Piper binary not found in PATH.")
-        print("  Download from: https://github.com/rhasspy/piper/releases")
-        print("  Or set PIPER_BINARY in .env to the absolute path.")
-
-
-# ─── Step 5: Seed database ────────────────────────────────────────────────────
+# ─── Step 4: Seed database ────────────────────────────────────────────────────
 
 async def seed_database() -> None:
-    banner("Step 5/5 — Seed JLPT database")
+    banner("Step 4/4 — Seed JLPT database")
 
-    from pathlib import Path as P
-    data_dir = P("data")
-
-    # Fetch JMdict if not already parsed
-    jmdict_json = data_dir / "jmdict_parsed.json"
-    if not jmdict_json.exists():
-        print("  Fetching and parsing JMdict (one-time, ~30 seconds)...")
-        from tools.fetch_jmdict import run as fetch_jmdict
-        fetch_jmdict()
-    else:
-        print(f"  [OK] JMdict parsed data exists: {jmdict_json}")
-
-    # Fetch KANJIDIC2 if not already parsed
-    kanjidic_json = data_dir / "kanjidic_parsed.json"
-    if not kanjidic_json.exists():
-        print("  Fetching and parsing KANJIDIC2 (one-time)...")
-        from tools.fetch_kanjidic import run as fetch_kanjidic
-        fetch_kanjidic()
-    else:
-        print(f"  [OK] KANJIDIC2 parsed data exists: {kanjidic_json}")
-
-    # Run seeder
-    print("  Seeding database (idempotent)...")
+    # The JLPT N5–N1 data is committed (data/jlpt_core.json.gz): nothing to download.
+    print("  Seeding JLPT N5–N1 vocabulary and kanji (idempotent)...")
     from tools.seed import main as seed_main
     await seed_main()
 
@@ -177,7 +109,6 @@ async def async_main() -> None:
     await check_postgres()
     run_migrations()
     await check_ollama()
-    download_piper_model()
     await seed_database()
 
     print(f"\n{SECTION}")
