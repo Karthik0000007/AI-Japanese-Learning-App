@@ -1,0 +1,8 @@
+# Japanese text-to-speech (pyopenjtalk) and WAV encoding.
+# Included in the Docker image. For a manual setup:
+#   pip install -r requirements-tts.txt
+# pyopenjtalk has no Linux wheel, so on Linux pip compiles it (needs a C++
+# compiler and cmake). On first use it downloads its dictionary (~100 MB).
+pyopenjtalk==0.4.1
+numpy==2.4.4
+scipy==1.17.1

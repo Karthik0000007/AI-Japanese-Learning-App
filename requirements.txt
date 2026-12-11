@@ -27,4 +27,7 @@ lxml==6.0.2
 python-multipart==0.0.22
 anyio==4.13.0
 
+# Time-zone database for zoneinfo (built into Linux, missing on Windows)
+tzdata==2026.6
+
 # Optional speech-to-text and text-to-speech: see requirements-speech.txt
