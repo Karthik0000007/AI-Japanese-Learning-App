@@ -12,7 +12,8 @@ function firstReadableKanjiText(kanji) {
   if (!kanji) return "";
 
   const candidates = [
-    kanji.example_word,
+    // example_word is "毎日 (まいにち)": speak the word once, not word + reading
+    String(kanji.example_word ?? "").split(" (")[0],
     ...(kanji.kun_yomi ?? []),
     ...(kanji.on_yomi ?? []),
     kanji.character,

@@ -13,8 +13,9 @@
   --muted:       #888;
   --radius:      10px;
   --shadow:      0 4px 24px rgba(0,0,0,.45);
-  --font-jp:     "Noto Serif JP", "Yu Mincho", serif;
-  --font-ui:     "Segoe UI", system-ui, sans-serif;
+  --font-jp:     "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  /* Japanese fonts in the UI font too, so kana and kanji never fall back to a Chinese font */
+  --font-ui:     "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
 }
 
 /* ── Reset & Base ───────────────────────────────────────────────────── */
@@ -65,9 +66,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); }
   z-index: 100;
 }
 .nav-brand { font-size: 1.15rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
-.nav-links  { display: flex; gap: 0.3rem; flex: 1; }
+.nav-links  { display: flex; flex-wrap: wrap; gap: 0.3rem; flex: 1; }   /* wraps to a second row on narrow screens */
 .nav-link {
-  padding: 0.35rem 0.7rem;
+  padding: 0.35rem 0.6rem;
+  white-space: nowrap;
   border-radius: 6px;
   color: var(--muted);
   transition: color 0.15s, background 0.15s;
@@ -111,21 +113,45 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); }
   box-shadow: var(--shadow);
 }
 
-/* ── Flashcard flip ─────────────────────────────────────────────────── */
-.flashcard-scene  { perspective: 1000px; width: 100%; max-width: 580px; height: 240px; cursor: pointer; margin: 0 auto; }
-.flashcard-inner  { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.45s ease; }
-.flashcard-inner.flipped { transform: rotateY(180deg); }
-.flashcard-front,
-.flashcard-back   {
-  position: absolute; inset: 0;
-  backface-visibility: hidden;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  border-radius: var(--radius);
+/* ── Study card (question, then answer revealed below) ───────────────── */
+.study-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
 }
-.flashcard-back   { transform: rotateY(180deg); background: var(--surface2); }
+.study-front { padding: 2rem 1.5rem 1.25rem; text-align: center; cursor: pointer; }
+.study-type  { padding: 0 1.5rem 1.25rem; text-align: center; }
+.study-type input { width: 100%; max-width: 360px; text-align: center; font-size: 1.2rem; }
+.type-result { margin-top: 0.5rem; font-weight: 600; }
+.type-result.ok  { color: var(--ok); }
+.type-result.err { color: var(--err); }
+.study-back {
+  border-top: 1px solid var(--border);
+  background: var(--surface2);
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+}
+.example { text-align: left; background: var(--surface); border-radius: 8px; padding: 0.75rem 1rem; }
+.example-jp { font-size: 1.15rem; line-height: 2.1; }
+/* A reading wider than its kanji must not pull the kanji apart (商 事): keep them together */
+ruby { ruby-align: center; }
+.example-jp ruby rt { font-size: 0.6em; color: var(--muted); }
+.example-en { font-size: 0.9rem; }
+.kanji-readings { display: inline-grid; gap: 0.2rem; text-align: left; font-size: 1.1rem; }
+.kanji-readings .muted { display: inline-block; width: 2.5rem; font-size: 0.8rem; }
+.btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover { border-color: var(--accent); }
+.btn-mini { background: none; padding: 0 0.3rem; font-size: 0.9rem; }
+.btn-mini:disabled { opacity: 0.4; cursor: not-allowed; }
+.grammar-cloze { font-size: 1.35rem; line-height: 2.2; }
+.grammar-cloze ruby rt { font-size: 0.55em; color: var(--muted); }
+.grammar-cloze mark, .example mark { background: rgba(108, 99, 255, 0.35); color: var(--text); border-radius: 4px; padding: 0 2px; }
+.grammar-pattern { font-size: 1.5rem; font-weight: 600; color: var(--accent-soft); }
+.grammar-notes { text-align: left; font-size: 0.9rem; display: grid; gap: 0.35rem; }
+.grammar-notes .muted { display: inline-block; width: 3rem; font-size: 0.8rem; }
+.grade-buttons button.suggested { outline: 3px solid #fff; outline-offset: 2px; }
 .fc-word { font-family: var(--font-jp); font-size: 3rem; letter-spacing: 0.05em; }
 .fc-reading { font-size: 1.2rem; color: var(--muted); margin-top: 0.5rem; }
 .fc-meaning { font-size: 1.15rem; text-align: center; }
@@ -151,6 +177,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 .pill-N3 { background: #4a3a1a; color: #ffcc70; }
 .pill-N2 { background: #4a1a2e; color: #ff80b5; }
 .pill-N1 { background: #3a1a4a; color: #c77dff; }
+.pill-biz { background: #3a2f12; color: #f0c674; }
+.mb-1 { margin-bottom: 0.5rem; }
 
 /* ── Progress bars ──────────────────────────────────────────────────── */
 .progress-bar-wrap { background: var(--border); border-radius: 100px; height: 8px; overflow: hidden; }
@@ -282,3 +310,51 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); }
   user-select: all;
 }
 button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Settings ───────────────────────────────────────────────────────── */
+.settings-title { font-size: 1.1rem; margin-bottom: 0.25rem; }
+.settings-sub { font-size: 0.95rem; margin: 1rem 0 0.4rem; }
+.settings-help { font-size: 0.85rem; margin-bottom: 0.6rem; }
+.saved { color: var(--ok); font-size: 0.8rem; font-weight: normal; margin-left: 0.5rem; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.35rem 0.8rem; border-radius: 999px; cursor: pointer;
+  background: var(--surface2); border: 1px solid var(--border); font-size: 0.9rem;
+}
+.chip.on { border-color: var(--accent); background: rgba(108, 99, 255, 0.18); }
+.chip input { width: auto; }
+.radio { display: block; padding: 0.2rem 0; cursor: pointer; }
+.radio input { width: auto; margin-right: 0.4rem; }
+
+/* ── Business page ──────────────────────────────────────────────────────────── */
+.biz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+.biz-tile { color: var(--text); text-decoration: none; transition: border-color 0.15s; }
+.biz-tile:hover { border-color: var(--accent); }
+.biz-count { font-size: 1.8rem; font-weight: 700; color: var(--accent-soft); }
+.biz-scenario { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.biz-scenario:last-child { border-bottom: none; }
+.btn-outline {
+  background: none; border: 1px solid var(--border); color: var(--text); border-radius: var(--radius);
+  padding: 0.4rem 0.8rem; text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.btn-outline:hover { border-color: var(--accent); }
+
+/* ── Lookup popup and My deck (utils/lookup.js, views/MyDeck.js) ─────────── */
+.lookup-popup {
+  position: absolute; z-index: 50; width: 320px; max-height: 360px; overflow-y: auto;
+  background: var(--surface2); border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  padding: 0.7rem 0.8rem;
+}
+.lookup-text { font-family: var(--font-jp); font-size: 1.05rem; overflow-wrap: anywhere; }
+.lookup-save { width: 100%; margin-top: 0.5rem; font-size: 0.85rem; }
+.lookup-hit { border-top: 1px solid var(--border); margin-top: 0.5rem; padding-top: 0.45rem; }
+.lookup-meaning { font-size: 0.85rem; }
+.mine-notice {
+  position: fixed; bottom: 1rem; right: 1rem; z-index: 60; max-width: 420px;
+  background: var(--surface2); border: 1px solid var(--accent); border-radius: var(--radius);
+  padding: 0.6rem 0.9rem; font-size: 0.9rem;
+}
+.mine-row { margin-bottom: 0.6rem; padding: 0.7rem 0.9rem; }
+.mine-words { width: 100%; border-collapse: collapse; }
+.mine-words td { padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--border); }

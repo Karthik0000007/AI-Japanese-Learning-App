@@ -20,7 +20,7 @@ const ProgressView = {
       // "Mastered" = mature cards (interval >= 21 days); "seen" = young + mature.
       streak.value   = data.streak_days ?? 0;
       accuracy.value = Math.round((data.all_time_accuracy ?? 0) * 100);
-      levels.value   = (data.level_stats ?? []).map((s) => ({
+      levels.value   = (data.level_stats ?? []).filter((s) => s.total > 0).map((s) => ({
         level: s.level, mastered_count: s.mature, seen_count: s.young + s.mature, total_count: s.total,
       }));
       forecast.value = (data.weekly_forecast ?? []).map((d) => ({ date: d.date, due_count: d.count }));
@@ -39,53 +39,56 @@ const ProgressView = {
       return Math.max(...forecast.value.map(d => d.due_count), 1);
     }
 
-    return { streak, accuracy, levels, forecast, loading, accColor, maxForecast };
+    // "2026-12-10" → "12/10", the way dates are written in Japan
+    const shortDate = (iso) => `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}`;
+
+    return { streak, accuracy, levels, forecast, loading, accColor, maxForecast, shortDate };
   },
 
   template: `
   <div>
-    <h1 class="section-title">📈 Progress</h1>
+    <h1 class="section-title">{{ t('progress.title') }}</h1>
 
-    <div v-if="loading" class="muted">Loading…</div>
+    <div v-if="loading" class="muted">{{ t('common.loading') }}</div>
     <template v-else>
 
       <!-- Top stats -->
       <div class="grid-3 mt-2">
         <div class="card" style="text-align:center">
           <div style="font-size:2.5rem;font-weight:700;color:#ff9800">{{ streak }} 🔥</div>
-          <div class="muted">Day Streak</div>
+          <div class="muted" v-t="'dash.streak'"></div>
         </div>
         <div class="card" style="text-align:center">
           <div :style="{fontSize:'2.5rem',fontWeight:700,color:accColor(accuracy)}">{{ accuracy }}%</div>
-          <div class="muted">All-time Accuracy</div>
+          <div class="muted" v-t="'progress.accuracy'"></div>
         </div>
         <div class="card" style="text-align:center">
           <div style="font-size:2.5rem;font-weight:700;color:var(--accent)">{{ levels.reduce((s,l)=>s+l.mastered_count,0) }}</div>
-          <div class="muted">Cards Mastered</div>
+          <div class="muted" v-t="'progress.mastered'"></div>
         </div>
       </div>
 
       <!-- JLPT per-level breakdown -->
-      <h2 class="section-title mt-3">Level Breakdown</h2>
+      <h2 class="section-title mt-3" v-t="'progress.levels'"></h2>
       <div style="display:flex; flex-direction:column; gap:0.6rem">
         <div v-for="stat in levels" :key="stat.level" class="card">
           <div class="flex-row">
             <span :class="['pill','pill-'+stat.level]" style="width:34px;text-align:center">{{ stat.level }}</span>
             <div style="flex:1; padding: 0 0.75rem">
               <div class="progress-bar-wrap">
-                <div class="progress-bar-fill" :style="{width: stat.seen_count ? Math.round(stat.mastered_count/stat.seen_count*100)+'%' : '0%'}"></div>
+                <div class="progress-bar-fill" :style="{width: stat.total_count ? Math.round(stat.mastered_count/stat.total_count*100)+'%' : '0%'}"></div>
               </div>
             </div>
             <div style="font-size:0.82rem; color:var(--muted); white-space:nowrap">
-              {{ stat.mastered_count }} / {{ stat.total_count }} &nbsp;({{ stat.seen_count }} seen)
+              {{ t('progress.level_counts', { n: stat.mastered_count, total: stat.total_count, seen: stat.seen_count }) }}
             </div>
           </div>
         </div>
-        <div v-if="levels.length === 0" class="muted">No review data yet.</div>
+        <div v-if="levels.length === 0" class="muted">{{ t('progress.empty') }}</div>
       </div>
 
       <!-- 7-day forecast -->
-      <h2 class="section-title mt-3">7-Day Review Forecast</h2>
+      <h2 class="section-title mt-3" v-t="'progress.forecast'"></h2>
       <div class="card" style="padding:1.5rem">
         <div style="display:flex; align-items:flex-end; gap:0.5rem; height:100px">
           <div v-for="day in forecast" :key="day.date"
@@ -99,11 +102,11 @@ const ProgressView = {
               minHeight: day.due_count ? '4px' : '1px',
               opacity: 0.8
             }"></div>
-            <span class="muted" style="font-size:0.7rem">{{ day.date.slice(5) }}</span>
+            <span class="muted" style="font-size:0.7rem">{{ shortDate(day.date) }}</span>
           </div>
         </div>
       </div>
-      <p class="muted mt-1" style="font-size:0.8rem">Number of SRS cards due per day for the next 7 days.</p>
+      <p class="muted mt-1" style="font-size:0.8rem">{{ t('progress.forecast_help') }}</p>
 
     </template>
   </div>

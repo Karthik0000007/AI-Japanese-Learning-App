@@ -6,22 +6,22 @@
  * that is `false`, and show <service-notice :status="..." :show="[...]">.
  */
 
-// How to enable each optional service. Shown in the banner as plain text.
+// How to enable each optional service. Shown in the banner as plain text (i18n keys, utils/i18n.js).
 const SERVICE_HELP = {
   tutor: {
-    name: "AI tutor",
+    name: () => t("health.tutor"),
     command: "docker compose --profile ai up",
-    note: (s) => `Without Docker: start Ollama and run "ollama pull ${s.ollamaModel || "llama3.1:8b"}".`,
+    note: (s) => t("service.tutor_note", { model: s.ollamaModel || "qwen2.5:3b" }),
   },
   speech: {
-    name: "Voice input",
+    name: () => t("health.speech"),
     command: "pip install -r requirements-speech.txt",
-    note: () => "Manual setup only; the Docker image does not include speech.",
+    note: () => t("service.speech_note"),
   },
   tts: {
-    name: "Japanese audio",
-    command: "pip install -r requirements-speech.txt",
-    note: () => "Manual setup only; the Docker image does not include text-to-speech.",
+    name: () => t("health.tts"),
+    command: "pip install -r requirements-tts.txt",
+    note: () => t("service.tts_note"),
   },
 };
 
@@ -38,7 +38,7 @@ async function fetchServiceStatus() {
       db: data.db === "ok",
       tutor: data.ollama === "ok",
       speech: data.whisper === "ok",
-      tts: data.piper === "ok",
+      tts: (data.tts ?? data.piper) === "ok",  // "piper" is the old name
       ollamaModel: data.ollama_model || "",
     };
   } catch {
@@ -58,14 +58,19 @@ const ServiceNotice = {
       if (!this.status) return [];
       return this.show
         .filter((key) => this.status[key] === false)
-        .map((key) => ({ key, ...SERVICE_HELP[key], note: SERVICE_HELP[key].note(this.status) }));
+        .map((key) => ({
+          key,
+          command: SERVICE_HELP[key].command,
+          name: SERVICE_HELP[key].name(),
+          note: SERVICE_HELP[key].note(this.status),
+        }));
     },
   },
   template: `
     <div v-if="missing.length" class="service-banner" role="status">
       <div v-for="s in missing" :key="s.key" class="service-banner-row">
-        <b>{{ s.name }} is off.</b>
-        To enable it run <code>{{ s.command }}</code>. <span class="muted">{{ s.note }}</span>
+        <b>{{ t('service.off', { name: s.name }) }}</b>
+        {{ t('service.enable') }} <code>{{ s.command }}</code>. <span class="muted">{{ s.note }}</span>
       </div>
     </div>
   `,
