@@ -17,7 +17,6 @@ TEST_DB_URL = os.getenv(
 
 os.environ.setdefault("DATABASE_URL", TEST_DB_URL)
 os.environ.setdefault("OLLAMA_BASE_URL", "http://localhost:11434")
-os.environ.setdefault("PIPER_BINARY", "piper")
 
 # Import app after env vars are set
 from database.db import get_session  # noqa: E402

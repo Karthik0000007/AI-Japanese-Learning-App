@@ -1,17 +1,19 @@
 """tests/test_cards_router.py — Integration tests for the /api/cards endpoints."""
 import pytest
+from sqlalchemy import func
 from sqlmodel import select
 
+from models.meta import Meta
 from models.srs import ReviewLog, SRSCard
 from models.vocab import Vocab
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
 
-async def _create_vocab(session) -> Vocab:
+async def _create_vocab(session, word: str = "食べる", reading: str = "たべる") -> Vocab:
     """Insert one minimal vocab row (flushed, not committed, so the test rollback removes it)."""
     v = Vocab(
-        word="食べる",
-        reading="たべる",
+        word=word,
+        reading=reading,
         meaning="to eat",
         part_of_speech="verb",
         jlpt_level="N5",
@@ -19,6 +21,15 @@ async def _create_vocab(session) -> Vocab:
     session.add(v)
     await session.flush()
     return v
+
+
+async def _card_count(session) -> int:
+    return (await session.execute(select(func.count()).select_from(SRSCard))).scalar_one()
+
+
+async def _set_daily_cap(session, cap: int) -> None:
+    await session.merge(Meta(key="new_cards_per_day", value=str(cap)))
+    await session.flush()
 
 
 # ── Tests ──────────────────────────────────────────────────────────────────────
@@ -32,15 +43,49 @@ async def test_get_due_empty(client):
 
 
 @pytest.mark.asyncio
-async def test_get_new_returns_vocab(client, session):
-    """New-cards endpoint should surface unseeded vocab items."""
-    await _create_vocab(session)
+async def test_get_new_previews_without_creating_cards(client, session):
+    """GET /new lists unseen items but creates no cards, so the dashboard cannot use up the daily quota."""
+    vocab = await _create_vocab(session)
     res = await client.get("/api/cards/new")
     assert res.status_code == 200
     data = res.json()
-    assert isinstance(data, list)
-    # vocab row should appear as a new card candidate
-    assert any(c["item_type"] == "vocab" for c in data)
+    item = next(c for c in data if c["item_id"] == vocab.id)
+    assert item["item_type"] == "vocab"
+    assert item["card_id"] is None
+    assert await _card_count(session) == 0
+
+    # Previewing again still offers the same item.
+    again = (await client.get("/api/cards/new")).json()
+    assert any(c["item_id"] == vocab.id for c in again)
+
+
+@pytest.mark.asyncio
+async def test_post_new_creates_cards(client, session):
+    """POST /new introduces the item: it gets an SRS card and is no longer offered as new."""
+    vocab = await _create_vocab(session)
+    res = await client.post("/api/cards/new")
+    assert res.status_code == 200
+    created = next(c for c in res.json() if c["item_id"] == vocab.id)
+    assert isinstance(created["card_id"], int)
+    assert created["word"] == "食べる"
+    assert await _card_count(session) == 1
+
+    preview = (await client.get("/api/cards/new")).json()
+    assert all(c["item_id"] != vocab.id for c in preview)
+
+
+@pytest.mark.asyncio
+async def test_post_new_respects_daily_cap(client, session):
+    """With a cap of 1 new card a day, the first POST introduces 1 card and the second introduces none."""
+    await _set_daily_cap(session, 1)
+    await _create_vocab(session, "飲む", "のむ")
+    await _create_vocab(session, "見る", "みる")
+
+    first = (await client.post("/api/cards/new")).json()
+    second = (await client.post("/api/cards/new")).json()
+    assert len(first) == 1
+    assert second == []
+    assert (await client.get("/api/cards/new")).json() == []
 
 
 @pytest.mark.asyncio
@@ -56,10 +101,10 @@ async def test_start_session(client):
 async def test_submit_review_updates_card(client, session):
     """Introducing a word creates its SRS card; grading it 'good' updates the card and logs the review."""
     vocab = await _create_vocab(session)
-    new_cards = (await client.get("/api/cards/new")).json()
+    new_cards = (await client.post("/api/cards/new")).json()
     card_id = next(c["card_id"] for c in new_cards if c["item_id"] == vocab.id)
 
-    res = await client.post("/api/cards/review", json={"card_id": card_id, "grade": 3})
+    res = await client.post("/api/cards/review", json={"card_id": card_id, "grade": 4})
     assert res.status_code == 200
     data = res.json()
     assert data["card_id"] == card_id
@@ -70,6 +115,21 @@ async def test_submit_review_updates_card(client, session):
     assert card.reps == 1
     logs = (await session.execute(select(ReviewLog).where(ReviewLog.card_id == card_id))).scalars().all()
     assert len(logs) == 1
+
+
+@pytest.mark.asyncio
+async def test_review_counts_hard_as_correct_in_session(client, session):
+    """Session counters: Hard (3) and Good (4) count as correct, Again (0) as incorrect."""
+    await _create_vocab(session)
+    card_id = (await client.post("/api/cards/new")).json()[0]["card_id"]
+    sid = (await client.post("/api/cards/sessions")).json()["session_id"]
+
+    url = f"/api/cards/review?session_id={sid}"
+    await client.post(url, json={"card_id": card_id, "grade": 3})
+    await client.post(url, json={"card_id": card_id, "grade": 0})
+    last = (await client.post(url, json={"card_id": card_id, "grade": 4})).json()
+    assert last["session_correct"] == 2
+    assert last["session_incorrect"] == 1
 
 
 @pytest.mark.asyncio
