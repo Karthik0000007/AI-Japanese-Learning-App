@@ -9,20 +9,24 @@ SM-2 reference:
   https://www.supermemo.com/en/blog/application-of-a-computer-to-improve-the-results-obtained-in-working-with-the-supermemo-method
 
 Grade scale used by this app (UI shows Again / Hard / Good / Easy):
-  0 = again / blackout     — complete failure
-  2 = hard                 — recalled with great effort
-  3 = good  (default)      — recalled normally
-  5 = easy                 — recalled instantly
+  0 = again / blackout     — complete failure: the card restarts
+  3 = hard                 — recalled with great effort: progress kept, ease drops
+  4 = good  (default)      — recalled normally: ease unchanged
+  5 = easy                 — recalled instantly: ease rises
+SM-2 treats any grade below 3 as a failure, so "hard" must be 3, not 2,
+or a hard-but-correct answer would throw away the card's progress.
 """
 from __future__ import annotations
 
 import math
-from datetime import date, datetime, timedelta
+from datetime import timedelta
+from itertools import zip_longest
 from typing import Optional
 
-from sqlalchemy import func, select
+from sqlalchemy import and_, exists, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from core import clock
 from models.srs import ItemType, ReviewLog, SRSCard, StudySession
 from models.vocab import JLPTLevel
 
@@ -71,113 +75,126 @@ def sm2_review(card: SRSCard, grade: int) -> SRSCard:
     card.ease_factor = round(new_ease, 4)
     card.interval_days = new_interval
     card.reps = new_reps
-    card.due_date = date.today() + timedelta(days=new_interval)
-    card.last_reviewed = datetime.utcnow()
+    card.due_date = clock.today_local() + timedelta(days=new_interval)
+    card.last_reviewed = clock.now_utc()
 
     return card
 
 
 async def get_due_cards(
     session: AsyncSession,
-    level: JLPTLevel,
-    item_type: ItemType,
-    limit: int = 20,
+    limit: int = 200,
+    level: Optional[JLPTLevel] = None,
+    item_type: Optional[ItemType] = None,
 ) -> list[SRSCard]:
-    """Return cards due today (or overdue) for the given JLPT level and type."""
-    if item_type == ItemType.vocab:
-        from models.vocab import Vocab  # local import avoids circular
-        stmt = (
-            select(SRSCard)
-            .join(Vocab, (SRSCard.item_id == Vocab.id))
-            .where(SRSCard.item_type == ItemType.vocab)
-            .where(Vocab.jlpt_level == level)
-            .where(SRSCard.due_date <= date.today())
-            .order_by(SRSCard.due_date.asc())
-            .limit(limit)
-        )
-    else:
-        from models.kanji import Kanji
-        stmt = (
-            select(SRSCard)
-            .join(Kanji, (SRSCard.item_id == Kanji.id))
-            .where(SRSCard.item_type == ItemType.kanji)
-            .where(Kanji.jlpt_level == level)
-            .where(SRSCard.due_date <= date.today())
-            .order_by(SRSCard.due_date.asc())
-            .limit(limit)
-        )
+    """
+    Cards due today or overdue, oldest first. By default every level and type:
+    reviews of earlier levels still matter while studying a new one.
+    """
+    from models.grammar import Grammar
+    from models.kanji import Kanji
+    from models.vocab import Vocab
 
+    stmt = select(SRSCard).where(SRSCard.due_date <= clock.today_local())
+    if item_type is not None:
+        stmt = stmt.where(SRSCard.item_type == item_type)
+    if level is not None:
+        stmt = (
+            stmt.join(Vocab, and_(SRSCard.item_id == Vocab.id, SRSCard.item_type == ItemType.vocab), isouter=True)
+            .join(Kanji, and_(SRSCard.item_id == Kanji.id, SRSCard.item_type == ItemType.kanji), isouter=True)
+            .join(Grammar, and_(SRSCard.item_id == Grammar.id, SRSCard.item_type == ItemType.grammar), isouter=True)
+            .where(or_(Vocab.jlpt_level == level, Kanji.jlpt_level == level, Grammar.level == level))
+        )
+    stmt = stmt.order_by(SRSCard.due_date.asc(), SRSCard.id.asc()).limit(limit)
     result = await session.execute(stmt)
     return list(result.scalars().all())
+
+
+async def new_cards_left_today(session: AsyncSession) -> int:
+    """How many new cards may still be introduced today (the daily cap minus today's new cards)."""
+    from core.settings_store import read_setting
+
+    cap = int(await read_setting(session, "new_cards_per_day"))
+    # Count cards already introduced today (since midnight in the learner's time zone)
+    created_today = (await session.execute(
+        select(func.count()).select_from(SRSCard).where(SRSCard.created_at >= clock.local_midnight_utc())
+    )).scalar_one()
+    return max(0, cap - created_today)
+
+
+def _new_items_stmt(deck: str, item_type: ItemType, limit: int):
+    """Unseen items of one deck and type, most common first. None if the deck has no such items."""
+    from models.grammar import Grammar
+    from models.kanji import Kanji
+    from models.sentence import Sentence
+    from models.vocab import Vocab
+
+    is_level = deck in JLPTLevel.__members__
+    if item_type == ItemType.sentence:
+        if deck != "mine":
+            return None   # saved sentences make up part of "mine" and no other deck
+        has_card = exists().where((SRSCard.item_id == Sentence.id) & (SRSCard.item_type == item_type))
+        # Studied in the order they were saved
+        return select(Sentence).where(~has_card).order_by(Sentence.id.asc()).limit(limit)
+    if item_type == ItemType.vocab:
+        in_deck = Vocab.jlpt_level == deck if is_level else Vocab.tags.contains([deck])
+        model = Vocab
+    elif item_type == ItemType.kanji and is_level:
+        in_deck = Kanji.jlpt_level == deck
+        model = Kanji
+    elif item_type == ItemType.grammar and (is_level or deck == "business"):
+        # JLPT grammar by level; keigo and business phrases make up the "business" deck
+        in_deck = (
+            (Grammar.level == deck) & (Grammar.category == "jlpt") if is_level
+            else Grammar.category.in_(["keigo", "business"])
+        )
+        model = Grammar
+    else:
+        return None   # e.g. "mine" holds no kanji or grammar
+
+    has_card = exists().where((SRSCard.item_id == model.id) & (SRSCard.item_type == item_type))
+    return (
+        select(model)
+        .where(in_deck)
+        .where(~has_card)
+        .order_by(model.freq_rank.asc().nulls_last(), model.id.asc())
+        .limit(limit)
+    )
 
 
 async def get_new_items(
     session: AsyncSession,
-    level: JLPTLevel,
-    item_type: ItemType,
+    decks: list[str],
+    item_types: list[ItemType],
     limit: int = 20,
-) -> list:
+) -> list[tuple[ItemType, object]]:
     """
-    Return vocab/kanji items that have no SRSCard row yet.
-    Respects the new_cards_per_day cap stored in the meta table.
+    Items with no SRSCard yet, as (item_type, item), from the given decks and types.
+
+    The sources take turns (N3 word, N3 kanji, N2 word, ...), so studying two decks
+    or words + kanji mixes them evenly. Within a source, the most common items
+    come first. Respects the daily new-card cap.
     """
-    from models.meta import Meta
-
-    # Read the daily cap
-    meta_result = await session.execute(
-        select(Meta).where(Meta.key == "new_cards_per_day")
-    )
-    meta_row = meta_result.scalar_one_or_none()
-    cap = int(meta_row.value) if meta_row else 20
-
-    # Count cards already introduced today
-    today_start = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
-    count_result = await session.execute(
-        select(func.count()).select_from(SRSCard).where(
-            SRSCard.created_at >= today_start
-        )
-    )
-    created_today = count_result.scalar_one()
-    effective_limit = min(limit, max(0, cap - created_today))
-
+    effective_limit = min(limit, await new_cards_left_today(session))
     if effective_limit == 0:
         return []
 
-    if item_type == ItemType.vocab:
-        from sqlalchemy import exists
+    pools = []
+    for deck in decks:
+        for item_type in item_types:
+            stmt = _new_items_stmt(deck, item_type, effective_limit)
+            if stmt is not None:
+                items = (await session.execute(stmt)).scalars().all()
+                pools.append([(item_type, item) for item in items])
 
-        from models.vocab import Vocab
-
-        stmt = (
-            select(Vocab)
-            .where(Vocab.jlpt_level == level)
-            .where(
-                ~exists().where(
-                    (SRSCard.item_id == Vocab.id) & (SRSCard.item_type == "vocab")
-                )
-            )
-            .order_by(Vocab.id.asc())
-            .limit(effective_limit)
-        )
-    else:
-        from sqlalchemy import exists
-
-        from models.kanji import Kanji
-
-        stmt = (
-            select(Kanji)
-            .where(Kanji.jlpt_level == level)
-            .where(
-                ~exists().where(
-                    (SRSCard.item_id == Kanji.id) & (SRSCard.item_type == "kanji")
-                )
-            )
-            .order_by(Kanji.id.asc())
-            .limit(effective_limit)
-        )
-
-    result = await session.execute(stmt)
-    return list(result.scalars().all())
+    # Round-robin over the pools; an item in two decks (N3 and "business") is taken once
+    picked, seen = [], set()
+    for row in zip_longest(*pools):
+        for entry in row:
+            if entry is not None and (entry[0], entry[1].id) not in seen:
+                seen.add((entry[0], entry[1].id))
+                picked.append(entry)
+    return picked[:effective_limit]
 
 
 async def create_card(
@@ -192,7 +209,7 @@ async def create_card(
         ease_factor=2.5,
         interval_days=1,
         reps=0,
-        due_date=date.today(),
+        due_date=clock.today_local(),
     )
     session.add(card)
     await session.flush()  # Populate card.id without committing
@@ -234,7 +251,22 @@ async def close_session(db: AsyncSession, session_id: int) -> None:
     )
     ss = result.scalar_one_or_none()
     if ss and ss.ended_at is None:
-        ss.ended_at = datetime.utcnow()
+        ss.ended_at = clock.now_utc()
+
+
+def _cards_at_level(level: JLPTLevel):
+    """SELECT count(*) of the SRS cards whose word, kanji or grammar point is at `level`."""
+    from models.grammar import Grammar
+    from models.kanji import Kanji
+    from models.vocab import Vocab
+
+    return (
+        select(func.count()).select_from(SRSCard)
+        .join(Vocab, and_(SRSCard.item_id == Vocab.id, SRSCard.item_type == ItemType.vocab), isouter=True)
+        .join(Kanji, and_(SRSCard.item_id == Kanji.id, SRSCard.item_type == ItemType.kanji), isouter=True)
+        .join(Grammar, and_(SRSCard.item_id == Grammar.id, SRSCard.item_type == ItemType.grammar), isouter=True)
+        .where(or_(Vocab.jlpt_level == level, Kanji.jlpt_level == level, Grammar.level == level))
+    )
 
 
 async def get_level_stats(
@@ -243,62 +275,29 @@ async def get_level_stats(
 ) -> dict:
     """
     Return a dict with new / young / mature / due_today / total counts
-    for a given JLPT level across both vocab and kanji.
+    for a given JLPT level across vocab, kanji and grammar.
     """
-    from sqlalchemy import and_, or_
-
+    from models.grammar import Grammar
     from models.kanji import Kanji
     from models.vocab import Vocab
 
-    # Total vocab + kanji at this level
-    vocab_total = (await db.execute(
-        select(func.count()).select_from(Vocab).where(Vocab.jlpt_level == level)
-    )).scalar_one()
-    kanji_total = (await db.execute(
-        select(func.count()).select_from(Kanji).where(Kanji.jlpt_level == level)
-    )).scalar_one()
-    total = vocab_total + kanji_total
+    total = 0
+    for column in (Vocab.jlpt_level, Kanji.jlpt_level, Grammar.level):
+        total += (await db.execute(select(func.count()).where(column == level))).scalar_one()
 
-    # Cards that exist for this level
-    vocab_cards = (await db.execute(
-        select(func.count()).select_from(SRSCard)
-        .join(Vocab, and_(SRSCard.item_id == Vocab.id, SRSCard.item_type == "vocab"))
-        .where(Vocab.jlpt_level == level)
-    )).scalar_one()
-
-    kanji_cards = (await db.execute(
-        select(func.count()).select_from(SRSCard)
-        .join(Kanji, and_(SRSCard.item_id == Kanji.id, SRSCard.item_type == "kanji"))
-        .where(Kanji.jlpt_level == level)
-    )).scalar_one()
-
-    seen = vocab_cards + kanji_cards
-    new_count = total - seen
-
-    # Young / mature breakdown
+    seen = (await db.execute(_cards_at_level(level))).scalar_one()
     young = (await db.execute(
-        select(func.count()).select_from(SRSCard)
-        .join(Vocab, and_(SRSCard.item_id == Vocab.id, SRSCard.item_type == "vocab"), isouter=True)
-        .join(Kanji, and_(SRSCard.item_id == Kanji.id, SRSCard.item_type == "kanji"), isouter=True)
-        .where(or_(Vocab.jlpt_level == level, Kanji.jlpt_level == level))
-        .where(SRSCard.interval_days < MATURE_THRESHOLD)
+        _cards_at_level(level).where(SRSCard.interval_days < MATURE_THRESHOLD)
     )).scalar_one()
-
-    mature = seen - young
-
     due = (await db.execute(
-        select(func.count()).select_from(SRSCard)
-        .join(Vocab, and_(SRSCard.item_id == Vocab.id, SRSCard.item_type == "vocab"), isouter=True)
-        .join(Kanji, and_(SRSCard.item_id == Kanji.id, SRSCard.item_type == "kanji"), isouter=True)
-        .where(or_(Vocab.jlpt_level == level, Kanji.jlpt_level == level))
-        .where(SRSCard.due_date <= date.today())
+        _cards_at_level(level).where(SRSCard.due_date <= clock.today_local())
     )).scalar_one()
 
     return {
         "level": level.value if isinstance(level, JLPTLevel) else str(level),
-        "new": new_count,
+        "new": total - seen,
         "young": young,
-        "mature": mature,
+        "mature": seen - young,
         "due_today": due,
         "total": total,
     }

@@ -1,13 +1,10 @@
 """
-core/tts_piper.py - Japanese text-to-speech helpers used by /api/tts.
+core/tts.py - Offline Japanese text-to-speech for /api/tts, using pyopenjtalk.
 
-Despite the historical module name, the working synthesis path for this app is
-currently based on pyopenjtalk, which provides reliable offline Japanese speech
-generation for kana/kanji input.
-
-TTS is an OPTIONAL feature (see requirements-speech.txt). pyopenjtalk, numpy and
-scipy are imported lazily inside the functions that need them, so the app starts
-without them; the TTS endpoint then returns HTTP 503.
+TTS is an OPTIONAL feature outside Docker (the Docker image includes it; see
+requirements-tts.txt). pyopenjtalk, numpy and scipy are imported lazily inside
+the functions that need them, so the app starts without them; the TTS endpoint
+then returns HTTP 503.
 """
 from __future__ import annotations
 
@@ -22,11 +19,12 @@ import anyio
 from core.language_detect import has_japanese
 
 MAX_TEXT_LENGTH = 500
+MIN_SPEED, MAX_SPEED = 0.7, 1.2   # 0.8 is a good "slow" for listening practice
 PROJECT_DICT_DIR = Path("data") / "open_jtalk_dic_utf_8-1.11"
 TTS_PACKAGES = ("pyopenjtalk", "numpy", "scipy")
 TTS_NOT_INSTALLED = (
     "Text-to-speech is not installed. "
-    "Install it with: pip install -r requirements-speech.txt"
+    "Install it with: pip install -r requirements-tts.txt"
 )
 
 logger = logging.getLogger(__name__)
@@ -36,12 +34,11 @@ class TTSError(RuntimeError):
     """Raised when TTS fails or is not available."""
 
 
-async def synthesize(text: str) -> bytes:
+async def synthesize(text: str, speed: float = 1.0) -> bytes:
     """
     Convert Japanese text to WAV audio bytes.
 
-    The app primarily synthesizes Japanese readings and kanji pronunciations, so
-    we require Japanese characters and use pyopenjtalk for stable offline speech.
+    speed is pyopenjtalk's speaking rate: 1.0 is normal, lower is slower.
     """
     text = text.strip()
     if not text:
@@ -52,13 +49,15 @@ async def synthesize(text: str) -> bytes:
         )
     if not has_japanese(text):
         raise TTSError("TTS currently supports Japanese text only.")
+    if not MIN_SPEED <= speed <= MAX_SPEED:
+        raise ValueError(f"speed must be between {MIN_SPEED} and {MAX_SPEED}.")
 
     pyopenjtalk = _pyopenjtalk_module()
     _configure_openjtalk_dict(pyopenjtalk)
 
     try:
         pcm_data, sample_rate = await anyio.to_thread.run_sync(
-            lambda: pyopenjtalk.tts(text, speed=1.0)
+            lambda: pyopenjtalk.tts(text, speed=speed)
         )
         return _pcm_to_wav(pcm_data, sample_rate)
     except Exception as exc:
@@ -70,13 +69,10 @@ def check_tts_installed() -> bool:
     return all(importlib.util.find_spec(name) is not None for name in TTS_PACKAGES)
 
 
-def check_piper_available() -> bool:
+def check_tts_available() -> bool:
     """
-    Backward-compatible health check for the app's TTS status indicator.
-
-    Historically this checked Piper assets. The current working path is
-    pyopenjtalk-based, so availability means the packages are installed and an
-    OpenJTalk dictionary is already present (in data/ or inside the package).
+    True when TTS can speak right now: the packages are installed and an
+    OpenJTalk dictionary is present (in data/ or inside the pyopenjtalk package).
     """
     if not check_tts_installed():
         return False
@@ -108,7 +104,7 @@ def _configure_openjtalk_dict(pyopenjtalk: Any) -> None:
         pyopenjtalk.OPEN_JTALK_DICT_DIR = str(package_dict).encode("utf-8")
         return
 
-    logger.info("OpenJTalk dictionary not found in project cache; pyopenjtalk will bootstrap it on first use.")
+    logger.info("OpenJTalk dictionary not found; pyopenjtalk will download it on first use.")
 
 
 def _get_package_openjtalk_dict_dir() -> Path | None:

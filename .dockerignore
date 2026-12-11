@@ -24,6 +24,9 @@ plan.txt
 !static/vendor/VERSIONS.md
 data/*
 !data/sample_n5.json
+!data/jlpt_core.json.gz
+!data/business_vocab.json
+!data/grammar/
 
 # Dev-only
 tests/

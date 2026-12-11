@@ -29,6 +29,9 @@ data/jmdict_parsed.json
 data/kanjidic_parsed.json
 data/kanjidic2.xml.gz
 data/JMdict_e.gz
+# Sources and report of tools/build_jlpt.py (the output, data/jlpt_core.json.gz, is committed)
+data/sources/
+data/build_report.txt
 
 # Piper voice model (downloaded by tools/setup.py)
 static/piper/
@@ -52,4 +55,3 @@ static/piper/
 model/
 console.txt
 plan.txt
-Japan-Ready Projects Claude Code Step Plan.md

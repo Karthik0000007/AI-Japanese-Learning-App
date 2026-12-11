@@ -1,8 +1,9 @@
 """tests/test_srs.py — Unit tests for the SM-2 algorithm (pure logic, no DB)."""
-from datetime import date, datetime, timedelta
+from datetime import timedelta
 
 import pytest
 
+from core import clock
 from core.srs import EASE_FLOOR, sm2_review
 from models.srs import ItemType, SRSCard
 
@@ -15,7 +16,7 @@ def make_card(interval: int = 1, ease: float = 2.5, reps: int = 0) -> SRSCard:
         ease_factor=ease,
         interval_days=interval,
         reps=reps,
-        due_date=date.today(),
+        due_date=clock.today_local(),
     )
 
 
@@ -35,8 +36,8 @@ def test_sm2_again_resets_interval():
 
 
 def test_sm2_hard_decreases_ease():
-    """A 'hard' answer lowers the ease factor."""
-    card = sm2_review(make_card(interval=3, ease=2.5, reps=2), grade=2)
+    """A 'hard' answer (grade 3) lowers the ease factor."""
+    card = sm2_review(make_card(interval=3, ease=2.5, reps=2), grade=3)
     assert card.ease_factor < 2.5
 
 
@@ -50,23 +51,31 @@ def test_sm2_ease_floor():
 
 def test_sm2_first_review_day_1():
     """The first successful review schedules the card for tomorrow."""
-    card = sm2_review(make_card(interval=1, ease=2.5, reps=0), grade=3)
+    card = sm2_review(make_card(interval=1, ease=2.5, reps=0), grade=4)
     assert card.interval_days == 1
     assert card.reps == 1
 
 
 def test_sm2_second_review_day_6():
     """The second successful review schedules the card 6 days out."""
-    card = sm2_review(make_card(interval=1, ease=2.5, reps=1), grade=3)
+    card = sm2_review(make_card(interval=1, ease=2.5, reps=1), grade=4)
     assert card.interval_days == 6
     assert card.reps == 2
 
 
 def test_sm2_good_grade_correct_reps():
     """From the third review on, interval = previous interval x new ease, rounded up."""
+    card = sm2_review(make_card(interval=6, ease=2.5, reps=2), grade=4)
+    assert card.reps == 3
+    # 'good' (4) leaves the ease at 2.5, so 6 x 2.5 = 15 days
+    assert card.ease_factor == 2.5
+    assert card.interval_days == 15
+
+
+def test_sm2_hard_grade_still_grows_interval():
+    """'Hard' (3) is a pass: ease drops 2.5 -> 2.36 and the interval still grows, 6 x 2.36 = 14.16 -> 15."""
     card = sm2_review(make_card(interval=6, ease=2.5, reps=2), grade=3)
     assert card.reps == 3
-    # 'good' moves ease 2.5 -> 2.36, so 6 x 2.36 = 14.16 -> 15 days
     assert card.ease_factor == 2.36
     assert card.interval_days == 15
 
@@ -79,7 +88,8 @@ def test_sm2_easy_grade_boosts_ease():
 
 # ─── Edge cases worth explaining ──────────────────────────────────────────────
 
-GOOD, EASY, HARD, AGAIN = 3, 5, 2, 0
+# The grades the UI buttons send (see core/srs.py docstring).
+GOOD, EASY, HARD, AGAIN = 4, 5, 3, 0
 
 
 def review_n_times(grade: int, times: int) -> list[int]:
@@ -103,9 +113,9 @@ def test_ease_floor_is_exactly_1_3_and_stays_there():
 
 
 def test_good_reviews_give_1_then_6_then_interval_times_ease():
-    """Three 'good' reviews of a new card give 1 day, 6 days, then 6 x ease (2.08) rounded up = 13 days."""
+    """Three 'good' reviews of a new card give 1 day, 6 days, then 6 x ease (2.5, unchanged by 'good') = 15 days."""
     card = make_card()
-    expected = [(1, 2.36), (6, 2.22), (13, 2.08)]  # (interval, ease) after reviews 1, 2, 3
+    expected = [(1, 2.5), (6, 2.5), (15, 2.5)]  # (interval, ease) after reviews 1, 2, 3
     for interval, ease in expected:
         card = sm2_review(card, GOOD)
         assert card.interval_days == interval
@@ -118,14 +128,22 @@ def test_easy_grows_the_interval_faster_than_good():
     good = review_n_times(GOOD, 4)
     easy = review_n_times(EASY, 4)
 
-    assert good == [1, 6, 13, 26]
+    assert good == [1, 6, 15, 38]
     assert easy == [1, 6, 17, 50]
     assert easy[2] > good[2] and easy[3] > good[3]
 
 
-def test_hard_counts_as_a_failure():
-    """'Hard' (grade 2) is below the SM-2 pass mark of 3, so it restarts the card like 'again' does."""
+def test_hard_keeps_progress():
+    """'Hard' (grade 3) is the lowest pass: a 15-day card keeps its reps and grows to 36 days (15 x 2.36)."""
     card = sm2_review(make_card(interval=15, ease=2.5, reps=3), HARD)
+    assert card.reps == 4
+    assert card.interval_days == 36
+    assert card.ease_factor < 2.5
+
+
+def test_grade_below_3_is_a_failure():
+    """SM-2's pass mark is 3: any lower grade restarts the card, just like 'again'."""
+    card = sm2_review(make_card(interval=15, ease=2.5, reps=3), 2)
     assert card.reps == 0
     assert card.interval_days == 1
 
@@ -134,9 +152,9 @@ def test_hard_counts_as_a_failure():
 def test_due_date_is_review_date_plus_interval(grade):
     """Whatever the grade, the card is due exactly `interval_days` after the day it was reviewed."""
     card = make_card(interval=6, reps=2)
-    before = date.today()
+    before = clock.today_local()
     card = sm2_review(card, grade)
-    after = date.today()  # guards against the test running across midnight
+    after = clock.today_local()  # guards against the test running across midnight
 
     assert card.due_date in {before + timedelta(days=card.interval_days),
                              after + timedelta(days=card.interval_days)}
@@ -144,7 +162,7 @@ def test_due_date_is_review_date_plus_interval(grade):
 
 def test_review_records_when_it_happened():
     """Each review stamps last_reviewed with the current time."""
-    start = datetime.utcnow()
+    start = clock.now_utc()
     card = sm2_review(make_card(), GOOD)
     assert card.last_reviewed is not None
-    assert start <= card.last_reviewed <= datetime.utcnow()
+    assert start <= card.last_reviewed <= clock.now_utc()

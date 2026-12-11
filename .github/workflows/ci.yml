@@ -57,3 +57,105 @@ jobs:
 
       - name: Test
         run: pytest -v
+
+  # The app in a real browser (tests/e2e, Playwright): uvicorn on the runner,
+  # against a Postgres service seeded with the JLPT data. No Ollama, so the
+  # "tutor is off" banner is tested too.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: jlpt_trainer
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/jlpt_trainer
+      E2E_BASE_URL: http://127.0.0.1:8000
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies and the browser
+        run: |
+          pip install -r requirements.txt -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Migrate, seed and start the app
+        run: |
+          python -m alembic upgrade head
+          python -m tools.seed
+          nohup uvicorn main:app --host 127.0.0.1 --port 8000 > uvicorn.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf "$E2E_BASE_URL/api/health" && exit 0; sleep 1; done
+          cat uvicorn.log; exit 1
+
+      - name: Browser tests
+        run: pytest tests/e2e -v
+
+      - name: App log
+        if: failure()
+        run: cat uvicorn.log
+
+  # The one-command start from the README, then the same browser tests against it.
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      E2E_BASE_URL: http://127.0.0.1:8000
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      # The test runner imports the app (tests/conftest.py), so it needs the app's packages too
+      - name: Install test dependencies and the browser
+        run: |
+          pip install -r requirements.txt -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+
+      - name: docker compose up --build
+        run: docker compose up -d --build
+
+      - name: Wait for the app (migrations and seeding run first)
+        run: |
+          for i in $(seq 1 90); do curl -sf "$E2E_BASE_URL/api/health" && exit 0; sleep 2; done
+          docker compose logs app; exit 1
+
+      - name: Image size
+        run: docker image ls --format '{{.Repository}}:{{.Tag}} {{.Size}}' | grep -i app
+
+      - name: Browser tests
+        run: pytest tests/e2e -v
+
+      - name: Logs and clean-up
+        if: always()
+        run: |
+          docker compose logs app | tail -100
+          docker compose down -v

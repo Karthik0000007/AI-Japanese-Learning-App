@@ -12,8 +12,12 @@ const router = createRouter({
     { path: "/flashcards", component: FlashcardsView },
     { path: "/vocab",      component: VocabBrowserView },
     { path: "/kanji",      component: KanjiBrowserView },
+    { path: "/grammar",    component: GrammarBrowserView },
+    { path: "/business",   component: BusinessView },
+    { path: "/mine",       component: MyDeckView },
     { path: "/tutor",      component: TutorView },
     { path: "/progress",   component: ProgressView },
+    { path: "/settings",   component: SettingsView },
   ],
 });
 
@@ -44,7 +48,15 @@ const App = {
 };
 
 // ── Mount ──────────────────────────────────────────────────────────────────────
-createApp(App)
-  .component("service-notice", ServiceNotice)  // banner from utils/health.js
-  .use(router)
-  .mount("#app");
+// The UI text (utils/i18n.js) is loaded first, so the first screen is already in the right language.
+loadI18n().then(() => {
+  const app = createApp(App)
+    .component("service-notice", ServiceNotice)  // banner from utils/health.js
+    .component("lookup-popup", LookupPopup)      // utils/lookup.js
+    .component("save-sentence", SaveSentence)    // "＋" next to example sentences
+    .directive("t", vT)                           // v-t="'key'": translated label
+    .use(router);
+  app.config.globalProperties.t = t;              // {{ t('key') }} in every template
+  app.config.globalProperties.tHint = tHint;
+  app.mount("#app");
+});

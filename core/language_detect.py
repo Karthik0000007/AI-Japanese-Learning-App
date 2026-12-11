@@ -57,3 +57,16 @@ def has_japanese(text: str) -> bool:
         return False
 
     return bool(re.search(JAPANESE_CHAR_PATTERN, text))
+
+
+def mostly_japanese(text: str) -> bool:
+    """
+    True when Japanese characters outnumber Latin letters. Used to decide which
+    tutor sentences to read aloud: an English explanation that quotes 〜ように
+    has Japanese in it, but should not go to the Japanese voice.
+    """
+    import re
+
+    ja = len(re.findall(JAPANESE_CHAR_PATTERN, text or ""))
+    latin = len(re.findall(r"[A-Za-z]", text or ""))
+    return ja > 0 and ja >= latin

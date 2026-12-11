@@ -105,7 +105,9 @@ def parse_jmdict(gz_path: Path, overlay: dict[str, str]) -> list[dict[str, Any]]
             "reading": reading,
             "meaning": meaning,
             "part_of_speech": part_of_speech,
-            "jlpt_level": level if level else "N4",
+            # JMdict has no JLPT tags: without an overlay the level stays empty
+            # (dictionary/lookup only). Real levels come from data/jlpt_core.json.gz.
+            "jlpt_level": level or None,
             "example_jp": None,
             "example_en": None,
         })

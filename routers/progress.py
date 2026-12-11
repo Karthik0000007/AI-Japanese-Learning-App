@@ -1,11 +1,13 @@
 """routers/progress.py — Study statistics and review forecast."""
-from datetime import date, timedelta
+from datetime import timedelta
 
 from fastapi import APIRouter, Depends
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 import core.srs as srs_engine
+from config import settings
+from core import clock
 from database.db import get_session
 from models.srs import (
     ForecastDay,
@@ -38,12 +40,14 @@ async def get_progress(db: AsyncSession = Depends(get_session)) -> ProgressRespo
     accuracy = correct_reviews / total_reviews if total_reviews > 0 else 0.0
 
     # ── 7-day forecast ────────────────────────────────────────────────────────
+    # Day 0 also counts overdue cards: they are due today too.
     forecast: list[ForecastDay] = []
-    today = date.today()
+    today = clock.today_local()
     for i in range(7):
         day = today + timedelta(days=i)
+        due_on_day = SRSCard.due_date <= day if i == 0 else SRSCard.due_date == day
         cnt_result = await db.execute(
-            select(func.count()).select_from(SRSCard).where(SRSCard.due_date == day)
+            select(func.count()).select_from(SRSCard).where(due_on_day)
         )
         cnt: int = cnt_result.scalar_one()
         forecast.append(ForecastDay(date=day.isoformat(), count=cnt))
@@ -61,16 +65,23 @@ async def get_progress(db: AsyncSession = Depends(get_session)) -> ProgressRespo
 
 
 async def _calc_streak(db: AsyncSession) -> int:
-    """Count consecutive calendar days (ending today) with at least one review."""
-    result = await db.execute(
-        select(func.date(ReviewLog.reviewed_at).label("day"))
-        .group_by(func.date(ReviewLog.reviewed_at))
-        .order_by(func.date(ReviewLog.reviewed_at).desc())
+    """
+    Count consecutive study days with at least one review, in the learner's time zone.
+
+    The streak ends today, or yesterday if there is no review yet today: a streak
+    should not show 0 in the morning just because today's reviews haven't started.
+    """
+    # reviewed_at is naive UTC: tag it as UTC, convert to local time, take the date.
+    local_day = func.date(
+        func.timezone(settings.app_timezone, func.timezone("UTC", ReviewLog.reviewed_at))
     )
+    result = await db.execute(select(local_day).group_by(local_day))
     review_days = {row[0] for row in result.all()}
 
     streak = 0
-    current = date.today()
+    current = clock.today_local()
+    if current not in review_days:
+        current -= timedelta(days=1)
     while current in review_days:
         streak += 1
         current -= timedelta(days=1)

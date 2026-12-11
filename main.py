@@ -4,7 +4,7 @@ main.py — FastAPI application entry point.
 Startup sequence (lifespan):
   1. Verify PostgreSQL is reachable
   2. Run `alembic upgrade head`  (schema always at latest migration)
-  3. Warn if Ollama / Piper are unavailable (non-fatal)
+  3. Warn if the tutor, text-to-speech or speech-to-text are unavailable (non-fatal)
   4. Register all routers
   5. Serve Vue 3 SPA at /
 
@@ -23,7 +23,7 @@ from fastapi.staticfiles import StaticFiles
 
 from config import settings
 from database.db import engine
-from routers import cards, health, kanji, progress, speech, tts, tutor, vocab
+from routers import cards, furigana, grammar, health, kanji, progress, sentences, speech, tts, tutor, vocab
 from routers import settings as settings_router
 
 logging.basicConfig(
@@ -68,7 +68,7 @@ async def lifespan(app: FastAPI):
         sys.exit(1)
 
     # 3. Warn about optional AI dependencies
-    from core.tts_piper import check_piper_available
+    from core.tts import check_tts_available
     from core.tutor import check_ollama_health
     from core.whisper import check_whisper_available
 
@@ -81,7 +81,7 @@ async def lifespan(app: FastAPI):
     else:
         log.info("Ollama OK — model: %s", settings.ollama_model)
 
-    if not check_piper_available():
+    if not check_tts_available():
         log.warning(
             "Japanese TTS backend is unavailable. "
             "Audio pronunciation will be unavailable. "
@@ -122,7 +122,7 @@ app = FastAPI(
     title="Offline AI Japanese Language Trainer",
     description=(
         "JLPT-ordered spaced-repetition tutor with a local Ollama AI tutor "
-        "and Piper offline TTS. Fully local — no internet required during use."
+        "and offline Japanese text-to-speech. Fully local — no internet required during use."
     ),
     version="1.0.0",
     lifespan=lifespan,
@@ -143,9 +143,12 @@ app.include_router(health.router)
 app.include_router(cards.router)
 app.include_router(vocab.router)
 app.include_router(kanji.router)
+app.include_router(grammar.router)
+app.include_router(sentences.router)
 app.include_router(tutor.router)
 app.include_router(tts.router)
 app.include_router(speech.router)
+app.include_router(furigana.router)
 app.include_router(progress.router)
 app.include_router(settings_router.router)
 

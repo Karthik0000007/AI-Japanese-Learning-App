@@ -9,47 +9,56 @@
   <script src="/static/vendor/vue.global.prod.js"></script>
   <script src="/static/vendor/vue-router.global.prod.js"></script>
   <script src="/static/vendor/purify.min.js"></script>
+  <script src="/static/js/utils/i18n.js"></script>
   <script src="/static/js/utils/tts.js"></script>
   <script src="/static/js/utils/health.js"></script>
+  <script src="/static/js/utils/lookup.js"></script>
 </head>
 <body>
 
 <div id="app">
   <!-- Top nav bar -->
   <nav class="navbar" v-if="!loading">
-    <span class="nav-brand" @click="$router.push('/')">🗾 日本語 Trainer</span>
+    <span class="nav-brand" lang="ja" @click="$router.push('/')">{{ t('app.brand') }}</span>
     <div class="nav-links">
-      <router-link to="/"           class="nav-link">Dashboard</router-link>
-      <router-link to="/flashcards" class="nav-link">Flashcards</router-link>
-      <router-link to="/vocab"      class="nav-link">Vocabulary</router-link>
-      <router-link to="/kanji"      class="nav-link">Kanji</router-link>
-      <router-link to="/tutor"      class="nav-link">AI Tutor</router-link>
-      <router-link to="/progress"   class="nav-link">Progress</router-link>
+      <router-link to="/"           class="nav-link" v-t="'nav.dashboard'"></router-link>
+      <router-link to="/flashcards" class="nav-link" v-t="'nav.flashcards'"></router-link>
+      <router-link to="/vocab"      class="nav-link" v-t="'nav.vocab'"></router-link>
+      <router-link to="/kanji"      class="nav-link" v-t="'nav.kanji'"></router-link>
+      <router-link to="/grammar"    class="nav-link" v-t="'nav.grammar'"></router-link>
+      <router-link to="/business"   class="nav-link" v-t="'nav.business'"></router-link>
+      <router-link to="/mine"       class="nav-link" v-t="'nav.mine'"></router-link>
+      <router-link to="/tutor"      class="nav-link" v-t="'nav.tutor'"></router-link>
+      <router-link to="/progress"   class="nav-link" v-t="'nav.progress'"></router-link>
+      <router-link to="/settings"   class="nav-link" v-t="'nav.settings'"></router-link>
     </div>
     <div class="nav-health">
-      <span :class="['health-dot', health.db ? 'ok' : 'err']" title="Database"></span>
-      <span :class="['health-dot', health.tutor ? 'ok' : 'warn']" :title="'AI tutor: ' + (health.tutor ? 'on' : 'off')"></span>
-      <span :class="['health-dot', health.speech ? 'ok' : 'warn']" :title="'Voice input: ' + (health.speech ? 'on' : 'off')"></span>
-      <span :class="['health-dot', health.tts ? 'ok' : 'warn']" :title="'Japanese audio: ' + (health.tts ? 'on' : 'off')"></span>
+      <span :class="['health-dot', health.db ? 'ok' : 'err']" :title="t('health.db')"></span>
+      <span :class="['health-dot', health.tutor ? 'ok' : 'warn']" :title="t('health.tutor') + ': ' + t(health.tutor ? 'health.on' : 'health.off')"></span>
+      <span :class="['health-dot', health.speech ? 'ok' : 'warn']" :title="t('health.speech') + ': ' + t(health.speech ? 'health.on' : 'health.off')"></span>
+      <span :class="['health-dot', health.tts ? 'ok' : 'warn']" :title="t('health.tts') + ': ' + t(health.tts ? 'health.on' : 'health.off')"></span>
     </div>
   </nav>
 
   <!-- Loading screen -->
   <div v-if="loading" class="loading-screen">
     <div class="loading-spinner"></div>
-    <p>起動中…</p>
+    <p>{{ t('app.starting') }}</p>
   </div>
 
   <!-- Fatal error -->
   <div v-else-if="fatalError" class="fatal-error">
-    <h2>⚠️ Cannot reach the server</h2>
-    <p>Make sure <code>uvicorn main:app</code> is running and reload this page.</p>
+    <h2>{{ t('app.no_server') }}</h2>
+    <p>{{ t('app.no_server_help') }}</p>
   </div>
 
   <!-- Main router view -->
   <main v-else class="main-content">
     <router-view></router-view>
   </main>
+
+  <!-- Select Japanese text marked data-lookup: dictionary words and "＋ My deck" (utils/lookup.js) -->
+  <lookup-popup v-if="!loading"></lookup-popup>
 </div>
 
 <!-- View components -->
@@ -57,8 +66,12 @@
 <script src="/static/js/views/Flashcards.js"></script>
 <script src="/static/js/views/VocabBrowser.js"></script>
 <script src="/static/js/views/KanjiBrowser.js"></script>
+<script src="/static/js/views/GrammarBrowser.js"></script>
+<script src="/static/js/views/Business.js"></script>
+<script src="/static/js/views/MyDeck.js"></script>
 <script src="/static/js/views/Tutor.js"></script>
 <script src="/static/js/views/Progress.js"></script>
+<script src="/static/js/views/Settings.js"></script>
 
 <!-- Main app bootstrap -->
 <script src="/static/js/app.js"></script>

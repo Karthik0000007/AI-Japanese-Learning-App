@@ -52,6 +52,7 @@ def test_app_imports_and_health_works_without_speech_packages():
     result = json.loads(proc.stdout.strip().splitlines()[-1])
     assert result["status_code"] == 200
     assert result["body"]["whisper"] == "unavailable"
+    assert result["body"]["tts"] == "unavailable"
     assert result["body"]["piper"] == "unavailable"
     assert result["body"]["status"] == "degraded"
 
@@ -82,4 +83,4 @@ async def test_tts_endpoint_returns_503_when_tts_missing(monkeypatch):
         res = await c.post("/api/tts", json={"text": "こんにちは"})
 
     assert res.status_code == 503
-    assert "requirements-speech.txt" in res.json()["detail"]
+    assert "requirements-tts.txt" in res.json()["detail"]

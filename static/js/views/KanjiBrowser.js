@@ -88,22 +88,22 @@ const KanjiBrowserView = {
 
   template: `
   <div>
-    <h1 class="section-title">🈴 Kanji Browser</h1>
+    <h1 class="section-title">{{ t('kanji.title') }}</h1>
 
     <div class="flex-row" style="flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem">
-      <input v-model="search" @input="onSearchInput" placeholder="Kanji / meaning…" style="flex:1; min-width:160px" />
+      <input v-model="search" @input="onSearchInput" :placeholder="t('kanji.search')" style="flex:1; min-width:160px" />
       <select v-model="level" style="width:110px">
-        <option value="">All levels</option>
+        <option value="">{{ t('filter.all_levels') }}</option>
         <option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option>
       </select>
-      <span class="muted">{{ total }} kanji</span>
+      <span class="muted">{{ t('kanji.count', { n: total }) }}</span>
     </div>
 
-    <div v-if="loading" class="muted">Loading…</div>
+    <div v-if="loading" class="muted">{{ t('common.loading') }}</div>
 
     <div v-else class="kanji-grid">
       <div v-for="k in items" :key="k.id" class="kanji-tile" @click="openModal(k)">
-        <div class="kanji-char">{{ k.character }}</div>
+        <div class="kanji-char" lang="ja">{{ k.character }}</div>
         <div class="kanji-meaning">{{ (k.meaning ?? []).slice(0,2).join(', ') }}</div>
         <div style="margin-top:0.3rem">
           <span v-if="k.jlpt_level" :class="['pill', 'pill-' + k.jlpt_level]" style="font-size:0.69rem">{{ k.jlpt_level }}</span>
@@ -112,39 +112,41 @@ const KanjiBrowserView = {
     </div>
 
     <div v-if="items.length === 0 && !loading" class="muted mt-2" style="text-align:center">
-      No kanji found. Run <code>python tools/setup.py</code> to seed the database.
+      <template v-if="search.trim()">{{ t('search.no_match', { q: search.trim() }) }}</template>
+      <template v-else-if="level">{{ t('kanji.no_level', { level }) }}</template>
+      <template v-else>{{ t('kanji.none') }}</template>
     </div>
 
     <div class="pagination mt-2">
-      <button :disabled="page <= 1" @click="prev">‹ Prev</button>
-      <span class="muted">Page {{ page }} / {{ totalPages() }}</span>
-      <button :disabled="page >= totalPages()" @click="next">Next ›</button>
+      <button :disabled="page <= 1" @click="prev">{{ t('page.prev') }}</button>
+      <span class="muted">{{ t('page.of', { page, pages: totalPages() }) }}</span>
+      <button :disabled="page >= totalPages()" @click="next">{{ t('page.next') }}</button>
     </div>
 
     <!-- Modal -->
     <div v-if="selected" class="modal-overlay" @click.self="closeModal">
       <div class="modal-box">
         <div class="flex-row" style="justify-content:space-between; align-items:flex-start">
-          <div class="modal-kanji">{{ selected.character }}</div>
+          <div class="modal-kanji" lang="ja">{{ selected.character }}</div>
           <button @click="playTTS(selected)" :disabled="ttsOff()"
-                  :title="ttsOff() ? 'Japanese audio is off' : 'Listen'"
+                  :title="ttsOff() ? t('audio.off') : t('audio.listen')"
                   style="background:var(--surface2);color:var(--text);border:1px solid var(--border)">🔊</button>
         </div>
         <service-notice class="mt-1" :status="services" :show="['tts']"></service-notice>
         <div class="mt-1">
           <span v-if="selected.jlpt_level" :class="['pill', 'pill-' + selected.jlpt_level]">{{ selected.jlpt_level }}</span>
-          <span class="muted" style="margin-left:0.5rem; font-size:0.85rem">{{ selected.stroke_count }} strokes</span>
+          <span class="muted" style="margin-left:0.5rem; font-size:0.85rem">{{ t('kanji.strokes', { n: selected.stroke_count }) }}</span>
         </div>
         <div class="mt-2">
-          <p><span class="muted">On-yomi:</span> {{ (selected.on_yomi ?? []).join('、') || '—' }}</p>
-          <p><span class="muted">Kun-yomi:</span> {{ (selected.kun_yomi ?? []).join('、') || '—' }}</p>
-          <p class="mt-1"><span class="muted">Meaning:</span> {{ (selected.meaning ?? []).join('; ') }}</p>
+          <p><span class="muted" v-t="'kanji.on'"></span> <span lang="ja">{{ (selected.on_yomi ?? []).join('、') || '—' }}</span></p>
+          <p><span class="muted" v-t="'kanji.kun'"></span> <span lang="ja">{{ (selected.kun_yomi ?? []).join('、') || '—' }}</span></p>
+          <p class="mt-1"><span class="muted" v-t="'kanji.meaning'"></span> {{ (selected.meaning ?? []).join('; ') }}</p>
           <p v-if="selected.example_word" class="mt-1">
-            <span class="muted">Example:</span>
-            <span style="font-family:var(--font-jp)">{{ selected.example_word }}</span>
+            <span class="muted" v-t="'kanji.example'"></span>
+            <span lang="ja" style="font-family:var(--font-jp)">{{ selected.example_word }}</span>
           </p>
         </div>
-        <button @click="closeModal" class="mt-2" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);width:100%">Close</button>
+        <button @click="closeModal" class="mt-2" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);width:100%">{{ t('common.close') }}</button>
       </div>
     </div>
   </div>
