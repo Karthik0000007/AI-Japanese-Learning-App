@@ -51,7 +51,7 @@ def _out(s: Sentence, card: Optional[SRSCard] = None) -> dict:
 
 
 @router.post("")
-async def save_sentence(payload: SentenceCreate, db: AsyncSession = Depends(get_session)) -> dict:
+async def save_sentence(payload: SentenceCreate, db: AsyncSession = Depends(get_session, scope="function")) -> dict:
     sentence = (await db.execute(select(Sentence).where(Sentence.jp == payload.jp))).scalar_one_or_none()
     created = sentence is None
     if created:
@@ -66,7 +66,7 @@ async def save_sentence(payload: SentenceCreate, db: AsyncSession = Depends(get_
 
 
 @router.get("")
-async def list_sentences(db: AsyncSession = Depends(get_session)) -> list[dict]:
+async def list_sentences(db: AsyncSession = Depends(get_session, scope="function")) -> list[dict]:
     rows = await db.execute(
         select(Sentence, SRSCard)
         .outerjoin(SRSCard, (SRSCard.item_id == Sentence.id) & (SRSCard.item_type == ItemType.sentence))
@@ -76,7 +76,7 @@ async def list_sentences(db: AsyncSession = Depends(get_session)) -> list[dict]:
 
 
 @router.delete("/{sentence_id}")
-async def delete_sentence(sentence_id: int, db: AsyncSession = Depends(get_session)) -> dict:
+async def delete_sentence(sentence_id: int, db: AsyncSession = Depends(get_session, scope="function")) -> dict:
     sentence = await db.get(Sentence, sentence_id)
     if sentence is None:
         raise HTTPException(status_code=404, detail="Sentence not found.")

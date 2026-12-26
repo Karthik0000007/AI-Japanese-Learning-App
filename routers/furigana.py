@@ -29,7 +29,7 @@ class FuriganaRequest(SQLModel):
 
 
 @router.post("")
-async def furigana(payload: FuriganaRequest, db: AsyncSession = Depends(get_session)) -> dict:
+async def furigana(payload: FuriganaRequest, db: AsyncSession = Depends(get_session, scope="function")) -> dict:
     mode = await read_setting(db, "furigana")
     if mode == "off":
         return {"html": html.escape(payload.text), "furigana": mode}

@@ -20,13 +20,13 @@ class SettingUpdate(SQLModel):
 
 
 @router.get("")
-async def get_all_settings(db: AsyncSession = Depends(get_session)) -> dict[str, Any]:
+async def get_all_settings(db: AsyncSession = Depends(get_session, scope="function")) -> dict[str, Any]:
     """Every setting as key → value; keys never changed by the user show their default."""
     return await read_all(db)
 
 
 @router.get("/{key}")
-async def get_setting(key: str, db: AsyncSession = Depends(get_session)) -> Any:
+async def get_setting(key: str, db: AsyncSession = Depends(get_session, scope="function")) -> Any:
     if key not in META_DEFAULTS:
         raise HTTPException(status_code=404, detail=f"Setting '{key}' not found.")
     return {"key": key, "value": await read_setting(db, key)}
@@ -35,7 +35,7 @@ async def get_setting(key: str, db: AsyncSession = Depends(get_session)) -> Any:
 @router.post("")
 async def upsert_setting(
     payload: SettingUpdate,
-    db: AsyncSession = Depends(get_session),
+    db: AsyncSession = Depends(get_session, scope="function"),
 ) -> dict:
     validate = VALIDATORS.get(payload.key)
     if validate is None:

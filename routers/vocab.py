@@ -40,7 +40,7 @@ async def list_vocab(
     search: Optional[str] = Query(None, description="Word, reading (kana or romaji) or English meaning"),
     page: int = Query(1, ge=1),
     limit: int = Query(PAGE_SIZE, ge=1, le=200),
-    db: AsyncSession = Depends(get_session),
+    db: AsyncSession = Depends(get_session, scope="function"),
 ) -> VocabPage:
     stmt = select(Vocab)
     relevance = None
@@ -80,7 +80,7 @@ async def list_vocab(
 async def lookup(
     q: str = Query(..., min_length=1, max_length=200, description="Selected Japanese text"),
     limit: int = Query(6, ge=1, le=20),
-    db: AsyncSession = Depends(get_session),
+    db: AsyncSession = Depends(get_session, scope="function"),
 ) -> list[VocabResponse]:
     """
     Dictionary words for a piece of selected text: the whole selection, the dictionary
@@ -105,13 +105,13 @@ async def lookup(
 @router.get("/{vocab_id}", response_model=VocabResponse)
 async def get_vocab_by_id(
     vocab_id: int,
-    db: AsyncSession = Depends(get_session),
+    db: AsyncSession = Depends(get_session, scope="function"),
 ) -> VocabResponse:
     return _response(await _get(db, vocab_id))
 
 
 @router.post("/{vocab_id}/mine", response_model=VocabResponse)
-async def add_to_my_deck(vocab_id: int, db: AsyncSession = Depends(get_session)) -> VocabResponse:
+async def add_to_my_deck(vocab_id: int, db: AsyncSession = Depends(get_session, scope="function")) -> VocabResponse:
     """Tag the word "mine", so the "My deck" study deck offers it (core/srs.py)."""
     vocab = await _get(db, vocab_id)
     if "mine" not in (vocab.tags or []):
@@ -120,7 +120,7 @@ async def add_to_my_deck(vocab_id: int, db: AsyncSession = Depends(get_session))
 
 
 @router.delete("/{vocab_id}/mine", response_model=VocabResponse)
-async def remove_from_my_deck(vocab_id: int, db: AsyncSession = Depends(get_session)) -> VocabResponse:
+async def remove_from_my_deck(vocab_id: int, db: AsyncSession = Depends(get_session, scope="function")) -> VocabResponse:
     """Untag the word. A card already made for it stays, with its review history."""
     vocab = await _get(db, vocab_id)
     vocab.tags = [t for t in (vocab.tags or []) if t != "mine"]

@@ -2,8 +2,11 @@
 database/db.py — Async SQLAlchemy engine and session factory.
 
 Usage in routes:
-    async def my_route(session: AsyncSession = Depends(get_session)):
+    async def my_route(session: AsyncSession = Depends(get_session, scope="function")):
         ...
+
+scope="function" matters: the session then commits before the response is sent.
+With FastAPI's default the commit comes after it, and the next request may read old data.
 """
 from collections.abc import AsyncGenerator
 

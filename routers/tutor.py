@@ -65,7 +65,7 @@ class TutorRequest(SQLModel):
 @router.post("/chat")
 async def tutor_chat(
     payload: TutorRequest,
-    db: AsyncSession = Depends(get_session),
+    db: AsyncSession = Depends(get_session, scope="function"),
 ) -> StreamingResponse:
     if payload.mode == TutorMode.ROLEPLAY and payload.scenario not in SCENARIOS:
         raise HTTPException(
@@ -128,7 +128,7 @@ async def reference_notes(db: AsyncSession, slugs: tuple[str, ...]) -> list[str]
 
 
 @router.get("/level")
-async def tutor_level(db: AsyncSession = Depends(get_session)) -> dict:
+async def tutor_level(db: AsyncSession = Depends(get_session, scope="function")) -> dict:
     """The level the tutor will use, so the UI can show it."""
     return {"level": await study_level(db)}
 
