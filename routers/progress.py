@@ -22,7 +22,7 @@ router = APIRouter(prefix="/api/progress", tags=["progress"])
 
 
 @router.get("", response_model=ProgressResponse)
-async def get_progress(db: AsyncSession = Depends(get_session)) -> ProgressResponse:
+async def get_progress(db: AsyncSession = Depends(get_session, scope="function")) -> ProgressResponse:
     # ── Per-level stats ───────────────────────────────────────────────────────
     level_stats: list[LevelStats] = []
     for level in JLPTLevel:

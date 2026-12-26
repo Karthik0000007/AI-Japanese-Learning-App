@@ -36,7 +36,7 @@ async def list_kanji(
     search: Optional[str] = Query(None, description="Kanji, reading (any kana or romaji) or English meaning"),
     page: int = Query(1, ge=1),
     limit: int = Query(PAGE_SIZE, ge=1, le=200),
-    db: AsyncSession = Depends(get_session),
+    db: AsyncSession = Depends(get_session, scope="function"),
 ) -> KanjiPage:
     stmt = select(Kanji)
     relevance = None
@@ -82,7 +82,7 @@ async def list_kanji(
 @router.get("/{character}", response_model=KanjiResponse)
 async def get_kanji_by_character(
     character: str,
-    db: AsyncSession = Depends(get_session),
+    db: AsyncSession = Depends(get_session, scope="function"),
 ) -> KanjiResponse:
     if len(character) != 1:
         raise HTTPException(

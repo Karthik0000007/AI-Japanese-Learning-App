@@ -24,7 +24,7 @@ async def list_grammar(
     search: Optional[str] = Query(None, description="Pattern (kana, kanji or romaji) or English meaning"),
     page: int = Query(1, ge=1),
     limit: int = Query(50, ge=1, le=200),
-    db: AsyncSession = Depends(get_session),
+    db: AsyncSession = Depends(get_session, scope="function"),
 ) -> GrammarPage:
     stmt = select(Grammar)
     if level:
@@ -46,7 +46,7 @@ async def list_grammar(
 
 
 @router.get("/{slug}", response_model=GrammarResponse)
-async def get_grammar(slug: str, db: AsyncSession = Depends(get_session)) -> GrammarResponse:
+async def get_grammar(slug: str, db: AsyncSession = Depends(get_session, scope="function")) -> GrammarResponse:
     grammar = (await db.execute(select(Grammar).where(Grammar.slug == slug))).scalar_one_or_none()
     if grammar is None:
         raise HTTPException(status_code=404, detail=f"Grammar point '{slug}' not found.")

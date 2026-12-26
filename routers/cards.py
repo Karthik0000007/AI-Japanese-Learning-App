@@ -50,7 +50,7 @@ async def get_due_cards(
     level: Optional[JLPTLevel] = Query(None, description="Only this level (default: all)"),
     type: Optional[ItemType] = Query(None, description="Only this item type (default: all)"),
     limit: int = Query(200, ge=1, le=500),
-    db: AsyncSession = Depends(get_session),
+    db: AsyncSession = Depends(get_session, scope="function"),
 ) -> list[dict]:
     cards = await srs_engine.get_due_cards(db, limit, level, type)
     result = []
@@ -80,7 +80,7 @@ async def preview_new_cards(
     deck: Optional[list[str]] = Query(None, description="Decks, e.g. N3 or business (default: settings)"),
     type: Optional[list[ItemType]] = Query(None, description="Item types (default: settings)"),
     limit: int = Query(20, ge=1, le=100),
-    db: AsyncSession = Depends(get_session),
+    db: AsyncSession = Depends(get_session, scope="function"),
 ) -> list[dict]:
     """List the items that would be introduced next. Read-only: no cards are created,
     so opening the dashboard never uses up the daily new-card quota."""
@@ -94,7 +94,7 @@ async def introduce_new_cards(
     deck: Optional[list[str]] = Query(None, description="Decks, e.g. N3 or business (default: settings)"),
     type: Optional[list[ItemType]] = Query(None, description="Item types (default: settings)"),
     limit: int = Query(20, ge=1, le=100),
-    db: AsyncSession = Depends(get_session),
+    db: AsyncSession = Depends(get_session, scope="function"),
 ) -> list[dict]:
     """Create SRS cards for the next unseen items (called by "Start review")."""
     decks, types = await _decks_and_types(db, deck, type)
@@ -130,7 +130,7 @@ class AnswerCheck(SQLModel):
 async def check_answer(
     card_id: int,
     payload: AnswerCheck,
-    db: AsyncSession = Depends(get_session),
+    db: AsyncSession = Depends(get_session, scope="function"),
 ) -> dict:
     """
     Check a typed reading. Kana, katakana, half-width and romaji all count
@@ -168,7 +168,7 @@ def accepted_answers(item, item_type: ItemType, reps: int = 0) -> list[str]:
 async def submit_review(
     payload: ReviewRequest,
     session_id: Optional[int] = Query(None),
-    db: AsyncSession = Depends(get_session),
+    db: AsyncSession = Depends(get_session, scope="function"),
 ) -> ReviewResponse:
     card = await srs_engine.get_card(db, payload.card_id)
     if card is None:
@@ -203,7 +203,7 @@ async def submit_review(
 
 @router.post("/sessions", response_model=SessionStartResponse)
 async def start_session(
-    db: AsyncSession = Depends(get_session),
+    db: AsyncSession = Depends(get_session, scope="function"),
 ) -> SessionStartResponse:
     ss = await srs_engine.open_session(db)
     return SessionStartResponse(
@@ -215,7 +215,7 @@ async def start_session(
 @router.patch("/sessions/{session_id}")
 async def end_session(
     session_id: int,
-    db: AsyncSession = Depends(get_session),
+    db: AsyncSession = Depends(get_session, scope="function"),
 ) -> dict:
     await srs_engine.close_session(db, session_id)
     return {"ok": True, "ended_at": clock.now_utc().isoformat()}
